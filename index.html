@@ -12,9 +12,19 @@
 <meta property="og:description" id="ogDesc" content="Documentation for Off Hours, Amazon Ads scheduling and automation.">
 <meta property="og:url" id="ogUrl" content="https://docs.off-hours.app/">
 <meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/scoutie-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
+/* Scoutie Sans (display/headline face). Self-hosted, OFL-1.1. Weight 400 only. */
+@font-face{
+  font-family:"Scoutie Sans";font-style:normal;font-weight:400;font-display:swap;
+  src:url("/fonts/scoutie-sans-latin-400-normal.woff2") format("woff2"),
+      url("/fonts/scoutie-sans-latin-400-normal.woff") format("woff");
+}
 :root{
   --cream:#F5F1E8;--cream-deep:#EDE6D5;--paper:#FAF7EE;
   --ink:#0F2A1E;--ink-soft:#3D5448;--ink-faint:#6B7E73;
@@ -35,9 +45,9 @@ body{background:var(--cream);color:var(--ink);font-family:'Inter',sans-serif;fon
 /* NAV */
 .top-nav{position:fixed;top:0;left:0;right:0;z-index:100;height:var(--nav-h);background:rgba(245,241,232,0.93);backdrop-filter:blur(12px);border-bottom:1px solid var(--line-mid);display:flex;align-items:center;}
 .nav-brand{width:var(--sidebar-w);display:flex;align-items:center;gap:10px;padding:0 20px;text-decoration:none;color:var(--ink);border-right:1px solid var(--line);height:100%;flex-shrink:0;cursor:pointer;background:none;border-top:none;border-bottom:none;font-family:inherit;}
-.bm{width:26px;height:26px;border-radius:6px;background:var(--moss);color:var(--cream);display:grid;place-items:center;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:10px;letter-spacing:-0.04em;position:relative;overflow:hidden;flex-shrink:0;}
-.bm::after{content:"";position:absolute;top:5px;right:5px;width:4px;height:4px;border-radius:50%;background:var(--butter-deep);}
-.bn{font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:15px;letter-spacing:-0.03em;}
+.brand-lockup{display:inline-flex;align-items:center;gap:1px;}
+.brand-clock{width:0.7em;height:0.7em;flex-shrink:0;}
+.brand-word{font-family:'Scoutie Sans',system-ui,sans-serif;font-weight:400;font-size:28px;line-height:1;letter-spacing:-0.035em;color:var(--ink);}
 .bb{font-family:'Space Mono',monospace;font-size:9px;padding:2px 6px;border-radius:4px;background:var(--moss-tint);color:var(--moss);text-transform:uppercase;letter-spacing:0.06em;}
 .nav-mid{flex:1;display:flex;align-items:center;padding:0 24px;gap:16px;}
 .nav-search{display:flex;align-items:center;gap:8px;padding:6px 12px;border-radius:8px;background:var(--paper);border:1px solid var(--line-mid);font-size:12.5px;color:var(--ink-faint);cursor:pointer;min-width:220px;transition:border-color 0.2s;}
@@ -82,12 +92,12 @@ body{background:var(--cream);color:var(--ink);font-family:'Inter',sans-serif;fon
 .bc .cur{color:var(--ink);}
 .ptag{display:inline-flex;align-items:center;gap:6px;font-family:'Space Mono',monospace;font-size:10px;color:var(--moss);text-transform:uppercase;letter-spacing:0.08em;font-weight:400;margin-bottom:12px;}
 .ptag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--moss);box-shadow:0 0 6px rgba(44,110,82,0.5);}
-.ptitle{font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:30px;line-height:1.1;letter-spacing:-0.03em;color:var(--ink);margin-bottom:10px;}
+.ptitle{font-family:'Scoutie Sans',system-ui,sans-serif;font-weight:400;font-size:30px;line-height:1.1;letter-spacing:-0.03em;color:var(--ink);margin-bottom:10px;}
 .pdesc{font-size:15px;color:var(--ink-soft);line-height:1.6;max-width:580px;letter-spacing:-0.005em;margin-bottom:24px;}
 .rr{height:3px;background:var(--rainbow);border-radius:999px;width:100px;margin-bottom:32px;}
-.h2{font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:19px;letter-spacing:-0.025em;color:var(--ink);margin:40px 0 10px;padding-top:40px;border-top:1px solid var(--line);}
+.h2{font-family:'Scoutie Sans',system-ui,sans-serif;font-weight:400;font-size:19px;letter-spacing:-0.025em;color:var(--ink);margin:40px 0 10px;padding-top:40px;border-top:1px solid var(--line);}
 .h2.f{border-top:none;padding-top:0;margin-top:0;}
-.h3{font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:15px;letter-spacing:-0.02em;color:var(--ink);margin:22px 0 8px;}
+.h3{font-family:'Scoutie Sans',system-ui,sans-serif;font-weight:400;font-size:15px;letter-spacing:-0.02em;color:var(--ink);margin:22px 0 8px;}
 .p{font-size:14px;color:var(--ink-soft);line-height:1.75;margin-bottom:14px;letter-spacing:-0.005em;}
 .p a,.dl{color:var(--moss);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;cursor:pointer;background:none;border:none;font-size:14px;font-family:'Inter',sans-serif;padding:0;line-height:inherit;}
 .ul{list-style:none;margin:10px 0 16px;display:flex;flex-direction:column;gap:6px;}
@@ -138,13 +148,13 @@ code{font-family:'Space Mono',monospace;font-size:12px;background:var(--cream-de
 .dm-status{display:inline-flex;align-items:center;gap:6px;padding:3px 8px;border-radius:999px;background:transparent;border:1px solid #A8CE8F;font-family:'Space Mono',monospace;font-size:9px;color:#A8CE8F;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px;font-weight:400;}
 .dm-pulse{width:5px;height:5px;border-radius:50%;background:#A8CE8F;box-shadow:0 0 6px rgba(168,206,143,0.8);animation:pulse 2.2s ease-in-out infinite;}
 @keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.5;transform:scale(0.8);}}
-.dm-hl{font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:500;letter-spacing:-0.02em;}
+.dm-hl{font-family:'Scoutie Sans',system-ui,sans-serif;font-size:14px;font-weight:400;letter-spacing:-0.02em;}
 .dm-hl .num{color:var(--butter-deep);}
 .dm-strip{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(245,241,232,0.1);margin-top:10px;padding-top:10px;}
 .dm-cell{padding:0 10px;border-right:1px solid rgba(245,241,232,0.08);}
 .dm-cell:first-child{padding-left:0;}.dm-cell:last-child{border-right:none;}
 .dm-lbl{font-family:'Space Mono',monospace;font-size:8px;color:rgba(245,241,232,0.4);text-transform:uppercase;letter-spacing:0.08em;}
-.dm-val{font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:500;margin-top:2px;}
+.dm-val{font-family:'Scoutie Sans',system-ui,sans-serif;font-size:16px;font-weight:400;margin-top:2px;}
 .dm-val .g{color:#A8CE8F;}.dm-val .a{color:#EAD173;}
 .dm-body{padding:12px;}
 .dm-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;}
@@ -152,7 +162,7 @@ code{font-family:'Space Mono',monospace;font-size:12px;background:var(--cream-de
 .dmc::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;}
 .dmc.c1::before{background:#F7B894;}.dmc.c2::before{background:#EAD173;}.dmc.c3::before{background:#A9CBD6;}.dmc.c4::before{background:#A8CE8F;}
 .dmc-l{font-family:'Space Mono',monospace;font-size:7px;color:var(--ink-faint);text-transform:uppercase;}
-.dmc-v{font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:500;margin-top:2px;}
+.dmc-v{font-family:'Scoutie Sans',system-ui,sans-serif;font-size:14px;font-weight:400;margin-top:2px;}
 
 /* HEATMAP */
 .hg{display:grid;grid-template-columns:24px repeat(24,1fr);gap:1.5px;}
@@ -195,7 +205,7 @@ code{font-family:'Space Mono',monospace;font-size:12px;background:var(--cream-de
 /* CONNECT VISUAL */
 .cv{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:24px;margin:20px 0;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;}
 .cv-logos{display:flex;align-items:center;gap:16px;}
-.cv-logo{width:48px;height:48px;border-radius:10px;display:grid;place-items:center;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:13px;}
+.cv-logo{width:48px;height:48px;border-radius:10px;display:grid;place-items:center;font-family:'Scoutie Sans',system-ui,sans-serif;font-weight:400;font-size:13px;}
 .cv-logo.oh{background:var(--moss);color:var(--cream);}
 .cv-logo.az{background:#FF9900;color:white;}
 .cv-arrow{display:flex;flex-direction:column;align-items:center;gap:4px;}
@@ -206,7 +216,7 @@ code{font-family:'Space Mono',monospace;font-size:12px;background:var(--cream-de
 /* INSIGHTS CARD */
 .ic{background:var(--cream);border:1px solid var(--line-mid);border-radius:12px;overflow:hidden;box-shadow:0 4px 20px rgba(15,42,30,0.06);}
 .ic-head{background:var(--paper);border-bottom:1px solid var(--line);padding:12px 16px;display:flex;align-items:center;justify-content:space-between;}
-.ic-title{font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:13px;letter-spacing:-0.02em;}
+.ic-title{font-family:'Scoutie Sans',system-ui,sans-serif;font-weight:400;font-size:13px;letter-spacing:-0.02em;}
 .ic-date{font-family:'Space Mono',monospace;font-size:9px;color:var(--ink-faint);text-transform:uppercase;}
 .ic-row{display:flex;gap:10px;padding:12px 16px;border-bottom:1px dashed var(--line);align-items:flex-start;}
 .ic-row:last-child{border-bottom:none;}
@@ -222,7 +232,7 @@ code{font-family:'Space Mono',monospace;font-size:12px;background:var(--cream-de
 .rcard::before{content:"";position:absolute;top:0;left:0;right:0;height:2.5px;}
 .rcard.c1::before{background:#F7B894;}.rcard.c2::before{background:#EAD173;}.rcard.c3::before{background:#A9CBD6;}.rcard.c4::before{background:#A8CE8F;}.rcard.c5::before{background:#B9A9D9;}
 .rc-lbl{font-family:'Space Mono',monospace;font-size:9px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;}
-.rc-title{font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:14px;letter-spacing:-0.02em;color:var(--ink);margin-bottom:4px;}
+.rc-title{font-family:'Scoutie Sans',system-ui,sans-serif;font-weight:400;font-size:14px;letter-spacing:-0.02em;color:var(--ink);margin-bottom:4px;}
 .rc-desc{font-size:12px;color:var(--ink-soft);line-height:1.4;}
 
 /* PAGE NAV */
@@ -283,7 +293,7 @@ code{font-family:'Space Mono',monospace;font-size:12px;background:var(--cream-de
 .ai-live{background:var(--paper);border:1px solid var(--line-mid);border-radius:14px;overflow:hidden;margin:20px 0;}
 .ai-live-head{background:var(--ink);padding:14px 18px;display:flex;align-items:center;gap:10px;position:relative;overflow:hidden;}
 .ai-live-head::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:var(--rainbow);}
-.ai-live-title{font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:500;color:var(--cream);letter-spacing:-0.02em;}
+.ai-live-title{font-family:'Scoutie Sans',system-ui,sans-serif;font-size:13px;font-weight:400;color:var(--cream);letter-spacing:-0.02em;}
 .ai-live-badge{font-family:'Space Mono',monospace;font-size:9px;padding:2px 7px;border-radius:999px;background:transparent;border:1px solid #A8CE8F;color:#A8CE8F;text-transform:uppercase;letter-spacing:0.06em;font-weight:400;}
 .ai-live-body{padding:16px;}
 .ai-chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;}
@@ -415,8 +425,7 @@ code{font-family:'Space Mono',monospace;font-size:12px;background:var(--cream-de
 
 <nav class="top-nav">
   <button class="nav-brand" onclick="nav('intro')">
-    <span class="bm">OH</span>
-    <span class="bn">Off Hours</span>
+    <span class="brand-lockup"><svg class="brand-clock" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 13 L13 3 A10 10 0 0 1 23 13 Z" fill="#4FB46C"/><circle cx="13" cy="13" r="11.5" fill="none" stroke="currentColor" stroke-width="3"/></svg><span class="brand-word">ff Hours</span></span>
     <span class="bb">Docs</span>
   </button>
   <div class="nav-mid">
@@ -681,7 +690,7 @@ code{font-family:'Space Mono',monospace;font-size:12px;background:var(--cream-de
     <div class="demo-body" style="padding:0;background:var(--cream);">
       <!-- All accounts row -->
       <div style="padding:10px 12px;background:var(--moss-tint);display:flex;align-items:center;gap:10px;">
-        <span style="display:grid;place-items:center;width:22px;height:22px;border-radius:6px;background:linear-gradient(135deg,var(--moss) 0%,var(--moss-bright) 100%);color:var(--cream);font-family:'Space Grotesk',sans-serif;font-size:9px;font-weight:600;letter-spacing:-0.03em;">ALL</span>
+        <span style="display:grid;place-items:center;width:22px;height:22px;border-radius:6px;background:linear-gradient(135deg,var(--moss) 0%,var(--moss-bright) 100%);color:var(--cream);font-family:'Scoutie Sans',system-ui,sans-serif;font-size:9px;font-weight:600;letter-spacing:-0.03em;">ALL</span>
         <div style="flex:1;min-width:0;">
           <div style="font-size:12.5px;font-weight:500;color:var(--moss);">All accounts</div>
           <div style="font-family:'Space Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:0.05em;color:var(--ink-faint);">aggregated</div>
@@ -1299,7 +1308,7 @@ code{font-family:'Space Mono',monospace;font-size:12px;background:var(--cream-de
         <div style="display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border:1px solid var(--line-mid);border-radius:999px;background:var(--cream);font-family:'Space Mono',monospace;font-size:9px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:0.06em;">
           <span style="width:6px;height:6px;border-radius:50%;background:var(--moss);"></span>AI Assistant
         </div>
-        <div style="font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:18px;letter-spacing:-0.025em;color:var(--ink);margin-top:10px;">Build a rule in plain English</div>
+        <div style="font-family:'Scoutie Sans',system-ui,sans-serif;font-weight:500;font-size:18px;letter-spacing:-0.025em;color:var(--ink);margin-top:10px;">Build a rule in plain English</div>
         <div style="display:flex;gap:8px;margin-top:12px;align-items:stretch;">
           <div style="flex:1;background:var(--cream);border:1px solid var(--line-mid);border-radius:999px;padding:9px 14px;font-size:12.5px;color:var(--ink);">Boost Sponsored Products budgets 25% every Friday 5pm, reset Sunday night</div>
           <div style="padding:0 16px;border-radius:999px;background:var(--ink);color:var(--cream);font-size:12px;font-weight:500;display:flex;align-items:center;gap:6px;">Build <span style="width:18px;height:18px;border-radius:50%;background:var(--cream);color:var(--ink);display:grid;place-items:center;font-size:10px;">→</span></div>
@@ -1418,26 +1427,26 @@ code{font-family:'Space Mono',monospace;font-size:12px;background:var(--cream-de
     <div class="demo-body" style="padding:0;">
       <div style="display:grid;grid-template-columns:64px 28px 1fr auto;gap:12px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);">
         <div style="font-family:'Space Mono',monospace;font-size:10px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:0.04em;font-weight:400;"><div style="color:var(--ink);">11:00</div><div style="font-size:9.5px;font-weight:400;text-transform:none;letter-spacing:0;color:var(--ink-faint);">3 min ago</div></div>
-        <div style="width:24px;height:24px;border-radius:6px;background:var(--ink);color:var(--cream);display:grid;place-items:center;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:10px;">OH</div>
+        <div style="width:24px;height:24px;border-radius:6px;background:var(--ink);color:var(--cream);display:grid;place-items:center;font-family:'Scoutie Sans',system-ui,sans-serif;font-weight:600;font-size:10px;">OH</div>
         <div style="font-size:13px;color:var(--ink);"><span style="font-weight:500;">Off Hours</span> <span style="color:var(--ink-soft);">enabled</span> <span style="font-family:'Space Mono',monospace;font-size:12px;font-weight:400;padding:1px 5px;border-radius:4px;background:transparent;border:1px solid var(--line-mid);">24 campaigns</span> <span style="display:inline-flex;align-items:center;gap:5px;padding:1px 8px;border-radius:999px;background:transparent;border:1px solid var(--line-mid);font-family:'Space Mono',monospace;font-size:10px;font-weight:400;text-transform:uppercase;letter-spacing:0.04em;color:var(--ink-soft);"><span style="width:5px;height:5px;border-radius:50%;background:var(--peach-deep);"></span>Weekday morning</span></div>
         <div style="font-family:'Space Mono',monospace;font-size:10px;font-weight:400;color:var(--moss);">+24</div>
       </div>
       <div style="display:grid;grid-template-columns:64px 28px 1fr auto;gap:12px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);">
         <div style="font-family:'Space Mono',monospace;font-size:10px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:0.04em;font-weight:400;"><div style="color:var(--ink);">10:00</div><div style="font-size:9.5px;font-weight:400;text-transform:none;letter-spacing:0;color:var(--ink-faint);">1h ago</div></div>
-        <div style="width:24px;height:24px;border-radius:6px;background:var(--ink);color:var(--cream);display:grid;place-items:center;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:10px;">OH</div>
+        <div style="width:24px;height:24px;border-radius:6px;background:var(--ink);color:var(--cream);display:grid;place-items:center;font-family:'Scoutie Sans',system-ui,sans-serif;font-weight:600;font-size:10px;">OH</div>
         <div style="font-size:13px;color:var(--ink);"><span style="font-weight:500;">Off Hours</span> <span style="color:var(--ink-soft);">raised daily budget on</span> <span style="font-family:'Space Mono',monospace;font-size:12px;font-weight:400;padding:1px 5px;border-radius:4px;background:transparent;border:1px solid var(--line-mid);">6 campaigns</span> <span style="display:inline-flex;align-items:center;gap:5px;padding:1px 8px;border-radius:999px;background:transparent;border:1px solid var(--line-mid);font-family:'Space Mono',monospace;font-size:10px;font-weight:400;text-transform:uppercase;letter-spacing:0.04em;color:var(--ink-soft);"><span style="width:5px;height:5px;border-radius:50%;background:var(--butter-deep);"></span>Weekend boost</span></div>
         <div style="font-family:'Space Mono',monospace;font-size:10px;font-weight:400;color:var(--ink);">+30%</div>
       </div>
       <div style="display:grid;grid-template-columns:64px 28px 1fr auto;gap:12px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);">
         <div style="font-family:'Space Mono',monospace;font-size:10px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:0.04em;font-weight:400;"><div style="color:var(--ink);">06:00</div><div style="font-size:9.5px;font-weight:400;text-transform:none;letter-spacing:0;color:var(--ink-faint);">5h ago</div></div>
-        <div style="width:24px;height:24px;border-radius:6px;background:var(--ink);color:var(--cream);display:grid;place-items:center;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:10px;">OH</div>
+        <div style="width:24px;height:24px;border-radius:6px;background:var(--ink);color:var(--cream);display:grid;place-items:center;font-family:'Scoutie Sans',system-ui,sans-serif;font-weight:600;font-size:10px;">OH</div>
         <div style="font-size:13px;color:var(--ink);"><span style="font-weight:500;">Off Hours</span> <span style="color:var(--ink-soft);">paused</span> <span style="font-family:'Space Mono',monospace;font-size:12px;font-weight:400;padding:1px 5px;border-radius:4px;background:transparent;border:1px solid var(--line-mid);">18 campaigns</span> <span style="display:inline-flex;align-items:center;gap:5px;padding:1px 8px;border-radius:999px;background:transparent;border:1px solid var(--line-mid);font-family:'Space Mono',monospace;font-size:10px;font-weight:400;text-transform:uppercase;letter-spacing:0.04em;color:var(--ink-soft);"><span style="width:5px;height:5px;border-radius:50%;background:var(--peach-deep);"></span>Overnight pause</span></div>
         <div style="font-family:'Space Mono',monospace;font-size:10px;font-weight:400;color:var(--ink-faint);">-18</div>
       </div>
       <div style="display:grid;grid-template-columns:64px 28px 1fr auto;gap:12px;align-items:center;padding:12px 16px;position:relative;">
         <div aria-hidden style="position:absolute;left:0;top:8px;bottom:8px;width:3px;border-radius:0 999px 999px 0;background:var(--butter-deep);"></div>
         <div style="font-family:'Space Mono',monospace;font-size:10px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:0.04em;font-weight:400;padding-left:8px;"><div style="color:var(--ink);">06:00</div><div style="font-size:9.5px;font-weight:400;text-transform:none;letter-spacing:0;color:var(--ink-faint);">5h ago</div></div>
-        <div style="width:24px;height:24px;border-radius:6px;background:var(--butter-deep);color:var(--ink);display:grid;place-items:center;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:10px;">OH</div>
+        <div style="width:24px;height:24px;border-radius:6px;background:var(--butter-deep);color:var(--ink);display:grid;place-items:center;font-family:'Scoutie Sans',system-ui,sans-serif;font-weight:600;font-size:10px;">OH</div>
         <div style="font-size:13px;color:var(--ink);"><span style="font-weight:500;">Off Hours</span> <span style="color:var(--ink-soft);">triggered ACOS alert on</span> <span style="font-family:'Space Mono',monospace;font-size:12px;font-weight:400;padding:1px 5px;border-radius:4px;background:transparent;border:1px solid var(--line-mid);">3 campaigns</span> <span style="display:inline-flex;align-items:center;gap:5px;padding:1px 8px;border-radius:999px;background:transparent;border:1px solid var(--line-mid);font-family:'Space Mono',monospace;font-size:10px;font-weight:400;text-transform:uppercase;letter-spacing:0.04em;color:var(--ink-soft);"><span style="width:5px;height:5px;border-radius:50%;background:var(--mint-deep);"></span>ACOS threshold</span> <span style="padding:1px 8px;border-radius:999px;background:transparent;border:1px solid var(--butter-deep);color:#7a5c00;font-family:'Space Mono',monospace;font-size:9.5px;font-weight:400;text-transform:uppercase;letter-spacing:0.06em;">Warning</span></div>
         <div style="font-family:'Space Mono',monospace;font-size:10px;font-weight:400;color:#7a5c00;">Alert</div>
       </div>
@@ -1878,7 +1887,7 @@ code{font-family:'Space Mono',monospace;font-size:12px;background:var(--cream-de
           <div>Today</div>
           <div style="color:var(--ink);font-size:11px;margin-top:1px;">02:32 PM</div>
         </div>
-        <div style="width:24px;height:24px;border-radius:50%;background:var(--moss);color:var(--cream);display:grid;place-items:center;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:10px;letter-spacing:-0.03em;">AV</div>
+        <div style="width:24px;height:24px;border-radius:50%;background:var(--moss);color:var(--cream);display:grid;place-items:center;font-family:'Scoutie Sans',system-ui,sans-serif;font-weight:600;font-size:10px;letter-spacing:-0.03em;">AV</div>
         <div style="min-width:0;">
           <div style="font-size:13px;color:var(--ink);display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
             <span><span style="font-weight:500;">Avery</span> <span style="color:var(--ink-soft);">edited rule</span></span>
@@ -2176,7 +2185,7 @@ code{font-family:'Space Mono',monospace;font-size:12px;background:var(--cream-de
           <div>Today</div>
           <div style="color:var(--ink);font-size:11px;margin-top:1px;">02:32 PM</div>
         </div>
-        <div style="width:24px;height:24px;border-radius:50%;background:var(--moss);color:var(--cream);display:grid;place-items:center;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:10px;letter-spacing:-0.03em;">AV</div>
+        <div style="width:24px;height:24px;border-radius:50%;background:var(--moss);color:var(--cream);display:grid;place-items:center;font-family:'Scoutie Sans',system-ui,sans-serif;font-weight:600;font-size:10px;letter-spacing:-0.03em;">AV</div>
         <div style="min-width:0;">
           <div style="font-size:13px;color:var(--ink);display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
             <span><span style="font-weight:500;">Avery</span> <span style="color:var(--ink-soft);">edited rule</span></span>
@@ -2269,30 +2278,30 @@ code{font-family:'Space Mono',monospace;font-size:12px;background:var(--cream-de
     <div class="demo-bar"><div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div><div class="demo-url">dashboard.off-hours.app → Workspace → Team</div></div>
     <div class="demo-body" style="padding:0;">
       <div style="padding:10px 16px;border-bottom:1px solid var(--line);background:var(--paper);display:flex;align-items:center;justify-content:space-between;">
-        <div style="font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:14px;letter-spacing:-0.02em;">Team members</div>
+        <div style="font-family:'Scoutie Sans',system-ui,sans-serif;font-weight:500;font-size:14px;letter-spacing:-0.02em;">Team members</div>
         <div style="padding:6px 12px;border-radius:999px;background:var(--moss);color:var(--cream);font-size:12px;font-weight:500;cursor:pointer;">+ Invite member</div>
       </div>
       <div style="padding:0 16px;">
         <div style="display:grid;grid-template-columns:32px 1fr auto auto;gap:10px;align-items:center;padding:12px 0;border-bottom:1px dashed var(--line);">
-          <div style="width:30px;height:30px;border-radius:50%;background:var(--moss);color:var(--cream);display:grid;place-items:center;font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:12px;">A</div>
+          <div style="width:30px;height:30px;border-radius:50%;background:var(--moss);color:var(--cream);display:grid;place-items:center;font-family:'Scoutie Sans',system-ui,sans-serif;font-weight:500;font-size:12px;">A</div>
           <div><div style="font-size:13px;font-weight:500;color:var(--ink);">Avery</div><div style="font-family:'Space Mono',monospace;font-size:9px;color:var(--ink-faint);">avery@harborkitchen.com</div></div>
           <div style="font-family:'Space Mono',monospace;font-size:9px;padding:2px 7px;border-radius:4px;background:transparent;border:1px solid var(--moss);color:var(--moss);font-weight:400;text-transform:uppercase;letter-spacing:0.06em;">Owner</div>
           <div style="width:18px;"></div>
         </div>
         <div style="display:grid;grid-template-columns:32px 1fr auto auto;gap:10px;align-items:center;padding:12px 0;border-bottom:1px dashed var(--line);">
-          <div style="width:30px;height:30px;border-radius:50%;background:var(--sky-deep);color:var(--ink);display:grid;place-items:center;font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:12px;">E</div>
+          <div style="width:30px;height:30px;border-radius:50%;background:var(--sky-deep);color:var(--ink);display:grid;place-items:center;font-family:'Scoutie Sans',system-ui,sans-serif;font-weight:500;font-size:12px;">E</div>
           <div><div style="font-size:13px;font-weight:500;color:var(--ink);">Elena</div><div style="font-family:'Space Mono',monospace;font-size:9px;color:var(--ink-faint);">elena@harborkitchen.com</div></div>
           <div style="font-family:'Space Mono',monospace;font-size:9px;padding:2px 7px;border-radius:4px;background:transparent;border:1px solid #2c5866;color:#2c5866;font-weight:400;text-transform:uppercase;letter-spacing:0.06em;">Admin</div>
           <div style="color:var(--ink-faint);font-size:16px;cursor:pointer;">⋯</div>
         </div>
         <div style="display:grid;grid-template-columns:32px 1fr auto auto;gap:10px;align-items:center;padding:12px 0;border-bottom:1px dashed var(--line);">
-          <div style="width:30px;height:30px;border-radius:50%;background:var(--mint-deep);color:var(--ink);display:grid;place-items:center;font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:12px;">J</div>
+          <div style="width:30px;height:30px;border-radius:50%;background:var(--mint-deep);color:var(--ink);display:grid;place-items:center;font-family:'Scoutie Sans',system-ui,sans-serif;font-weight:500;font-size:12px;">J</div>
           <div><div style="font-size:13px;font-weight:500;color:var(--ink);">Jordan</div><div style="font-family:'Space Mono',monospace;font-size:9px;color:var(--ink-faint);">jordan@harborkitchen.com</div></div>
           <div style="font-family:'Space Mono',monospace;font-size:9px;padding:2px 7px;border-radius:4px;background:transparent;border:1px solid var(--mint-deep);color:var(--mint-deep);font-weight:400;text-transform:uppercase;letter-spacing:0.06em;">Editor</div>
           <div style="color:var(--ink-faint);font-size:16px;cursor:pointer;">⋯</div>
         </div>
         <div style="display:grid;grid-template-columns:32px 1fr auto auto;gap:10px;align-items:center;padding:12px 0;">
-          <div style="width:30px;height:30px;border-radius:50%;background:var(--butter);color:var(--ink);display:grid;place-items:center;font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:12px;">M</div>
+          <div style="width:30px;height:30px;border-radius:50%;background:var(--butter);color:var(--ink);display:grid;place-items:center;font-family:'Scoutie Sans',system-ui,sans-serif;font-weight:500;font-size:12px;">M</div>
           <div><div style="font-size:13px;font-weight:500;color:var(--ink);">Marcus</div><div style="font-family:'Space Mono',monospace;font-size:9px;color:var(--ink-faint);">marcus@harborkitchen.com</div></div>
           <div style="font-family:'Space Mono',monospace;font-size:9px;padding:2px 7px;border-radius:4px;background:transparent;border:1px solid #7a5c00;color:#7a5c00;font-weight:400;text-transform:uppercase;letter-spacing:0.06em;">Analyst</div>
           <div style="color:var(--ink-faint);font-size:16px;cursor:pointer;">⋯</div>
@@ -2346,19 +2355,19 @@ code{font-family:'Space Mono',monospace;font-size:12px;background:var(--cream-de
         <div style="background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px;position:relative;overflow:hidden;">
           <div style="position:absolute;top:0;left:0;right:0;height:2px;background:var(--line-mid);border-radius:10px 10px 0 0;"></div>
           <div style="font-family:'Space Mono',monospace;font-size:9px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:6px;">Free trial</div>
-          <div style="font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:20px;letter-spacing:-0.03em;color:var(--ink);margin-bottom:2px;">14 days</div>
+          <div style="font-family:'Scoutie Sans',system-ui,sans-serif;font-weight:500;font-size:20px;letter-spacing:-0.03em;color:var(--ink);margin-bottom:2px;">14 days</div>
           <div style="font-size:11px;color:var(--ink-soft);">No card required</div>
         </div>
         <div style="background:var(--ink);border-radius:10px;padding:14px;position:relative;overflow:hidden;">
           <div style="position:absolute;top:0;left:0;right:0;height:2px;background:var(--rainbow);border-radius:10px 10px 0 0;"></div>
           <div style="font-family:'Space Mono',monospace;font-size:9px;color:rgba(245,241,232,0.5);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:6px;">Monthly · Current plan</div>
-          <div style="font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:20px;letter-spacing:-0.03em;color:var(--cream);margin-bottom:2px;">$149<span style="font-size:11px;font-weight:400;color:rgba(245,241,232,0.5);">/mo/seller</span></div>
+          <div style="font-family:'Scoutie Sans',system-ui,sans-serif;font-weight:500;font-size:20px;letter-spacing:-0.03em;color:var(--cream);margin-bottom:2px;">$149<span style="font-size:11px;font-weight:400;color:rgba(245,241,232,0.5);">/mo/seller</span></div>
           <div style="font-size:11px;color:rgba(245,241,232,0.55);">All marketplaces included</div>
         </div>
         <div style="background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px;position:relative;overflow:hidden;">
           <div style="position:absolute;top:0;left:0;right:0;height:2px;background:var(--mint-deep);border-radius:10px 10px 0 0;"></div>
           <div style="font-family:'Space Mono',monospace;font-size:9px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:6px;">Annual</div>
-          <div style="font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:20px;letter-spacing:-0.03em;color:var(--ink);margin-bottom:2px;">$1,520<span style="font-size:11px;font-weight:400;color:var(--ink-faint);">/yr/seller</span></div>
+          <div style="font-family:'Scoutie Sans',system-ui,sans-serif;font-weight:500;font-size:20px;letter-spacing:-0.03em;color:var(--ink);margin-bottom:2px;">$1,520<span style="font-size:11px;font-weight:400;color:var(--ink-faint);">/yr/seller</span></div>
           <div style="font-size:11px;color:var(--ink-soft);">Save 15 percent</div>
         </div>
       </div>
