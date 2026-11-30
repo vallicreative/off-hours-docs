@@ -93,7 +93,7 @@ def block_meta(block: str):
 
 def build_head(head: str, key: str, title: str, desc: str) -> str:
     url = page_url(key)
-    full_title = f"{title} &mdash; {SITE_TITLE_SUFFIX}" if title else SITE_TITLE_SUFFIX
+    full_title = f"{title} &middot; {SITE_TITLE_SUFFIX}" if title else SITE_TITLE_SUFFIX
 
     head = head.replace("<title>Off Hours Docs</title>", f"<title>{full_title}</title>")
     head = re.sub(
