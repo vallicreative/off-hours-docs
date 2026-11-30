@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bid adjustments &mdash; Off Hours Docs</title>
+<meta name="description" id="metaDesc" content="Step keyword and target bids up or down on each target's own trailing ROAS. One step per target per cooldown, never past the ceiling or floor you set, every change undoable.">
+<link rel="canonical" id="canonicalLink" href="https://docs.off-hours.app/bid-adjustments">
+<meta property="og:site_name" content="Off Hours Docs">
+<meta property="og:type" content="website">
+<meta property="og:title" id="ogTitle" content="Bid adjustments &mdash; Off Hours Docs">
+<meta property="og:description" id="ogDesc" content="Step keyword and target bids up or down on each target's own trailing ROAS. One step per target per cooldown, never past the ceiling or floor you set, every change undoable.">
+<meta property="og:url" id="ogUrl" content="https://docs.off-hours.app/bid-adjustments">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preload" href="/fonts/scoutie-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Scoutie Sans (display/headline face). Self-hosted, OFL-1.1. Weight 400 only. */
+@font-face{
+  font-family:"Scoutie Sans";font-style:normal;font-weight:400;font-display:swap;
+  src:url("/fonts/scoutie-sans-latin-400-normal.woff2") format("woff2"),
+      url("/fonts/scoutie-sans-latin-400-normal.woff") format("woff");
+}
+:root{
+  --cream:#F5F1E8;--cream-deep:#EDE6D5;--paper:#FAF7EE;
+  --ink:#0F2A1E;--ink-soft:#3D5448;--ink-faint:#6B7E73;
+  --line:rgba(15,42,30,0.08);--line-mid:rgba(15,42,30,0.14);--line-strong:rgba(15,42,30,0.22);
+  --moss:#1a4d3a;--moss-bright:#2C6E52;--moss-tint:rgba(26,77,58,0.08);
+  --butter:#F5E6A8;--butter-deep:#EAD173;--sky:#CDE1E8;--sky-deep:#A9CBD6;
+  --coral:#FF8A66;--mint:#C9E2B8;--mint-deep:#A8CE8F;--lilac:#D4C8E8;
+  --peach:#FFD4B8;--peach-deep:#F7B894;
+  --rainbow:linear-gradient(90deg,#FF8A66 0%,#F7B894 20%,#EAD173 40%,#A8CE8F 62%,#A9CBD6 82%,#D4C8E8 100%);
+  --sidebar-w:260px;--nav-h:56px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--cream);color:var(--ink);font-family:'Inter',sans-serif;font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased;}
+.grid-bg{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse at 70% 10%,rgba(0,0,0,0.4),transparent 80%);}
+.pb{position:fixed;top:0;left:0;height:2px;background:var(--rainbow);z-index:200;transition:width 0.1s;pointer-events:none;}
+
+/* NAV */
+.top-nav{position:fixed;top:0;left:0;right:0;z-index:100;height:var(--nav-h);background:rgba(245,241,232,0.93);backdrop-filter:blur(12px);border-bottom:1px solid var(--line-mid);display:flex;align-items:center;}
+.nav-brand{width:var(--sidebar-w);display:flex;align-items:center;gap:10px;padding:0 20px;text-decoration:none;color:var(--ink);border-right:1px solid var(--line);height:100%;flex-shrink:0;cursor:pointer;background:none;border-top:none;border-bottom:none;font-family:inherit;}
+.brand-lockup{display:inline-flex;align-items:center;gap:2px;font-size:28px;}
+.brand-clock{width:0.72em;height:0.72em;flex-shrink:0;}
+.brand-word{font-family:'Scoutie Sans',system-ui,sans-serif;font-weight:400;font-size:1em;line-height:1;letter-spacing:-0.035em;color:var(--ink);}
+.bb{font-family:'Space Mono',monospace;font-size:9px;padding:2px 6px;border-radius:4px;background:var(--moss-tint);color:var(--moss);text-transform:uppercase;letter-spacing:0.06em;}
+.nav-mid{flex:1;display:flex;align-items:center;padding:0 24px;gap:16px;}
+.nav-search{display:flex;align-items:center;gap:8px;padding:6px 12px;border-radius:8px;background:var(--paper);border:1px solid var(--line-mid);font-size:12.5px;color:var(--ink-faint);cursor:pointer;min-width:220px;transition:border-color 0.2s;}
+.nav-search:hover{border-color:var(--line-strong);}
+.nav-search svg{width:13px;height:13px;flex-shrink:0;}
+.nav-search .kbd{margin-left:auto;font-family:'Space Mono',monospace;font-size:10px;}
+.nav-right{display:flex;align-items:center;gap:8px;padding:0 20px;}
+.nlink{font-size:13px;color:var(--ink-soft);text-decoration:none;padding:5px 10px;border-radius:6px;transition:background 0.2s;}
+.nlink:hover{background:var(--moss-tint);color:var(--ink);}
+.ncta{display:inline-flex;align-items:center;gap:8px;padding:7px 8px 7px 14px;border-radius:999px;background:var(--moss);color:var(--cream);font-size:12.5px;font-weight:500;text-decoration:none;transition:background 0.2s;}
+.ncta:hover{background:var(--ink);}
+.ncta .arr{width:20px;height:20px;border-radius:50%;background:var(--cream);color:var(--moss);display:grid;place-items:center;font-size:10px;}
+
+/* LAYOUT */
+.layout{display:grid;grid-template-columns:var(--sidebar-w) 1fr;min-height:100vh;padding-top:var(--nav-h);position:relative;z-index:1;}
+
+/* SIDEBAR */
+.sidebar{position:sticky;top:var(--nav-h);height:calc(100vh - var(--nav-h));overflow-y:auto;border-right:1px solid var(--line);padding:16px 0 40px;background:rgba(245,241,232,0.5);}
+.sidebar::-webkit-scrollbar{width:3px;}
+.sidebar::-webkit-scrollbar-thumb{background:var(--line-mid);border-radius:2px;}
+.sl{font-family:'Space Mono',monospace;font-size:10px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:0.08em;padding:12px 16px 5px;display:block;}
+.si{display:flex;align-items:center;gap:9px;padding:6px 12px 6px 16px;color:var(--ink-soft);cursor:pointer;font-size:13px;transition:background 0.15s,color 0.15s;position:relative;border:none;background:transparent;width:100%;text-align:left;font-family:'Inter',sans-serif;}
+.si:hover{background:var(--moss-tint);color:var(--ink);}
+.si.active{color:var(--moss);font-weight:500;}
+.si.active::before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:2.5px;background:var(--moss);border-radius:999px;}
+.si svg{width:14px;height:14px;opacity:0.55;flex-shrink:0;}
+.si.active svg{opacity:1;}
+.sbadge{margin-left:auto;font-family:'Space Mono',monospace;font-size:9px;padding:1px 5px;border-radius:4px;background:transparent;border:1px solid var(--moss);color:var(--moss);font-weight:400;text-transform:uppercase;letter-spacing:0.06em;}
+.snew{margin-left:auto;font-family:'Space Mono',monospace;font-size:9px;padding:1px 5px;border-radius:4px;background:transparent;border:1px solid #6b4e00;color:#6b4e00;font-weight:400;text-transform:uppercase;letter-spacing:0.06em;}
+.sdiv{height:1px;background:var(--line);margin:8px 16px;}
+
+/* CONTENT */
+.cwrap{display:flex;min-width:0;}
+.content{flex:1;padding:48px 56px 120px;min-width:0;max-width:820px;}
+.doc-page{display:none;}
+.doc-page.active{display:block;animation:pageIn 0.22s ease;}
+@keyframes pageIn{from{opacity:0;transform:translateY(5px);}to{opacity:1;transform:translateY(0);}}
+
+/* TYPOGRAPHY */
+.bc{display:flex;align-items:center;gap:6px;font-family:'Space Mono',monospace;font-size:10px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:24px;}
+.bc .sep{opacity:0.4;}
+.bc .cur{color:var(--ink);}
+.ptag{display:inline-flex;align-items:center;gap:6px;font-family:'Space Mono',monospace;font-size:10px;color:var(--moss);text-transform:uppercase;letter-spacing:0.08em;font-weight:400;margin-bottom:12px;}
+.ptag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--moss);box-shadow:0 0 6px rgba(44,110,82,0.5);}
+.ptitle{font-family:'Scoutie Sans',system-ui,sans-serif;font-weight:400;font-size:30px;line-height:1.1;letter-spacing:-0.03em;color:var(--ink);margin-bottom:10px;}
+.pdesc{font-size:15px;color:var(--ink-soft);line-height:1.6;max-width:580px;letter-spacing:-0.005em;margin-bottom:24px;}
+.rr{height:3px;background:var(--rainbow);border-radius:999px;width:100px;margin-bottom:32px;}
+.h2{font-family:'Scoutie Sans',system-ui,sans-serif;font-weight:400;font-size:19px;letter-spacing:-0.025em;color:var(--ink);margin:40px 0 10px;padding-top:40px;border-top:1px solid var(--line);}
+.h2.f{border-top:none;padding-top:0;margin-top:0;}
+.h3{font-family:'Scoutie Sans',system-ui,sans-serif;font-weight:400;font-size:15px;letter-spacing:-0.02em;color:var(--ink);margin:22px 0 8px;}
+.p{font-size:14px;color:var(--ink-soft);line-height:1.75;margin-bottom:14px;letter-spacing:-0.005em;}
+.p a,.dl{color:var(--moss);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;cursor:pointer;background:none;border:none;font-size:14px;font-family:'Inter',sans-serif;padding:0;line-height:inherit;}
+.ul{list-style:none;margin:10px 0 16px;display:flex;flex-direction:column;gap:6px;}
+.ul li{font-size:14px;color:var(--ink-soft);line-height:1.6;padding-left:18px;position:relative;letter-spacing:-0.005em;}
+.ul li::before{content:"";position:absolute;left:0;top:8px;width:5px;height:5px;border-radius:50%;background:var(--mint-deep);}
+code{font-family:'Space Mono',monospace;font-size:12px;background:var(--cream-deep);border:1px solid var(--line-mid);padding:1px 5px;border-radius:4px;color:var(--moss);}
+
+/* CALLOUTS */
+.ca{border-radius:12px;padding:14px 16px;margin:18px 0;display:flex;gap:12px;align-items:flex-start;}
+.ca.info{background:rgba(169,203,214,0.2);border:1px solid rgba(169,203,214,0.5);}
+.ca.tip{background:rgba(168,206,143,0.18);border:1px solid rgba(168,206,143,0.4);}
+.ca.warn{background:rgba(234,209,115,0.25);border:1px solid rgba(234,209,115,0.6);}
+.ca svg{width:16px;height:16px;flex-shrink:0;margin-top:2px;}
+.ca.info svg{color:#2c5866;}.ca.tip svg{color:var(--moss);}.ca.warn svg{color:#7a5c00;}
+.ca-t{font-size:13px;font-weight:600;margin-bottom:3px;}
+.ca.info .ca-t{color:#2c5866;}.ca.tip .ca-t{color:var(--moss);}.ca.warn .ca-t{color:#7a5c00;}
+.ca-x{font-size:13px;color:var(--ink-soft);line-height:1.5;}
+
+/* STEPS */
+.steps{display:flex;flex-direction:column;margin:18px 0;}
+.step{display:flex;gap:16px;padding:18px 0;border-bottom:1px dashed var(--line);}
+.step:last-child{border-bottom:none;}
+.snum{width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--cream);display:grid;place-items:center;flex-shrink:0;font-family:'Space Mono',monospace;font-size:11px;font-weight:400;margin-top:1px;}
+.stitle{font-size:14px;font-weight:600;color:var(--ink);margin-bottom:4px;letter-spacing:-0.005em;}
+.sdesc{font-size:13.5px;color:var(--ink-soft);line-height:1.65;letter-spacing:-0.005em;}
+
+/* TABLE */
+.tbl{width:100%;border-collapse:collapse;margin:16px 0;font-size:13px;}
+.tbl th{text-align:left;padding:9px 14px;font-family:'Space Mono',monospace;font-size:10px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:0.06em;border-bottom:1px solid var(--line-mid);font-weight:400;}
+.tbl td{padding:10px 14px;border-bottom:1px dashed var(--line);color:var(--ink-soft);vertical-align:top;}
+.tbl tr:last-child td{border-bottom:none;}
+.tbl td:first-child{color:var(--ink);font-weight:500;}
+
+/* DEMO FRAMES */
+.demo{border-radius:14px;overflow:hidden;border:1px solid var(--line-mid);box-shadow:0 16px 48px rgba(15,42,30,0.08);margin:20px 0;position:relative;background:var(--cream);}
+.demo::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--rainbow);z-index:2;}
+.demo-bar{background:var(--paper);border-bottom:1px solid var(--line);padding:10px 14px;display:flex;align-items:center;gap:8px;}
+.dots{display:flex;gap:5px;}
+.dot{width:10px;height:10px;border-radius:50%;}
+.dot.r{background:#FF6B6B;}.dot.y{background:#FFD93D;}.dot.g{background:#6BCB77;}
+.demo-url{flex:1;text-align:center;font-family:'Space Mono',monospace;font-size:10px;color:var(--ink-faint);}
+.demo-body{padding:20px;}
+
+/* MINI DASH */
+.dm{background:var(--cream);font-size:11px;}
+.dm-top{background:var(--ink);color:var(--cream);padding:14px 18px;position:relative;overflow:hidden;}
+.dm-top::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:var(--rainbow);}
+.dm-status{display:inline-flex;align-items:center;gap:6px;padding:3px 8px;border-radius:999px;background:transparent;border:1px solid #A8CE8F;font-family:'Space Mono',monospace;font-size:9px;color:#A8CE8F;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px;font-weight:400;}
+.dm-pulse{width:5px;height:5px;border-radius:50%;background:#A8CE8F;box-shadow:0 0 6px rgba(168,206,143,0.8);animation:pulse 2.2s ease-in-out infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.5;transform:scale(0.8);}}
+.dm-hl{font-family:'Scoutie Sans',system-ui,sans-serif;font-size:14px;font-weight:400;letter-spacing:-0.02em;}
+.dm-hl .num{color:var(--butter-deep);}
+.dm-strip{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(245,241,232,0.1);margin-top:10px;padding-top:10px;}
+.dm-cell{padding:0 10px;border-right:1px solid rgba(245,241,232,0.08);}
+.dm-cell:first-child{padding-left:0;}.dm-cell:last-child{border-right:none;}
+.dm-lbl{font-family:'Space Mono',monospace;font-size:8px;color:rgba(245,241,232,0.4);text-transform:uppercase;letter-spacing:0.08em;}
+.dm-val{font-family:'Scoutie Sans',system-ui,sans-serif;font-size:16px;font-weight:400;margin-top:2px;}
+.dm-val .g{color:#A8CE8F;}.dm-val .a{color:#EAD173;}
+.dm-body{padding:12px;}
+.dm-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;}
+.dmc{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:8px;position:relative;overflow:hidden;}
+.dmc::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;}
+.dmc.c1::before{background:#F7B894;}.dmc.c2::before{background:#EAD173;}.dmc.c3::before{background:#A9CBD6;}.dmc.c4::before{background:#A8CE8F;}
+.dmc-l{font-family:'Space Mono',monospace;font-size:7px;color:var(--ink-faint);text-transform:uppercase;}
+.dmc-v{font-family:'Scoutie Sans',system-ui,sans-serif;font-size:14px;font-weight:400;margin-top:2px;}
+
+/* HEATMAP */
+.hg{display:grid;grid-template-columns:24px repeat(24,1fr);gap:1.5px;}
+.hh{text-align:center;font-family:'Space Mono',monospace;font-size:7px;color:var(--ink-faint);}
+.hday{display:flex;align-items:center;font-family:'Space Mono',monospace;font-size:7px;color:var(--ink-soft);text-transform:uppercase;}
+.hcell{aspect-ratio:1.8/1;border-radius:2px;background:rgba(15,42,30,0.05);transition:transform 0.2s;cursor:pointer;}
+.hcell:hover{transform:scale(1.4);z-index:2;position:relative;}
+.hcell.l1{background:#D4C8E8;opacity:0.6;}.hcell.l2{background:#A9CBD6;opacity:0.75;}.hcell.l3{background:#A8CE8F;opacity:0.85;}.hcell.l4{background:#EAD173;opacity:0.92;}.hcell.l5{background:#FF8A66;}
+.hcell.now{outline:1.5px solid var(--ink);outline-offset:1px;}
+.h-legend{display:flex;gap:12px;margin-top:8px;font-family:'Space Mono',monospace;font-size:9px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:0.06em;flex-wrap:wrap;}
+.hs{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:middle;}
+
+/* AI BUILDER */
+.rb{background:var(--paper);border:1px solid var(--line-mid);border-radius:12px;padding:16px;margin:16px 0;}
+.rb-lbl{font-family:'Space Mono',monospace;font-size:9px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:10px;}
+.rb-you{background:rgba(201,226,184,0.4);border:1px solid #A8CE8F;border-radius:12px 12px 2px 12px;padding:10px 14px;margin-left:40px;margin-bottom:8px;font-size:13px;color:var(--ink);line-height:1.5;}
+.rb-oh{background:var(--cream);border:1px solid var(--line-mid);border-radius:12px 12px 12px 2px;padding:10px 14px;margin-right:40px;margin-bottom:8px;font-size:13px;color:var(--ink-soft);line-height:1.5;}
+.rb-tag{font-family:'Space Mono',monospace;font-size:9px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;display:flex;align-items:center;gap:5px;}
+.rb-dot{width:5px;height:5px;border-radius:50%;background:var(--moss);}
+.rb-acts{display:flex;gap:6px;margin-top:10px;}
+.rb-p{padding:7px 14px;border-radius:999px;background:var(--moss);color:var(--cream);font-size:12px;font-weight:500;border:none;cursor:pointer;font-family:'Inter',sans-serif;}
+.rb-g{padding:7px 14px;border-radius:999px;background:transparent;color:var(--ink-soft);border:1px solid var(--line-mid);font-size:12px;cursor:pointer;font-family:'Inter',sans-serif;}
+
+/* ACTIVITY FEED */
+.feed-row{display:grid;grid-template-columns:54px 20px 1fr auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line);font-size:12px;}
+.feed-row:last-child{border-bottom:none;}
+.ft{font-family:'Space Mono',monospace;font-size:9px;color:var(--ink-faint);text-transform:uppercase;}
+.fi{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;}
+.fi.on{background:rgba(168,206,143,0.3);color:var(--moss);}
+.fi.off{background:rgba(15,42,30,0.08);color:var(--ink-soft);}
+.fi.bud{background:rgba(234,209,115,0.35);color:#7a5c00;}
+.fi.alt{background:rgba(255,138,102,0.25);color:#C24A2A;}
+.fi svg{width:9px;height:9px;}
+.fx{color:var(--ink);letter-spacing:-0.005em;}
+.fx b{font-weight:500;}
+.ftag{font-family:'Space Mono',monospace;font-size:9px;color:var(--ink-faint);text-transform:uppercase;margin-left:4px;}
+.fc{font-family:'Space Mono',monospace;font-size:9px;color:var(--ink-faint);}
+.fc.g{color:var(--moss);}.fc.w{color:#C24A2A;}
+
+/* CONNECT VISUAL */
+.cv{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:24px;margin:20px 0;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;}
+.cv-logos{display:flex;align-items:center;gap:16px;}
+.cv-logo{width:48px;height:48px;border-radius:10px;display:grid;place-items:center;font-family:'Scoutie Sans',system-ui,sans-serif;font-weight:400;font-size:13px;}
+.cv-logo.oh{background:var(--moss);color:var(--cream);}
+.cv-logo.az{background:#FF9900;color:white;}
+.cv-arrow{display:flex;flex-direction:column;align-items:center;gap:4px;}
+.cv-line{width:48px;height:2px;background:var(--rainbow);border-radius:999px;}
+.cv-lbl{font-family:'Space Mono',monospace;font-size:9px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:0.06em;}
+.cv-desc{font-size:12.5px;color:var(--ink-soft);max-width:340px;line-height:1.5;}
+
+/* INSIGHTS CARD */
+.ic{background:var(--cream);border:1px solid var(--line-mid);border-radius:12px;overflow:hidden;box-shadow:0 4px 20px rgba(15,42,30,0.06);}
+.ic-head{background:var(--paper);border-bottom:1px solid var(--line);padding:12px 16px;display:flex;align-items:center;justify-content:space-between;}
+.ic-title{font-family:'Scoutie Sans',system-ui,sans-serif;font-weight:400;font-size:13px;letter-spacing:-0.02em;}
+.ic-date{font-family:'Space Mono',monospace;font-size:9px;color:var(--ink-faint);text-transform:uppercase;}
+.ic-row{display:flex;gap:10px;padding:12px 16px;border-bottom:1px dashed var(--line);align-items:flex-start;}
+.ic-row:last-child{border-bottom:none;}
+.ic-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;margin-top:6px;}
+.ic-text{font-size:12.5px;color:var(--ink-soft);line-height:1.5;}
+.ic-text b{color:var(--ink);font-weight:500;}
+.ic-cta{font-family:'Space Mono',monospace;font-size:9px;color:var(--moss);text-transform:uppercase;letter-spacing:0.06em;font-weight:400;margin-top:3px;}
+
+/* RULE CARDS */
+.rcards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0;}
+.rcard{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px;position:relative;overflow:hidden;cursor:pointer;transition:transform 0.2s,border-color 0.2s;text-align:left;border-top:none;}
+.rcard:hover{transform:translateY(-2px);border-color:var(--line-strong);}
+.rcard::before{content:"";position:absolute;top:0;left:0;right:0;height:2.5px;}
+.rcard.c1::before{background:#F7B894;}.rcard.c2::before{background:#EAD173;}.rcard.c3::before{background:#A9CBD6;}.rcard.c4::before{background:#A8CE8F;}.rcard.c5::before{background:#B9A9D9;}
+.rc-lbl{font-family:'Space Mono',monospace;font-size:9px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;}
+.rc-title{font-family:'Scoutie Sans',system-ui,sans-serif;font-weight:400;font-size:14px;letter-spacing:-0.02em;color:var(--ink);margin-bottom:4px;}
+.rc-desc{font-size:12px;color:var(--ink-soft);line-height:1.4;}
+
+/* PAGE NAV */
+.pnav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:48px;padding-top:28px;border-top:1px solid var(--line);}
+.pnc{background:var(--paper);border:1px solid var(--line-mid);border-radius:10px;padding:14px 16px;cursor:pointer;transition:border-color 0.2s,transform 0.2s;display:flex;flex-direction:column;gap:3px;font-family:'Inter',sans-serif;}
+.pnc:hover{border-color:var(--line-strong);transform:translateY(-1px);}
+.pnc.r{text-align:right;}
+.pnc-dir{font-family:'Space Mono',monospace;font-size:9px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:0.08em;}
+.pnc-title{font-size:13.5px;font-weight:500;color:var(--ink);letter-spacing:-0.005em;}
+
+/* OTP */
+.otp{position:sticky;top:calc(var(--nav-h) + 24px);padding:0 0 0 28px;width:180px;flex-shrink:0;display:none;}
+@media(min-width:1280px){.otp{display:block;}}
+.otp-lbl{font-family:'Space Mono',monospace;font-size:10px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:10px;}
+.otp-item{display:block;font-size:12px;color:var(--ink-faint);padding:4px 0 4px 10px;border-left:2px solid transparent;transition:color 0.2s,border-color 0.2s;cursor:pointer;border-right:none;border-top:none;border-bottom:none;background:transparent;width:100%;text-align:left;font-family:'Inter',sans-serif;}
+.otp-item:hover{color:var(--ink);border-left-color:var(--line-strong);}
+.otp-item.active{color:var(--moss);border-left-color:var(--moss);}
+
+/* FOOT */
+.pfoot{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+.pfoot-c{font-family:'Space Mono',monospace;font-size:10px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:0.06em;}
+.pfoot-l{display:flex;gap:14px;}
+.pfoot-l a{font-family:'Space Mono',monospace;font-size:10px;color:var(--ink-faint);text-decoration:none;text-transform:uppercase;letter-spacing:0.06em;}
+
+@keyframes barUp{from{height:0!important;opacity:0;}to{opacity:1;}}
+@keyframes pulseEvent{0%,100%{box-shadow:0 0 10px rgba(255,138,102,0.6);}50%{box-shadow:0 0 20px rgba(255,138,102,0.9);}}
+@keyframes fillTimeline{from{width:0%;}to{width:75%;}}
+@media(max-width:768px){
+  .layout{grid-template-columns:1fr;}
+  .sidebar{display:none;}
+  .content{padding:24px 20px 80px;}
+  .rcards,.dm-cards,.dm-strip{grid-template-columns:1fr 1fr;}
+  .pnav{grid-template-columns:1fr;}
+}
+
+/* SEARCH OVERLAY */
+.search-overlay{position:fixed;inset:0;z-index:500;background:rgba(15,42,30,0.5);backdrop-filter:blur(8px);display:none;align-items:flex-start;justify-content:center;padding:80px 20px 20px;}
+.search-overlay.open{display:flex;animation:fadeIn 0.18s ease;}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+.search-box{background:var(--paper);border:1px solid var(--line-mid);border-radius:16px;width:100%;max-width:600px;overflow:hidden;box-shadow:0 30px 80px rgba(15,42,30,0.3);position:relative;}
+.search-box::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--rainbow);border-radius:16px 16px 0 0;}
+.search-input-wrap{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line);}
+.search-input-wrap svg{width:16px;height:16px;color:var(--ink-faint);flex-shrink:0;}
+.search-input-wrap input{flex:1;border:none;outline:none;background:transparent;font-family:'Inter',sans-serif;font-size:15px;color:var(--ink);}
+.search-input-wrap input::placeholder{color:var(--ink-faint);}
+.search-esc{font-family:'Space Mono',monospace;font-size:10px;padding:2px 7px;border-radius:4px;background:var(--cream-deep);border:1px solid var(--line);color:var(--ink-faint);cursor:pointer;}
+.search-results{max-height:400px;overflow-y:auto;padding:6px;}
+.search-result{display:flex;flex-direction:column;gap:2px;padding:10px 14px;border-radius:8px;cursor:pointer;transition:background 0.15s;}
+.search-result:hover,.search-result.focused{background:var(--moss-tint);}
+.sr-page{font-family:'Space Mono',monospace;font-size:9px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:0.06em;}
+.sr-title{font-size:13.5px;font-weight:500;color:var(--ink);letter-spacing:-0.005em;}
+.sr-preview{font-size:12px;color:var(--ink-soft);line-height:1.4;margin-top:2px;}
+.sr-preview mark{background:rgba(234,209,115,0.5);color:var(--ink);border-radius:2px;padding:0 2px;}
+.search-empty{padding:32px 20px;text-align:center;color:var(--ink-faint);font-size:13px;}
+.search-footer{padding:10px 16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;font-family:'Space Mono',monospace;font-size:10px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:0.05em;}
+
+/* LIVE AI BUILDER */
+.ai-live{background:var(--paper);border:1px solid var(--line-mid);border-radius:14px;overflow:hidden;margin:20px 0;}
+.ai-live-head{background:var(--ink);padding:14px 18px;display:flex;align-items:center;gap:10px;position:relative;overflow:hidden;}
+.ai-live-head::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:var(--rainbow);}
+.ai-live-title{font-family:'Scoutie Sans',system-ui,sans-serif;font-size:13px;font-weight:400;color:var(--cream);letter-spacing:-0.02em;}
+.ai-live-badge{font-family:'Space Mono',monospace;font-size:9px;padding:2px 7px;border-radius:999px;background:transparent;border:1px solid #A8CE8F;color:#A8CE8F;text-transform:uppercase;letter-spacing:0.06em;font-weight:400;}
+.ai-live-body{padding:16px;}
+.ai-chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;}
+.ai-chip{padding:5px 11px;border-radius:999px;background:var(--cream);border:1px solid var(--line-mid);font-size:12px;color:var(--ink-soft);cursor:pointer;transition:all 0.2s;font-family:'Inter',sans-serif;}
+.ai-chip:hover{background:var(--moss-tint);color:var(--moss);border-color:var(--moss-tint);}
+.ai-input-row{display:flex;gap:8px;align-items:flex-end;}
+.ai-input{flex:1;padding:10px 14px;border-radius:10px;border:1px solid var(--line-mid);background:var(--cream);font-family:'Inter',sans-serif;font-size:13.5px;color:var(--ink);resize:none;min-height:48px;max-height:100px;outline:none;transition:border-color 0.2s;line-height:1.5;}
+.ai-input:focus{border-color:var(--moss);}
+.ai-input::placeholder{color:var(--ink-faint);}
+.ai-send{padding:10px 18px;border-radius:999px;background:var(--moss);color:var(--cream);font-family:'Inter',sans-serif;font-size:13px;font-weight:500;border:none;cursor:pointer;transition:background 0.2s,transform 0.2s;white-space:nowrap;flex-shrink:0;}
+.ai-send:hover{background:var(--ink);transform:translateY(-1px);}
+.ai-send:disabled{opacity:0.5;cursor:not-allowed;transform:none;}
+.ai-convo{display:flex;flex-direction:column;gap:8px;margin-top:12px;min-height:0;}
+.ai-bubble-you{background:rgba(201,226,184,0.4);border:1px solid #A8CE8F;border-radius:12px 12px 2px 12px;padding:10px 14px;margin-left:48px;font-size:13px;color:var(--ink);line-height:1.5;animation:bubbleIn 0.25s ease;}
+.ai-bubble-oh{background:var(--cream);border:1px solid var(--line-mid);border-radius:12px 12px 12px 2px;padding:10px 14px;margin-right:48px;font-size:13px;color:var(--ink-soft);line-height:1.5;animation:bubbleIn 0.25s ease;}
+@keyframes bubbleIn{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:translateY(0);}}
+.ai-oh-tag{font-family:'Space Mono',monospace;font-size:9px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;display:flex;align-items:center;gap:5px;}
+.ai-oh-dot{width:5px;height:5px;border-radius:50%;background:var(--moss);}
+.ai-typing{display:flex;align-items:center;gap:4px;padding:8px 0;}
+.ai-typing span{width:6px;height:6px;border-radius:50%;background:var(--ink-faint);animation:typing 1.2s ease-in-out infinite;}
+.ai-typing span:nth-child(2){animation-delay:0.2s;}
+.ai-typing span:nth-child(3){animation-delay:0.4s;}
+@keyframes typing{0%,60%,100%{transform:translateY(0);opacity:0.4;}30%{transform:translateY(-4px);opacity:1;}}
+.ai-confirm-row{display:flex;gap:6px;margin-top:8px;}
+.ai-confirm-btn{padding:6px 12px;border-radius:999px;font-size:12px;font-weight:500;border:none;cursor:pointer;font-family:'Inter',sans-serif;}
+.ai-confirm-btn.p{background:var(--moss);color:var(--cream);}
+.ai-confirm-btn.g{background:transparent;color:var(--ink-soft);border:1px solid var(--line-mid);}
+.ai-reset{font-family:'Space Mono',monospace;font-size:10px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:0.06em;cursor:pointer;margin-top:10px;display:inline-block;border:none;background:none;padding:0;}
+.ai-reset:hover{color:var(--ink);}
+
+/* FAQ ACCORDION */
+.faq-group{margin:18px 0;display:flex;flex-direction:column;gap:4px;}
+.faq-item{border:1px solid var(--line);border-radius:10px;overflow:hidden;transition:border-color 0.2s;}
+.faq-item.open{border-color:var(--line-strong);}
+.faq-q{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;cursor:pointer;font-size:14px;font-weight:500;color:var(--ink);letter-spacing:-0.005em;background:var(--paper);border:none;width:100%;text-align:left;font-family:'Inter',sans-serif;transition:background 0.15s;gap:12px;}
+.faq-q:hover{background:var(--cream-deep);}
+.faq-item.open .faq-q{background:var(--cream-deep);}
+.faq-icon{width:20px;height:20px;border-radius:50%;background:var(--line);display:grid;place-items:center;flex-shrink:0;transition:transform 0.25s,background 0.2s;}
+.faq-item.open .faq-icon{transform:rotate(45deg);background:var(--moss-tint);}
+.faq-icon svg{width:10px;height:10px;color:var(--ink-faint);}
+.faq-item.open .faq-icon svg{color:var(--moss);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height 0.35s cubic-bezier(0.2,0.8,0.2,1),padding 0.25s;}
+.faq-item.open .faq-a{max-height:400px;padding:0 16px 14px;}
+.faq-a-inner{font-size:13.5px;color:var(--ink-soft);line-height:1.7;letter-spacing:-0.005em;border-top:1px dashed var(--line);padding-top:12px;}
+
+/* FEEDBACK WIDGET */
+.feedback{margin-top:48px;padding:20px;border-radius:12px;background:var(--paper);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;}
+.feedback-q{font-family:'Space Mono',monospace;font-size:10px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:0.08em;}
+.feedback-btns{display:flex;gap:8px;}
+.feedback-btn{display:flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:1px solid var(--line-mid);background:transparent;font-family:'Inter',sans-serif;font-size:13px;color:var(--ink-soft);cursor:pointer;transition:all 0.2s;}
+.feedback-btn:hover{border-color:var(--line-strong);color:var(--ink);}
+.feedback-btn.yes:hover{background:rgba(168,206,143,0.2);border-color:var(--mint-deep);color:var(--moss);}
+.feedback-btn.no:hover{background:rgba(255,138,102,0.1);border-color:var(--coral);color:#C24A2A;}
+.feedback-btn svg{width:14px;height:14px;}
+.feedback-thanks{font-size:13px;color:var(--moss);font-weight:500;display:none;}
+.feedback-form{display:none;flex-direction:column;gap:8px;width:100%;max-width:400px;}
+.feedback-textarea{padding:10px 12px;border-radius:8px;border:1px solid var(--line-mid);background:var(--cream);font-family:'Inter',sans-serif;font-size:13px;color:var(--ink);resize:none;height:80px;outline:none;transition:border-color 0.2s;}
+.feedback-textarea:focus{border-color:var(--moss);}
+.feedback-submit{padding:8px 16px;border-radius:999px;background:var(--moss);color:var(--cream);font-family:'Inter',sans-serif;font-size:12.5px;font-weight:500;border:none;cursor:pointer;align-self:flex-end;}
+
+/* RELATED PAGES */
+.related{margin-top:40px;padding-top:28px;border-top:1px solid var(--line);}
+.related-label{font-family:'Space Mono',monospace;font-size:10px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:12px;}
+.related-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;}
+.related-card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;transition:border-color 0.2s,transform 0.2s;display:flex;flex-direction:column;gap:3px;border:none;text-align:left;font-family:'Inter',sans-serif;}
+.related-card:hover{border-color:var(--line-strong);transform:translateY(-1px);}
+.related-card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px;}
+.rc-tag{font-family:'Space Mono',monospace;font-size:9px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:3px;}
+.rc-name{font-size:13px;font-weight:500;color:var(--ink);letter-spacing:-0.005em;}
+.rc-arr{font-size:11px;color:var(--ink-faint);margin-top:2px;}
+
+/* STATUS PILL in nav */
+.status-pill{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:999px;background:transparent;border:1px solid var(--moss);font-family:'Space Mono',monospace;font-size:9px;color:var(--moss);text-transform:uppercase;letter-spacing:0.06em;font-weight:400;}
+.status-pill .sdot{width:5px;height:5px;border-radius:50%;background:var(--mint-deep);box-shadow:0 0 5px rgba(168,206,143,0.7);animation:pulse 2.2s ease-in-out infinite;}
+
+/* COPY BUTTON */
+.code-wrap{position:relative;display:inline-block;}
+.code-wrap code{padding-right:32px;}
+.copy-btn{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:20px;height:20px;border-radius:4px;background:transparent;border:none;cursor:pointer;display:grid;place-items:center;color:var(--ink-faint);transition:background 0.2s,color 0.2s;}
+.copy-btn:hover{background:var(--line);color:var(--ink);}
+.copy-btn svg{width:11px;height:11px;}
+
+/* LAYERING DIAGRAM */
+.layer-diagram{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px;margin:20px 0;overflow:hidden;}
+.layer-title{font-family:'Space Mono',monospace;font-size:9px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:16px;}
+.layer-row{display:flex;align-items:center;gap:10px;margin-bottom:8px;position:relative;}
+.layer-label{font-family:'Space Mono',monospace;font-size:9px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:0.05em;width:80px;flex-shrink:0;text-align:right;}
+.layer-track{flex:1;height:28px;border-radius:6px;position:relative;overflow:hidden;display:flex;}
+.layer-seg{height:100%;display:flex;align-items:center;justify-content:center;font-family:'Space Mono',monospace;font-size:8px;font-weight:400;text-transform:uppercase;letter-spacing:0.06em;transition:opacity 0.3s;}
+.layer-seg.on{opacity:1;}.layer-seg.off{opacity:0.25;}
+.layer-override{position:absolute;top:0;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;font-family:'Space Mono',monospace;font-size:8px;font-weight:400;color:white;letter-spacing:0.06em;}
+.layer-hours{flex:1;display:flex;}
+.layer-hour-lbl{display:flex;justify-content:space-between;margin-top:4px;padding:0 0 0 90px;}
+.layer-hour-lbl span{font-family:'Space Mono',monospace;font-size:8px;color:var(--ink-faint);}
+
+/* ESTIMATED TIME badges in sidebar */
+.stime{margin-left:auto;font-family:'Space Mono',monospace;font-size:9px;color:var(--ink-faint);opacity:0.7;}
+
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6VJV701XV8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-6VJV701XV8');
+</script>
+<!-- Structured data: lets an assistant attribute a fact to this page. -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Bid adjustments", "description": "Step keyword and target bids up or down on each target's own trailing ROAS. One step per target per cooldown, never past the ceiling or floor you set, every change undoable.", "url": "https://docs.off-hours.app/bid-adjustments", "inLanguage": "en-US", "dateModified": "2026-11-30", "isPartOf": {"@type": "WebSite", "name": "Off Hours Docs", "url": "https://docs.off-hours.app/"}, "publisher": {"@type": "Organization", "name": "Off Hours", "url": "https://off-hours.app"}}</script>
+</head>
+<body>
+<div class="grid-bg"></div>
+
+<!-- SEARCH OVERLAY -->
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-box">
+    <div class="search-input-wrap">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" id="searchInput" placeholder="Search docs…" autocomplete="off">
+      <span class="search-esc" onclick="closeSearch()">esc</span>
+    </div>
+    <div id="searchResults" class="search-results">
+      <div class="search-empty">Type to search across all docs…</div>
+    </div>
+    <div class="search-footer"><span>Off Hours Docs</span><span>↑↓ navigate · ↵ open · esc close</span></div>
+  </div>
+</div>
+
+<div class="pb" id="pb"></div>
+
+<nav class="top-nav">
+  <a class="nav-brand" href="/">
+    <span class="brand-lockup"><svg class="brand-clock" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 13 L13 3 A10 10 0 0 1 23 13 Z" fill="#4FB46C"/><circle cx="13" cy="13" r="11.5" fill="none" stroke="currentColor" stroke-width="3"/></svg><span class="brand-word">ff Hours</span></span>
+    <span class="bb">Docs</span>
+  </a>
+  <div class="nav-mid">
+    <div class="nav-search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      Search docs…<span class="kbd">⌘K</span>
+    </div>
+  </div>
+  <div class="nav-right">
+    <div class="status-pill"><span class="sdot"></span>All systems operational</div>
+    <a href="https://off-hours.app" class="nlink">← Marketing site</a>
+    <a href="https://dashboard.off-hours.app" class="ncta">Go to dashboard <span class="arr">→</span></a>
+  </div>
+</nav>
+
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+  <span class="sl">Getting started</span>
+  <a class="si" id="si-intro" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg>Introduction<span class="stime">2 min</span></a>
+  <a class="si" id="si-quickstart" href="/quickstart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>Quick start<span class="snew">5 min</span></a>
+  <a class="si" id="si-connect" href="/connect"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.5-1.5"/></svg>Connect Amazon account<span class="stime">3 min</span></a>
+  <div class="sdiv"></div>
+  <span class="sl">Rule types</span>
+  <a class="si" id="si-dayparting" href="/dayparting"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>Dayparting<span class="stime">4 min</span></a>
+  <a class="si" id="si-budget" href="/budget"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M8 15h4"/></svg>Budget rules<span class="stime">3 min</span></a>
+  <a class="si" id="si-event" href="/event"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Event rules<span class="stime">3 min</span></a>
+  <a class="si" id="si-performance" href="/performance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="3 17 9 11 13 15 21 7"/><polyline points="15 7 21 7 21 13"/></svg>Performance rules<span class="stime">3 min</span></a>
+  <a class="si active" id="si-bid-adjustments" href="/bid-adjustments"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 20h5v-5h5v-5h5V5"/><path d="M15 5h3v3"/></svg>Bid adjustments<span class="snew">Coming soon</span></a>
+  <div class="sdiv"></div>
+  <span class="sl">Features</span>
+  <a class="si" id="si-aibuilder" href="/aibuilder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg>AI rule builder<span class="stime">3 min</span></a>
+  <a class="si" id="si-dashboard" href="/dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Dashboard<span class="stime">4 min</span></a>
+  <a class="si" id="si-spend-alerts" href="/spend-alerts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/><circle cx="12" cy="12" r="4"/></svg>Spend alerts<span class="snew">New</span></a>
+  <a class="si" id="si-recommendations" href="/recommendations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg>Recommendations<span class="snew">New</span></a>
+  <a class="si" id="si-insights" href="/insights"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>Weekly insights<span class="stime">3 min</span></a>
+  <a class="si" id="si-slack" href="/slack"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/></svg>Slack notifications<span class="stime">3 min</span></a>
+  <a class="si" id="si-change-log" href="/change-log"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12a9 9 0 1 0 3-6.7"/><polyline points="3 3 3 9 9 9"/></svg>Change log<span class="stime">3 min</span></a>
+  <a class="si" id="si-troubleshooting" href="/troubleshooting"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Troubleshooting<span class="stime">10 min</span></a>
+  <a class="si" id="si-readlog" href="/readlog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>Reading the Change Log<span class="stime">4 min</span></a>
+  <a class="si" id="si-team" href="/team"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>Team access</a>
+  <div class="sdiv"></div>
+  <div class="sdiv"></div>
+  <span class="sl">Developers</span>
+  <a class="si" id="si-mcp" href="/mcp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 7V3M15 7V3M7 7h10v5a5 5 0 0 1-5 5v0a5 5 0 0 1-5-5z"/><path d="M12 17v4"/></svg>MCP<span class="snew">New</span></a>
+  <span class="sl">Account</span>
+  <a class="si" id="si-billing" href="/billing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 8v8M8 12h8"/></svg>Billing and plans<span class="stime">3 min</span></a>
+  <a class="si" id="si-faq" href="/faq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>FAQ</a>
+  <div class="sdiv"></div>
+  <span class="sl">Programs</span>
+  <a class="si" id="si-agency-partner" href="/agency-partner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg>Agency partner program</a>
+  <a class="si" id="si-referral-program" href="/referral-program"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>Referral program</a>
+</aside>
+
+<div class="cwrap">
+<main class="content" id="mc">
+
+<!-- ========== BID ADJUSTMENTS ========== -->
+<div class="doc-page active" id="page-bid-adjustments">
+  <div class="bc"><span>Docs</span><span class="sep">/</span><span>Rule types</span><span class="sep">/</span><span class="cur">Bid adjustments</span></div>
+  <div class="ptag">Rule types</div>
+  <h1 class="ptitle">Bid adjustments</h1>
+  <p class="pdesc">Step keyword and target bids up or down on each target's own trailing ROAS. One step per target per cooldown, never past the ceiling or floor you set, every change undoable.</p>
+  <div class="rr"></div>
+
+  <div class="ca warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><div><div class="ca-t">Coming soon</div><div class="ca-x">Bid adjustments is not generally available yet. It is being tested with a limited set of accounts, and no bids are written for anyone else. This page describes how it works so you can plan for it; it will be marked live when it opens up.</div></div></div>
+
+  <h2 class="h2 f" id="what">What bid adjustment rules do</h2>
+  <p class="p">A bid rule watches each keyword, product target or auto target in the campaigns you choose, on its own trailing ROAS, orders and clicks. When a target clears the trigger, the rule moves its bid one step in the direction you chose. It is the only rule type that works below the campaign level, and it moves one lever only: the base bid on a target.</p>
+  <p class="p">A rule reads like a sentence: <strong>if 14-day ROAS is at or above 5x with 4 or more orders, raise the bid 10%, at most once every 7 days, never above $2.50.</strong> Every part of that sentence is a field.</p>
+  <div class="ca info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><div><div class="ca-t">Not a bid algorithm</div><div class="ca-x">Nothing here optimizes on your behalf. The rule moves one step at a time, stops at your cap and emails you once when it gets there, and every change is logged with the bid it replaced. Pausing or deleting a rule leaves bids where they are; undo is per change.</div></div></div>
+
+  <h2 class="h2" id="how">How a bid moves over time</h2>
+  <div class="demo">
+    <div class="demo-bar"><div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div><div class="demo-url">dashboard.off-hours.app → Bid Adjustments</div></div>
+    <div class="demo-body">
+      <div style="margin-bottom:14px;">
+        <div style="font-family:'Space Mono',monospace;font-size:9px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:10px;">Bid · wooden train set (exact) · Harbor Kitchen · 8 weeks</div>
+        <div style="position:relative;display:flex;align-items:flex-end;gap:6px;height:96px;border-bottom:1px solid var(--line);border-left:1px solid var(--line);padding:0 4px 0 8px;">
+          <div style="position:absolute;left:0;right:0;bottom:89%;border-top:1.5px dashed var(--ink);opacity:0.35;"></div>
+          <div style="position:absolute;right:6px;bottom:91%;font-family:'Space Mono',monospace;font-size:8px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:0.06em;">$1.25 ceiling</div>
+          <div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px;"><div style="width:100%;background:#D4C8E8;border-radius:3px 3px 0 0;height:60%;animation:barUp 0.5s 0.1s both;"></div><span style="font-family:'Space Mono',monospace;font-size:7px;color:var(--ink-faint);">.84</span></div>
+          <div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px;"><div style="width:100%;background:#C4B5E0;border-radius:3px 3px 0 0;height:66%;animation:barUp 0.5s 0.2s both;"></div><span style="font-family:'Space Mono',monospace;font-size:7px;color:var(--ink-faint);">.92</span></div>
+          <div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px;"><div style="width:100%;background:#C4B5E0;border-radius:3px 3px 0 0;height:72%;animation:barUp 0.5s 0.3s both;"></div><span style="font-family:'Space Mono',monospace;font-size:7px;color:var(--ink-faint);">1.01</span></div>
+          <div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px;"><div style="width:100%;background:#B9A9D9;border-radius:3px 3px 0 0;height:79%;animation:barUp 0.5s 0.4s both;"></div><span style="font-family:'Space Mono',monospace;font-size:7px;color:var(--ink-faint);">1.11</span></div>
+          <div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px;"><div style="width:100%;background:#B9A9D9;border-radius:3px 3px 0 0;height:87%;animation:barUp 0.5s 0.5s both;"></div><span style="font-family:'Space Mono',monospace;font-size:7px;color:var(--ink-faint);">1.22</span></div>
+          <div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px;"><div style="width:100%;background:var(--butter-deep);border-radius:3px 3px 0 0;height:89%;animation:barUp 0.5s 0.6s both;"></div><span style="font-family:'Space Mono',monospace;font-size:7px;color:#6b4e00;">1.25</span></div>
+          <div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px;"><div style="width:100%;background:var(--butter-deep);border-radius:3px 3px 0 0;height:89%;animation:barUp 0.5s 0.7s both;"></div><span style="font-family:'Space Mono',monospace;font-size:7px;color:#6b4e00;">1.25</span></div>
+          <div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px;"><div style="width:100%;background:var(--butter-deep);border-radius:3px 3px 0 0;height:89%;animation:barUp 0.5s 0.8s both;"></div><span style="font-family:'Space Mono',monospace;font-size:7px;color:#6b4e00;">1.25</span></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:14px;margin-top:8px;font-family:'Space Mono',monospace;font-size:9px;color:var(--ink-faint);flex-wrap:wrap;">
+          <span><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#B9A9D9;vertical-align:middle;margin-right:5px;"></span>raised 10%, once a week</span>
+          <span><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--butter-deep);vertical-align:middle;margin-right:5px;"></span>at your ceiling, holding</span>
+        </div>
+      </div>
+      <div style="background:rgba(185,169,217,0.18);border:1px solid #B9A9D9;border-radius:10px;padding:12px 14px;display:flex;align-items:flex-start;gap:10px;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5A4A80" stroke-width="2"><path d="M3 20h5v-5h5v-5h5V5"/><path d="M15 5h3v3"/></svg>
+        <div>
+          <div style="font-size:13px;font-weight:500;color:var(--ink);margin-bottom:2px;">Bid raised · wooden train set (exact) · $0.84 → $0.92</div>
+          <div style="font-family:'Space Mono',monospace;font-size:9px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:0.05em;">14-day ROAS 6.4x · 7 orders · 41 clicks · Scale winners</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="p">Five steps, one a week, then the rule holds at the ceiling. If the numbers still say go, raising the ceiling on the rule lets it continue from there.</p>
+
+  <h2 class="h2" id="fields">The fields</h2>
+  <table class="tbl"><thead><tr><th>Field</th><th>What it controls</th><th>Range</th></tr></thead><tbody>
+    <tr><td>Direction</td><td>Raise bids on winners, or lower bids on losers. One rule moves one way; run one of each if you want both.</td><td>Raise or lower</td></tr>
+    <tr><td>Data window</td><td>How many trailing days each target is judged on. Lowering rules read only days whose 14-day attribution has settled.</td><td>14 or 30 days</td></tr>
+    <tr><td>ROAS threshold</td><td>Raise when ROAS is at or above it; lower when ROAS is below it.</td><td>Any positive number</td></tr>
+    <tr><td>Minimum orders and clicks</td><td>Traffic floors so a single lucky sale cannot move a bid. At least one must be above zero.</td><td>0 to 100 orders, 0 to 1,000 clicks</td></tr>
+    <tr><td>Step</td><td>How far one move goes: a percent of the current bid, or a fixed amount in the account's currency.</td><td>1 to 50%, or 0.01 to 50.00</td></tr>
+    <tr><td>Cooldown</td><td>The minimum time between two moves on the same target.</td><td>1 to 30 days</td></tr>
+    <tr><td>Ceiling or floor</td><td>The bid a raise rule never exceeds, or a lower rule never goes under. Required. Checked against Amazon's allowed range for the account's currency.</td><td>Your number</td></tr>
+    <tr><td>Target types</td><td>Which kinds of targets the rule may touch.</td><td>Keywords, product targets, auto targets</td></tr>
+  </tbody></table>
+
+  <h2 class="h2" id="presets">Recommended settings</h2>
+  <p class="p">Four starting points ship in the builder. The ceiling or floor is never part of a preset; that number is yours.</p>
+  <table class="tbl"><thead><tr><th>Preset</th><th>Trigger</th><th>Step</th></tr></thead><tbody>
+    <tr><td>Scale winners</td><td>14-day ROAS at 5x or better, 4+ orders, 10+ clicks</td><td>Raise 10%, once every 7 days</td></tr>
+    <tr><td>Scale winners, gently</td><td>Same trigger</td><td>Raise a fixed 5 cents, once every 7 days. For bids under a dollar</td></tr>
+    <tr><td>Trim losers</td><td>Settled 14-day ROAS under 2x, 10+ clicks</td><td>Lower 10%, once every 7 days</td></tr>
+    <tr><td>Trim losers, patiently</td><td>Settled 30-day ROAS under 1.5x, 20+ clicks</td><td>Lower 15%, once every 14 days. For low-traffic catalogs</td></tr>
+  </tbody></table>
+  <div class="ca tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg><div><div class="ca-t">Percent or fixed amount?</div><div class="ca-x">10% of a $0.40 bid is four cents; 10% of a $3.00 bid is thirty. Use the percent step when an account's bids sit in a similar range, and the fixed amount when a few outliers would otherwise move too far too fast.</div></div></div>
+
+  <h2 class="h2" id="setup">Set up your first rule</h2>
+  <div class="steps">
+    <div class="step"><div class="snum">1</div><div><div class="stitle">Open Bid Adjustments</div><div class="sdesc">In the dashboard sidebar, choose <strong>Bid Adjustments</strong>, then <strong>New bid rule</strong>. Pick the Amazon account and either all campaigns or a selected set.</div></div></div>
+    <div class="step"><div class="snum">2</div><div><div class="stitle">Choose a starting point</div><div class="sdesc">Click a recommended setting. Start with <strong>Scale winners</strong>. The trigger, step and cooldown fill in; adjust any of them.</div></div></div>
+    <div class="step"><div class="snum">3</div><div><div class="stitle">Set your ceiling</div><div class="sdesc">Enter the highest bid you would be comfortable paying for a keyword that is clearly earning it. The rule will not save without it, and you can raise it any time.</div></div></div>
+    <div class="step"><div class="snum">4</div><div><div class="stitle">Read the preview</div><div class="sdesc">The panel on the right runs the rule as written against your last 14 or 30 days of target data and says how many targets it would move today, with up to three named examples. Nothing changes until you save.</div></div></div>
+    <div class="step"><div class="snum">5</div><div><div class="stitle">Save</div><div class="sdesc">The rule runs each morning once the day's targeting report lands. The first time it changes a real bid you get one email saying so. After that, the change log and the Monday report carry the story.</div></div></div>
+  </div>
+
+  <h2 class="h2" id="notify">How you hear about changes</h2>
+  <ul class="ul">
+    <li><strong>First change.</strong> One email per rule, the first time it writes a real bid change, with an example and the ceiling or floor.</li>
+    <li><strong>At the limit.</strong> One email per target when it reaches your ceiling or floor. The rule keeps running on other targets; that target holds until you change the cap.</li>
+    <li><strong>Weekly.</strong> Your Monday performance report includes how many bids were raised and lowered in the last seven days, how many reached the limit, and a few named examples.</li>
+    <li><strong>Change log.</strong> Every change appears as <em>Bid raised</em> or <em>Bid lowered</em> with the previous and new bid and the ROAS, orders and clicks behind it.</li>
+  </ul>
+  <p class="p">There are no per-change emails. A rule that raises forty bids on a Tuesday sends you nothing that day beyond the one first-change email, if that was its first.</p>
+
+  <h2 class="h2" id="undo">Undoing a change</h2>
+  <p class="p">On the Bid Adjustments page, the <strong>Recent bid changes</strong> table lists the last 30 days. Each live change has an <strong>Undo</strong> button. Undo writes the previous bid straight back to Amazon, marks the row reverted, and records a <em>Bid undone</em> event in the change log. Undo is per change; there is no bulk revert, and pausing or deleting a rule does not move bids.</p>
+
+  <h2 class="h2" id="issues">Common issues</h2>
+  <p class="p"><strong>The preview says there is no target data yet.</strong></p>
+  <p class="p">Target-level reporting starts the morning after you connect an account or after this feature reached your account. The first day of data usually appears within 24 hours; a 14-day window fills in over two weeks. The rule can be saved before then and simply has nothing to act on yet.</p>
+  <p class="p"><strong>A winner did not get raised.</strong></p>
+  <p class="p">Check the order and click floors first: the target must clear both. Then the cooldown: a target moved in the last N days holds. Then the ceiling: a target already at it holds and you would have had one email. The preview panel on the rule's edit page breaks these counts out.</p>
+  <p class="p"><strong>A loser did not get lowered even though its ROAS is low.</strong></p>
+  <p class="p">Lowering rules read only days whose 14-day attribution window has closed, so the most recent two weeks do not count yet. A 14-day lowering rule needs about four weeks of history before it has a full settled window. This is deliberate: Amazon keeps crediting sales to a click for two weeks, and a target should not be trimmed for sales that have not landed.</p>
+  <p class="p"><strong>Amazon rejected a bid.</strong></p>
+  <p class="p">Each marketplace has a minimum and maximum bid (for example $0.02 to $1,000 in the US). Off Hours clamps every step to that range and to your ceiling or floor before writing, and the rule form refuses a cap outside Amazon's range for the account's currency. If a write still fails, the change log records the attempt and the target is retried the next morning.</p>
+  <p class="p"><strong>My dashboard says read-only mode.</strong></p>
+  <p class="p">Rule creation, activation and undo are dimmed while the seller is in read-only mode, the same as every other rule type. Restore billing in <strong>Settings → Billing</strong> to re-enable them.</p>
+
+  <div class="related">
+    <div class="related-label">Related pages</div>
+    <div class="related-grid">
+      <a class="related-card"  style="background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;transition:border-color 0.2s,transform 0.2s;text-align:left;font-family:'Inter',sans-serif;"href="/performance"><div class="rc-tag">Rule types</div><div class="rc-name">Performance rules →</div></a>
+      <a class="related-card"  style="background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;transition:border-color 0.2s,transform 0.2s;text-align:left;font-family:'Inter',sans-serif;"href="/change-log"><div class="rc-tag">Features</div><div class="rc-name">Change log →</div></a>
+      <a class="related-card"  style="background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;transition:border-color 0.2s,transform 0.2s;text-align:left;font-family:'Inter',sans-serif;"href="/aibuilder"><div class="rc-tag">Features</div><div class="rc-name">AI rule builder →</div></a>
+    </div>
+  </div>
+  <div class="feedback" id="fb-bid-adjustments">
+    <div class="feedback-q">Was this page helpful?</div>
+    <div class="feedback-btns">
+      <button class="feedback-btn yes" onclick="fbVote('bid-adjustments','yes',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3H14z"/><path d="M7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg> Yes</button>
+      <button class="feedback-btn no" onclick="fbVote('bid-adjustments','no',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3H10z"/><path d="M17 2h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"/></svg> Needs work</button>
+    </div>
+    <div class="feedback-thanks" id="fb-thanks-bid-adjustments">Thanks for the feedback.</div>
+    <div class="feedback-form" id="fb-form-bid-adjustments">
+      <textarea class="feedback-textarea" id="fb-text-bid-adjustments" placeholder="What could be clearer? (optional)"></textarea>
+      <button class="feedback-submit" onclick="fbSubmit('bid-adjustments')">Send feedback</button>
+    </div>
+  </div>
+  <div class="pnav"><a class="pnc" href="/performance"><div class="pnc-dir">← Previous</div><div class="pnc-title">Performance rules</div></a><a class="pnc r" href="/aibuilder"><div class="pnc-dir">Next →</div><div class="pnc-title">AI rule builder</div></a></div>
+  <div class="pfoot"><div class="pfoot-c">© 2026 Off Hours · A TCN Group product</div><div class="pfoot-l"><a href="https://dashboard.off-hours.app/privacy" target="_blank">Privacy</a><a href="https://dashboard.off-hours.app/terms" target="_blank">Terms</a></div></div>
+</div>
+
+</main>
+<!-- ON THIS PAGE -->
+<aside class="otp" id="otpPanel">
+  <div class="otp-lbl">On this page</div>
+</aside>
+</div>
+</div>
+
+<script>
+// ════════════════════════════════════════════
+// SEARCH INDEX — all page content
+// ════════════════════════════════════════════
+const searchIndex = [
+  {page:'intro',title:'Introduction',cat:'Getting started',text:'Off Hours automates Amazon Ads campaigns hour by hour across sellers marketplaces. Pause overnight boost weekends react ACOS spikes restore budgets after events. Who uses Off Hours solo sellers growing brands agencies. Rule types 15 minute check layering change log weekly insights global pause until manual resume bids move only through bid rules within caps you set optional placement bid adjustment. 14 day trial no card required.'},
+  {page:'quickstart',title:'Quick start',cat:'Getting started',text:'Most users have first rule running within 20 minutes. Create account connect Amazon seller build first rule activate. Pause campaigns midnight 6am weekdays good first rule. After your first rule Change Log first entry hour. Next steps budget rule event rule Prime Day BFCM invite teammate Workspace Team weekly insights Monday.'},
+  {page:'connect',title:'Connect Amazon account',cat:'Getting started',text:'Amazon OAuth authorization no API keys no manual setup. Sellers marketplaces US MX CA. One seller billable. Attribution Profiles excluded. advertising campaign_management scope. Reconnect expired seller token banner. Active toggle per marketplace.'},
+  {page:'dayparting',title:'Dayparting',cat:'Rule types',text:'Schedule campaigns run pause hourly schedule. 7 by 24 grid 168 cells. Active hours paused hours. Weekday overnight pause weekend. Recommended schedule 6am midnight. Interacts event rules override restoration. Common issues rule not firing reauth timezone campaign scope multiple schedules.'},
+  {page:'budget',title:'Budget rules',cat:'Rule types',text:'Increase decrease campaign daily budgets recurring schedule. Weekend boost Friday 5pm Sunday reset. Weekday pullback seasonal scaling budget pacing. Percentage adjustments compound layered. Common issues budget did not change check Change Log tick higher than expected overlapping rules restoration baseline. Budget always restores even if you deactivate or delete the rule, restore happens immediately, delete blocked until restore succeeds.'},
+  {page:'event',title:'Event rules',cat:'Rule types',text:'Prime Day Black Friday product launch date range event. Activate automatically restore baseline. Suspend dayparting increase budgets. Event window start end datetime. Verify restoration morning after. Common issues did not fire at event start no backfill restoration tick ID dayparting override. Safety and restoration campaign state also restores manual override respected pause during event honored all campaigns targeting live resolved Coming up preview wrap-up confirmation email verified spend sales normal pace.'},
+  {page:'performance',title:'Performance rules',cat:'Rule types',text:'Alert act ACOS budget thresholds crossed. Prior day data not real time. Alert only, adjust budget, adjust placement bid, or pause. 50% ACOS threshold. Configure recommended 1.5x to 2x target. Common issues alert did not fire prior day data too many alerts threshold rule paused campaigns unexpected scope.'},
+  {page:'aibuilder',title:'AI rule builder',cat:'Features',text:'Describe rule plain English. AI Assistant bar build button parses prompt pre-fills new rule form review activate. No confirm preview the form is the confirmation step. Multi seller picker. Or start from scratch. Pause campaigns midnight weekdays boost budgets 30% weekend Prime Day 24 hours ACOS alert 60%.'},
+  {page:'dashboard',title:'Dashboard',cat:'Features',text:'Automation control room system health active rules activity feed attention. Health hero status executed actions sellers marketplaces. Needs your attention expired OAuth Prime Day approaching. Activity feed action first text inline rule pill status delta timestamp OH avatar. Heatmap 168 hours. Upcoming events. Read only mode trial ended past due recovery banner add payment resubscribe Stripe Customer Portal. Global pause avatar menu suspends until manual resume.'},
+  {page:'spend-alerts',title:'Spend alerts',cat:'Features',text:'Spend alerts spike drop drift anomaly. Compares daily spend to 14 day median normal. 20% default threshold per seller adjustable Settings Notifications 5 to 500%. Spike above normal drop below normal drift trailing 7 day average vs prior 3 weeks weekly. Baseline hygiene event days excluded flagged days excluded. Top movers real dollars campaign delta. Sales context kept pace did not keep pace. Zero spend campaigns drop diagnosis. Suppressed during active event rule window. Combined email digest multiple sellers same day. On by default no rule to configure.'},
+  {page:'recommendations',title:'Recommendations',cat:'Features',text:'Recommendations live prioritized cards specific observations account state. Not the same as Weekly insights not AI generated not weekly always current. Sources event upcoming no rule performance no dayparting ACOS spike spend alert rule health not firing 14 days zero campaigns stuck restore manual override honored. 3 card cap priority ranking stuck restore highest. Dismiss 14 days resurface new condition. Action button links directly to fix.'},
+  {page:'insights',title:'Weekly insights',cat:'Features',text:'Monday morning performance review. Budget exhaustion ACOS anomalies upcoming events automation impact deferred spend AI generated estimate directional signal. Delivery Monday 7am UTC team members email notifications. Different from Recommendations page live always current not weekly not AI generated.'},
+  {page:'slack',title:'Slack notifications',cat:'Features',text:'Slack, notifications, alerts, connect Slack, channel, workspace, rule failures, Amazon disconnects, spend anomaly alerts, weekly digest, automation activity, disconnect Slack, invite Off Hours. Connect Slack workspace receive Off Hours alerts in channel. Settings Notifications Connect Slack workspace authorize channel name #offhours-alerts Save. Invite Off Hours app /invite @Off Hours before saving notifications fail silently. Notification preferences email Slack both neither immediate. Rule failures Amazon disconnects Spend anomaly alerts Trial expiring email on Slack on. Rule executions both off frequent. Weekly digest email on Slack off. Automation activity email on Slack off. Onboarding marketing emails email only. Security billing emails always send cannot turn off. Disconnect Settings Notifications email preferences unaffected. Troubleshooting confirm app invited channel disconnect reconnect workspace.'},
+  {page:'change-log',title:'Change log',cat:'Features',text:'Permanent timestamped record every action Off Hours and teammates audit trail. Timestamp actor type system automated Off Hours user initials manual edit action target campaign count rule name pill rule type severity info warning error ALL OK WARNING ERROR badge moss butter amber coral alert warnings not errors circular status icon execution tick ID expand row expanded detail delta seller date group. Search filter seller rule type action type actor severity date range. Missed executions OAuth expired retry.'},
+  {page:'troubleshooting',title:'Troubleshooting',cat:'Features',text:'Organized by symptom accordion FAQ. Amazon connection expired reconnect banner OAuth reconnect needed seller status OAuth expiring normal cadence 30 90 days reauthorization. Campaigns not showing marketplace active toggle import 30 minutes. Multiple marketplaces US MX CA. Dayparting campaigns did not pause timezone scope Change Log tick. Rule active nothing happening reauth schedule paused hour. Wrong time timezone mismatch. Manual enable 15 minute check. Different schedules different campaigns same seller scope filter. Budget did not increase tick error reauth. Budget did not restore window end. Budget higher than expected compound. Budget did not change warning partial paused archived target amount. ALL OK no budget change Amazon console 15 minutes refresh. Minimum budget floor never too low. Event rule did not fire start backfill. Campaigns did not restore tick ID. Prime Day not in Change Log Upcoming events. Event rule wrong day timezone Active draft. Event rule did not revert revert action explicitly configured. ACOS alert did not trigger prior day data 6am. Too many alerts threshold 1.5x 2x. Performance rule paused unexpected scope. ACOS threshold definition Advertising Cost of Sale ad spend divided ad revenue percentage. Performance metrics check frequency daily. Unexpected trigger Change Log execution ACOS value campaign unusual spend revenue day. Read only mode trial ended payment failed Settings Billing add resubscribe Stripe. Added payment still read only refresh. Not receiving weekly insight emails 7am UTC spam Settings Notifications. Team member cannot access invite expired 7 days resend Workspace Team role Analyst. Cancel rules immediately configurations retained resubscribe. Add team member without billing access Editor role Owner only billing. Free trial 14 days end three days email reminder no credit card. Cancel vs delete account 30 day soft delete window hello@off-hours.app. General why rule not run Draft Active marketplace Active in app OAuth expired Change Log. How do I know rule working Change Log filter rule name status ALL OK WARNING ERROR dashboard activity feed last 24 hours. Test rule before live Draft mode no sandbox execution mode. Time zone per rule no global timezone dayparting event performance.'},
+  {page:'readlog',title:'Reading the Change Log',cat:'Features',text:'Primary diagnostic tool. Anatomy log entry time local browser timezone status icon mint check butter plus amber triangle warning coral triangle error action rule name status badge ALL OK WARNING ERROR delta tick ID expand row include support actor automated manual edit. Diagnose problem filter rule name seller find time window no entry rule not active reauth WARNING ERROR badge expand skipped why ALL OK manual override Amazon Ads. Tick IDs for support unique expanded detail locate execution instantly. Restoration baseline budgets event rule Prime Day morning after.'},
+  {page:'team',title:'Team access',cat:'Features',text:'Role based access Owner Admin Editor Analyst no seat caps. Workspace Team. Invite member email invitation 7 days expire resend revoke. Per seller pricing not per team member.'},
+  {page:'billing',title:'Billing and plans',cat:'Account',text:'Per seller flat 149 monthly 1520 annual marketplaces included free attribution profiles excluded billing. Free trial 14 days no credit card. Stripe Customer Portal manage subscription cancel update payment method invoices. Trial countdown past_due canceled_period_ended recovery resubscribe BillingPicker. Annual billing saves 15%.'},
+  {page:'faq',title:'FAQ',cat:'Account',text:'Sponsored Products Sponsored Brands Display roadmap. Setup five minutes no technical knowledge. Free trial 14 days no card required pricing 149 per seller add card Settings Billing read only mode. Rules take effect next check within 15 minutes event rules exact start. 15 minute check execution lag. Manual pause dayparting re-enable next scheduled time, event rule manual pause honored after about an hour. Layer multiple rules event rule precedence. Connection expires no firing reconnect resume. Conflict with other tools most recent change wins Change Log trace. How do I know it is working Change Log entries. Keyword bids match types targeting never modified, placement bids optional via Event or Performance rules. Data stored campaign list rules action history. Multiple sellers marketplaces US MX CA included free Attribution Profiles excluded. Manage multiple clients separate sellers account selector top bar. Cancel rules stop immediately campaigns last state 30 days. Refund 7 days first charge. Per seller pricing scales for agencies enterprise contact.'},
+  {page:'agency-partner',title:'Agency partner program',cat:'Programs',text:'agency partner program, commission, 20%, MRR, recurring, referral link, Stripe payout, monthly commission, partner. Amazon Ads agencies earn recurring revenue share referring clients to Off Hours. 20% of 149 monthly equals $29.80 per account per month no cap no tiers. Monthly Stripe payouts first week of calendar month $50 minimum threshold rolls forward no clawbacks. Unique referral link 90 day cookie attribution email backup new accounts only no retroactive existing customers. Priority support early access co-marketing. Cancel commission stops no clawbacks resubscribe earns again. Apply off-hours.app/agency one business day review.'},
+  {page:'referral-program',title:'Referral program',cat:'Programs',text:'referral program, $50, cash, quarterly payout, Stripe, refer a friend, referral link, converted referral. Off Hours customers earn cash referring Amazon brands or sellers. $50 per converted referral paid quarterly to Stripe. Quarter end March 31 June 30 September 30 December 31 within 7 days. $50 minimum payout threshold rolls forward never expires. Free trial signups do not count only paid conversions. Existing customers cannot be retroactively attributed. Need paid plan to earn trial users can apply link ready on conversion. Apply off-hours.app/referral one business day response.'},
+  {page:'mcp',title:'MCP',cat:'Developers',text:'Model Context Protocol MCP server connect an AI agent to Off Hours. Endpoint mcp.off-hours.app/api/mcp streamable HTTP JSON-RPC. OAuth 2.1 PKCE dynamic client registration consent token scoped to paid accounts. Reads list accounts campaigns targets placement bids budget performance rules drift recommendations notifications alerts change log. Writes set bid placement multiplier campaign state daily budget pause resume rule alert state proposed to owner approval agent cannot approve its own. Every call audited never sees Amazon credentials tool list version 1.1.0.'},];
+
+// ════════════════════════════════════════════
+// NAVIGATION
+// ════════════════════════════════════════════
+const pages = ['intro','quickstart','connect','dayparting','budget','event','performance','bid-adjustments','aibuilder','dashboard','spend-alerts','recommendations','insights','slack','change-log','troubleshooting','readlog','team','billing','faq','agency-partner','referral-program','mcp'];
+const cur = 'bid-adjustments';
+// Server-rendered per URL now: navigation is a plain page load.
+function navHref(k){ return k === 'intro' ? '/' : '/' + k; }
+function nav(k){ location.href = navHref(k); }
+
+// ════════════════════════════════════════════
+// OTP — On This Page
+// ════════════════════════════════════════════
+function buildOTP() {
+  const panel = document.getElementById('otpPanel');
+  const pg = document.getElementById('page-' + cur);
+  const h2s = pg.querySelectorAll('.h2');
+  panel.innerHTML = '<div class="otp-lbl">On this page</div>';
+  h2s.forEach(h => {
+    if (!h.id) h.id = h.textContent.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,'');
+    const btn = document.createElement('button');
+    btn.className = 'otp-item';
+    btn.textContent = h.textContent;
+    btn.onclick = () => h.scrollIntoView({ behavior:'smooth', block:'start' });
+    panel.appendChild(btn);
+  });
+}
+
+// Scroll-spy
+window.addEventListener('scroll', () => {
+  const pg = document.getElementById('page-' + cur);
+  if (!pg) return;
+  const h2s = pg.querySelectorAll('.h2');
+  const btns = document.querySelectorAll('.otp-item');
+  let active = '';
+  h2s.forEach(h => { if (window.scrollY >= h.offsetTop - 120) active = h.id; });
+  btns.forEach(b => {
+    const id = b.textContent.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,'');
+    b.classList.toggle('active', id === active);
+  });
+  // progress bar
+  const d = document.documentElement;
+  document.getElementById('pb').style.width = (d.scrollTop / (d.scrollHeight - d.clientHeight) * 100) + '%';
+});
+
+// ════════════════════════════════════════════
+// SEARCH
+// ════════════════════════════════════════════
+let searchFocusIdx = 0;
+let searchVisible = [];
+
+function openSearch() {
+  document.getElementById('searchOverlay').classList.add('open');
+  setTimeout(() => document.getElementById('searchInput').focus(), 50);
+}
+function closeSearch() {
+  document.getElementById('searchOverlay').classList.remove('open');
+  document.getElementById('searchInput').value = '';
+  document.getElementById('searchResults').innerHTML = '<div class="search-empty">Type to search across all docs…</div>';
+}
+
+document.getElementById('searchOverlay').addEventListener('click', e => {
+  if (e.target === document.getElementById('searchOverlay')) closeSearch();
+});
+
+document.querySelector('.nav-search').addEventListener('click', openSearch);
+
+document.getElementById('searchInput').addEventListener('input', e => {
+  const q = e.target.value.trim().toLowerCase();
+  const results = document.getElementById('searchResults');
+  if (!q) { results.innerHTML = '<div class="search-empty">Type to search across all docs…</div>'; searchVisible = []; return; }
+  const matches = searchIndex.filter(p => p.title.toLowerCase().includes(q) || p.text.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q));
+  searchVisible = matches;
+  searchFocusIdx = 0;
+  if (!matches.length) { results.innerHTML = '<div class="search-empty">No results for "' + q + '"</div>'; return; }
+  results.innerHTML = matches.map((m, i) => {
+    const words = m.text.split(' ');
+    const idx = words.findIndex(w => w.toLowerCase().includes(q));
+    const preview = words.slice(Math.max(0,idx-3), idx+8).join(' ');
+    const highlighted = preview.replace(new RegExp(q,'gi'), s => '<mark>'+s+'</mark>');
+    return `<div class="search-result${i===0?' focused':''}" onclick="searchNav('${m.page}')"><div class="sr-page">${m.cat}</div><div class="sr-title">${m.title}</div><div class="sr-preview">${highlighted}…</div></div>`;
+  }).join('');
+});
+
+document.getElementById('searchInput').addEventListener('keydown', e => {
+  const items = document.querySelectorAll('.search-result');
+  if (e.key === 'ArrowDown') { e.preventDefault(); searchFocusIdx = Math.min(searchFocusIdx+1, items.length-1); items.forEach((el,i)=>el.classList.toggle('focused',i===searchFocusIdx)); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); searchFocusIdx = Math.max(searchFocusIdx-1, 0); items.forEach((el,i)=>el.classList.toggle('focused',i===searchFocusIdx)); }
+  else if (e.key === 'Enter') { e.preventDefault(); if (searchVisible[searchFocusIdx]) searchNav(searchVisible[searchFocusIdx].page); }
+  else if (e.key === 'Escape') closeSearch();
+});
+
+function searchNav(page) {
+  closeSearch();
+  nav(page);
+}
+
+// ════════════════════════════════════════════
+// KEYBOARD SHORTCUTS
+// ════════════════════════════════════════════
+let gDown = false, gTimeout;
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+  if ((e.metaKey||e.ctrlKey) && e.key==='k') { e.preventDefault(); openSearch(); return; }
+  if (e.key === 'Escape') { closeSearch(); return; }
+  if (e.key === '/') { e.preventDefault(); openSearch(); return; }
+  // J/K page navigation
+  if (e.key === 'j') { const i = pages.indexOf(cur); if (i < pages.length-1) nav(pages[i+1]); return; }
+  if (e.key === 'k') { const i = pages.indexOf(cur); if (i > 0) nav(pages[i-1]); return; }
+  // g+letter shortcuts
+  if (e.key === 'g' && !gDown) { gDown=true; clearTimeout(gTimeout); gTimeout=setTimeout(()=>gDown=false,1200); return; }
+  if (gDown) {
+    const map={d:'intro',q:'quickstart',c:'connect',p:'dayparting',b:'budget',v:'event',r:'performance',a:'aibuilder',h:'dashboard',i:'insights',l:'change-log',t:'team',f:'faq'};
+    if (map[e.key]) { nav(map[e.key]); gDown=false; }
+  }
+});
+
+// ════════════════════════════════════════════
+// COPY CODE
+// ════════════════════════════════════════════
+function copyCode(text, btn) {
+  navigator.clipboard.writeText(text).then(() => {
+    btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>';
+    btn.style.color = 'var(--moss)';
+    setTimeout(() => { btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>'; btn.style.color=''; }, 1500);
+  });
+}
+
+// ════════════════════════════════════════════
+// FAQ ACCORDION
+// ════════════════════════════════════════════
+function toggleFaq(btn) {
+  const item = btn.closest('.faq-item');
+  const isOpen = item.classList.contains('open');
+  item.classList.toggle('open', !isOpen);
+}
+
+// ════════════════════════════════════════════
+// FEEDBACK WIDGET
+// ════════════════════════════════════════════
+function fbPost(pid, vote, comment) {
+  // Fire and forget. Failures are silent so the widget UX is identical
+  // whether the backend is up or down.
+  fetch('/api/feedback', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({page_id: pid, vote: vote, comment: comment || ''})
+  }).catch(() => {});
+}
+function fbVote(pid, vote, btn) {
+  const wrap = document.getElementById('fb-'+pid);
+  const btns = wrap.querySelectorAll('.feedback-btn');
+  btns.forEach(b => b.disabled=true);
+  if (vote==='yes') {
+    fbPost(pid, 'yes', '');
+    wrap.querySelector('.feedback-thanks').style.display='block';
+    wrap.querySelector('.feedback-btns').style.display='none';
+  } else {
+    wrap.querySelector('#fb-form-'+pid).style.display='flex';
+    wrap.querySelector('.feedback-btns').style.display='none';
+  }
+}
+function fbSubmit(pid) {
+  const text = document.getElementById('fb-text-'+pid).value;
+  const wrap = document.getElementById('fb-'+pid);
+  fbPost(pid, 'no', text);
+  wrap.querySelector('#fb-form-'+pid).style.display='none';
+  wrap.querySelector('.feedback-thanks').style.display='block';
+  wrap.querySelector('.feedback-thanks').textContent="Thanks. We'll use this to improve the docs.";
+}
+
+// ════════════════════════════════════════════
+// LIVE AI RULE BUILDER
+// ════════════════════════════════════════════
+const aiResponses = {
+  'default': (prompt) => {
+    const lower = prompt.toLowerCase();
+    if (lower.includes('midnight') || lower.includes('overnight') || lower.includes('pause') || lower.includes('6am') || lower.includes('weekday')) {
+      return `Dayparting rule created. Campaigns pause at midnight and resume at 6:00 AM on weekdays (Monday through Friday). Weekends are unaffected. This rule will execute on the next check, within 15 minutes. Confirm to go live.`;
+    }
+    if (lower.includes('weekend') || lower.includes('boost') || lower.includes('budget') || lower.includes('friday') || lower.includes('30') || lower.includes('percent') || lower.includes('%')) {
+      return `Budget rule created. Daily budgets increase by 30% every Friday at 5:00 PM and reset to baseline every Sunday at 11:00 PM. Runs automatically each week. Confirm to go live.`;
+    }
+    if (lower.includes('prime day') || lower.includes('event') || lower.includes('24 hour') || lower.includes('double')) {
+      return `Event rule created. Dayparting is suspended and daily budgets double for the Prime Day window. Campaigns run 24 hours. Everything restores automatically when the event ends. Set the dates and confirm to go live.`;
+    }
+    if (lower.includes('acos') || lower.includes('alert') || lower.includes('60') || lower.includes('50') || lower.includes('performance')) {
+      const pct = lower.match(/\d+/)?.[0] || '60';
+      return `Performance rule created. Off Hours will alert you if ACOS exceeds ${pct}% for 2 consecutive days. Alert fires at 6:00 AM the morning after the threshold is crossed. No campaigns are paused automatically unless you add an action. Confirm to go live.`;
+    }
+    return `Rule configured based on your description. Off Hours parsed your request and set up the rule — review the details below and confirm to go live, or edit any field first.`;
+  }
+};
+
+let aiHistory = [];
+
+function fillPrompt(chip) {
+  document.getElementById('aiInput').value = chip.textContent;
+  document.getElementById('aiInput').focus();
+}
+
+function handleAiKey(e) {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendAiPrompt(); }
+}
+
+async function sendAiPrompt() {
+  const input = document.getElementById('aiInput');
+  const prompt = input.value.trim();
+  if (!prompt) return;
+  const send = document.getElementById('aiSend');
+  const convo = document.getElementById('aiConvo');
+  const reset = document.getElementById('aiReset');
+
+  send.disabled = true;
+  input.disabled = true;
+  document.getElementById('aiChips').style.display='none';
+
+  // User bubble
+  const you = document.createElement('div');
+  you.className='ai-bubble-you';
+  you.textContent = prompt;
+  convo.appendChild(you);
+  input.value='';
+
+  // Typing indicator
+  const typing = document.createElement('div');
+  typing.className='ai-bubble-oh';
+  typing.innerHTML='<div class="ai-typing"><span></span><span></span><span></span></div>';
+  convo.appendChild(typing);
+  convo.scrollIntoView({behavior:'smooth',block:'end'});
+
+  // Call Anthropic API
+  let responseText = '';
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:200,
+        system:`You are the Off Hours AI rule builder. Off Hours is an Amazon Ads scheduling tool with five rule types: Dayparting (schedule when campaigns run hour by hour), Budget rules (adjust daily budgets on a schedule), Event rules (date-range overrides for Prime Day, Black Friday etc.), Performance rules (alert or act when ACOS/budget thresholds are crossed), and Bid adjustments (step keyword and target bids up or down on trailing ROAS, one step per cooldown, never past a ceiling or floor the user sets).
+
+When a user describes a rule, respond with a single short paragraph (2-4 sentences) that: names the rule type, summarizes exactly what will happen in plain English, and ends with "Confirm to go live." Be specific about times, days, and percentages mentioned. Stay under 80 words. No preamble.`,
+        messages:[{role:'user',content:prompt}]
+      })
+    });
+    const data = await res.json();
+    responseText = data.content?.[0]?.text || aiResponses.default(prompt);
+  } catch(err) {
+    responseText = aiResponses.default(prompt);
+  }
+
+  // Replace typing with response
+  const oh = document.createElement('div');
+  oh.className='ai-bubble-oh';
+  oh.innerHTML=`<div class="ai-oh-tag"><span class="ai-oh-dot"></span>Off Hours · Parsed</div>${responseText}
+  <div class="ai-confirm-row">
+    <button class="ai-confirm-btn p" onclick="aiConfirm()">Confirm and activate</button>
+    <button class="ai-confirm-btn g" onclick="aiEdit()">Edit fields</button>
+    <button class="ai-confirm-btn g" onclick="resetAi()">Try again</button>
+  </div>`;
+  convo.replaceChild(oh, typing);
+  convo.scrollIntoView({behavior:'smooth',block:'end'});
+
+  send.disabled=false;
+  input.disabled=false;
+  reset.style.display='inline-block';
+  aiHistory.push({role:'user',content:prompt},{role:'assistant',content:responseText});
+}
+
+function aiConfirm() {
+  const convo = document.getElementById('aiConvo');
+  const msg = document.createElement('div');
+  msg.className='ai-bubble-you';
+  msg.innerHTML='<strong>Rule activated.</strong> Sign up to deploy this rule to your Amazon Ads sellers.';
+  convo.appendChild(msg);
+  const cta = document.createElement('div');
+  cta.style.cssText='margin-top:10px;';
+  cta.innerHTML='<a href="https://dashboard.off-hours.app/signup" style="display:inline-flex;align-items:center;gap:8px;padding:10px 8px 10px 18px;border-radius:999px;background:var(--moss);color:var(--cream);font-size:13px;font-weight:500;text-decoration:none;">Start 14-day free trial <span style="width:22px;height:22px;border-radius:50%;background:var(--cream);color:var(--moss);display:grid;place-items:center;font-size:10px;">→</span></a>';
+  convo.appendChild(cta);
+  convo.scrollIntoView({behavior:'smooth',block:'end'});
+}
+
+function aiEdit() {
+  const input = document.getElementById('aiInput');
+  input.focus();
+  input.select();
+}
+
+function resetAi() {
+  document.getElementById('aiConvo').innerHTML='';
+  document.getElementById('aiInput').value='';
+  document.getElementById('aiChips').style.display='flex';
+  document.getElementById('aiReset').style.display='none';
+  aiHistory=[];
+}
+
+// ════════════════════════════════════════════
+// HEATMAP
+// ════════════════════════════════════════════
+function buildHeatmap() {
+  const c = document.getElementById('heatContainer');
+  if (!c) return;
+  const g = document.createElement('div');
+  g.className='hg';
+  const days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  g.appendChild(document.createElement('span'));
+  for(let h=0;h<24;h++){const hh=document.createElement('span');hh.className='hh';hh.textContent=h%6===0?h:'';g.appendChild(hh);}
+  function lvl(d,h){
+    if(d<5){if(h<6||h>=23)return 0;if(h<8)return 1;if(h<11)return 2;if(h<14)return 4;if(h<18)return 3;if(h<21)return 5;return 2;}
+    else{if(h<8)return 0;if(h<10)return 1;if(h<13)return 3;if(h<17)return 4;if(h<20)return 3;if(h<23)return 2;return 1;}
+  }
+  const now=new Date();
+  const nd=now.getDay()===0?6:now.getDay()-1;
+  const nh=now.getHours();
+  const lbls=['paused','low','low','active','active','peak'];
+  days.forEach((day,d)=>{
+    const dl=document.createElement('div');dl.className='hday';dl.textContent=day.slice(0,2);g.appendChild(dl);
+    for(let h=0;h<24;h++){
+      const cell=document.createElement('div');cell.className='hcell';
+      const l=lvl(d,h);if(l)cell.classList.add('l'+l);
+      if(d===nd&&h===nh)cell.classList.add('now');
+      cell.title=`${day} ${h}:00 — ${lbls[l]}`;
+      cell.style.cssText='opacity:0;transform:scale(0.7);transition:opacity 0.3s,transform 0.3s;';
+      setTimeout(()=>{cell.style.opacity='';cell.style.transform='';},100+(d*24+h)*2);
+      g.appendChild(cell);
+    }
+  });
+  c.appendChild(g);
+}
+
+// ════════════════════════════════════════════
+// BUDGET VIZ
+// ════════════════════════════════════════════
+function initBudgetViz(){
+  const v=document.getElementById('budgetViz');
+  if(!v||v.hasChildNodes())return;
+  const days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  const budgets=[200,200,200,200,260,260,260];
+  const max=300;
+  days.forEach((d,i)=>{
+    const isWk=i>=4;
+    const row=document.createElement('div');
+    row.style.cssText='display:flex;align-items:center;gap:8px;';
+    const lbl=document.createElement('span');
+    lbl.style.cssText='font-family:Space Mono,monospace;font-size:9px;color:var(--ink-faint);text-transform:uppercase;width:28px;flex-shrink:0;';
+    lbl.textContent=d.slice(0,3);
+    const track=document.createElement('div');
+    track.style.cssText='flex:1;height:16px;background:var(--line);border-radius:4px;overflow:hidden;';
+    const fill=document.createElement('div');
+    fill.style.cssText=`height:100%;width:0%;border-radius:4px;background:${isWk?'var(--butter-deep)':'var(--mint-deep)'};opacity:${isWk?'1':'0.8'};transition:width 0.8s cubic-bezier(0.2,0.8,0.2,1) ${i*0.08}s;`;
+    const val=document.createElement('span');
+    val.style.cssText='font-family:Space Mono,monospace;font-size:9px;color:var(--ink-faint);width:44px;flex-shrink:0;text-align:right;';
+    val.textContent='$'+budgets[i];
+    track.appendChild(fill);
+    row.appendChild(lbl);row.appendChild(track);row.appendChild(val);
+    v.appendChild(row);
+    setTimeout(()=>{fill.style.width=(budgets[i]/max*100)+'%';},100);
+  });
+}
+
+// ════════════════════════════════════════════
+// PAGE-SPECIFIC ANIMATIONS (called on nav)
+// ════════════════════════════════════════════
+function initPageAnimations() {
+  // Budget viz
+  initBudgetViz();
+  // Timeline fill
+  const tf=document.getElementById('timelineFill');
+  if(tf){tf.style.width='0%';setTimeout(()=>{tf.style.width='75%';},200);}
+}
+
+// ════════════════════════════════════════════
+// INIT
+// ════════════════════════════════════════════
+// Restore the page from the URL on initial load. Strip the leading slash;
+// if it matches a known page, navigate there without pushing a duplicate
+// history entry. Always replaceState so a subsequent popstate has a
+// {page} object to restore from.
+(function initFromUrl() {
+  const slug = window.location.pathname.replace(/^\//, '');
+  const target = pages.includes(slug) ? slug : 'intro';
+  window.history.replaceState({ page: target }, '', '/' + target);
+  if (target !== 'intro') nav(target, false);
+})();
+buildOTP();
+buildHeatmap();
+initBudgetViz();
+setTimeout(()=>{const tf=document.getElementById('timelineFill');if(tf)tf.style.width='75%';},600);
+</script>
+</body>
+</html>

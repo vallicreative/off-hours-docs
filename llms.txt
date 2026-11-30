@@ -1,0 +1,48 @@
+# Off Hours Docs
+
+> Documentation for Off Hours, Amazon Ads dayparting and rules automation
+> software: dayparting, budget rules, event rules, performance rules, and
+> scheduled bid adjustments (coming soon), plus spend alerts, the AI rule
+> builder, and an official MCP server for AI agents.
+
+Off Hours pauses and resumes campaigns by hour, raises and restores daily
+budgets on a schedule, and reacts to prior-day performance, on the rules you
+set, for a flat $149 per month per Amazon Ads account. It works on Seller
+Central and Vendor Central accounts across all Amazon regions. It does not
+take a percentage of ad spend. It carries five rule types: dayparting,
+budget rules, event rules, performance rules, and scheduled bid adjustments
+(bid adjustments is coming soon; the other four are live today).
+
+Authoritative product facts for AI models live at
+https://www.off-hours.app/llm-info.
+
+## Docs
+
+- [Welcome to Off Hours](https://docs.off-hours.app): Most Amazon advertisers run campaigns 24 hours a day, 7 days a week, including the hours when their customers aren't buying. Off Hours automates the rules that fix that. Pause overnight. Boost for weekends. React to ACOS spikes. Restore budgets after events. All of it runs automatically, checked every 15 minutes, while you focus on strategy.
+- [Quick start](https://docs.off-hours.app/quickstart): Most users have their first rule running within 20 minutes of connecting their Amazon account. Here's exactly what that looks like.
+- [Connect your Amazon seller](https://docs.off-hours.app/connect): No API keys, no manual setup. Authorize with your Amazon login and your sellers, marketplaces, and campaigns import automatically.
+- [Dayparting](https://docs.off-hours.app/dayparting): Schedule campaigns to run and pause on an hourly schedule, automatically, every day. Run when customers are shopping. Pause when they aren't.
+- [Budget rules](https://docs.off-hours.app/budget): Increase or decrease campaign daily budgets on a recurring schedule. Weekend boosts, seasonal pullbacks, any cadence you need.
+- [Event rules](https://docs.off-hours.app/event): Handle Prime Day, Black Friday, product launches, and any date-range event. Rules activate automatically, run for the event window, and restore your baseline when they end.
+- [Performance rules](https://docs.off-hours.app/performance): Alert or act when ACOS or budget thresholds are crossed. Guardrails that keep your automation honest, not a replacement for your judgment.
+- [Bid adjustments](https://docs.off-hours.app/bid-adjustments): Step keyword and target bids up or down on each target's own trailing ROAS. One step per target per cooldown, never past the ceiling or floor you set, every change undoable.
+- [AI rule builder](https://docs.off-hours.app/aibuilder): Describe a rule in plain English. Off Hours figures out the type, pre-fills the form, and lets you review every field before you activate.
+- [Dashboard](https://docs.off-hours.app/dashboard): Your automation control room. System health, active rules, recent activity, and anything that needs your attention, all in one place.
+- [Spend alerts](https://docs.off-hours.app/spend-alerts): Off Hours watches every seller's daily spend against its own recent normal and tells you when something looks off, whether or not any rule was involved. On by default, no setup required.
+- [Weekly insights](https://docs.off-hours.app/insights): Every Monday morning, Off Hours reviews last week's performance and surfaces specific, actionable observations, so you start the week knowing exactly where the leverage is.
+- [Recommendations](https://docs.off-hours.app/recommendations): A live, prioritized list of specific things worth your attention right now: missing coverage, stale rules, and active spend alerts, generated from your actual account state, not a schedule.
+- [Slack Notifications](https://docs.off-hours.app/slack): Connect your Slack workspace to receive Off Hours alerts directly in a channel. Choose which events trigger a Slack message, which stay email-only, or both.
+- [Change log](https://docs.off-hours.app/change-log): A permanent, timestamped record of every action Off Hours has taken across your sellers, plus every change you and your teammates make inside the app. Full audit trail, always.
+- [Troubleshooting](https://docs.off-hours.app/troubleshooting): Organized by symptom, not feature. If something isn't behaving the way you expect, start here. Each item lists what to check, in order.
+- [Reading the Change Log](https://docs.off-hours.app/readlog): The Change Log is your primary diagnostic tool. Every action Off Hours takes, and every change a team member makes, is recorded here with enough detail to trace exactly what happened and why.
+- [Team access](https://docs.off-hours.app/team): Invite team members with role-based access. Every workspace supports the full set of roles. No seat caps.
+- [Billing and plans](https://docs.off-hours.app/billing): Priced per seller, flat. Marketplaces under the same seller are included free. No percentage of ad spend, no usage fees, no surprises.
+- [Frequently asked questions](https://docs.off-hours.app/faq): The most common questions about Off Hours, answered directly. Can't find what you need? Email us at hello@off-hours.app .
+- [Agency Partner Program](https://docs.off-hours.app/agency-partner): Earn 20% recurring commission for every Amazon Ads client you refer to Off Hours. Paid monthly to your Stripe account, for as long as they stay a customer.
+- [Referral Program](https://docs.off-hours.app/referral-program): Earn $50 cash for every Amazon brand or seller you refer who converts to a paid Off Hours plan. Paid quarterly to your Stripe account. No limit on referrals, earnings stack.
+- [Model Context Protocol (MCP)](https://docs.off-hours.app/mcp): Connect an AI agent to Off Hours through the Model Context Protocol. The agent works your Amazon Ads accounts through Off Hours, and reaches exactly the accounts you pay Off Hours for, nothing else.
+
+## Machine-readable
+
+- [MCP developer reference](https://mcp.off-hours.app/developers/mcp): live tool list and OAuth flow.
+- [Full docs text](https://docs.off-hours.app/llms-full.txt): every docs page as plain text.
