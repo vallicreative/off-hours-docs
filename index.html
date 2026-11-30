@@ -467,6 +467,9 @@ code{font-family:'Space Mono',monospace;font-size:12px;background:var(--cream-de
   <button class="si" id="si-readlog" onclick="nav('readlog')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>Reading the Change Log<span class="stime">4 min</span></button>
   <button class="si" id="si-team" onclick="nav('team')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>Team access</button>
   <div class="sdiv"></div>
+  <div class="sdiv"></div>
+  <span class="sl">Developers</span>
+  <button class="si" id="si-mcp" onclick="nav('mcp')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 7V3M15 7V3M7 7h10v5a5 5 0 0 1-5 5v0a5 5 0 0 1-5-5z"/><path d="M12 17v4"/></svg>MCP<span class="snew">New</span></button>
   <span class="sl">Account</span>
   <button class="si" id="si-billing" onclick="nav('billing')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 8v8M8 12h8"/></svg>Billing and plans<span class="stime">3 min</span></button>
   <button class="si" id="si-faq" onclick="nav('faq')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>FAQ</button>
@@ -2605,6 +2608,105 @@ code{font-family:'Space Mono',monospace;font-size:12px;background:var(--cream-de
   <div class="pfoot"><div class="pfoot-c">© 2026 Off Hours · A TCN Group product</div><div class="pfoot-l"><a href="https://dashboard.off-hours.app/privacy" target="_blank">Privacy</a><a href="https://dashboard.off-hours.app/terms" target="_blank">Terms</a><a href="mailto:hello@off-hours.app">hello@off-hours.app</a></div></div>
 </div>
 
+<!-- ========== MCP ========== -->
+<div class="doc-page" id="page-mcp">
+  <div class="bc"><span>Docs</span><span class="sep">/</span><span>Developers</span><span class="sep">/</span><span class="cur">MCP</span></div>
+  <div class="ptag">Developers</div>
+  <h1 class="ptitle">Model Context Protocol (MCP)</h1>
+  <p class="pdesc">Connect an AI agent to Off Hours through the Model Context Protocol. The agent works your Amazon Ads accounts through Off Hours, and reaches exactly the accounts you pay Off Hours for, nothing else.</p>
+  <div class="rr"></div>
+
+  <p class="p">Off Hours runs an official <strong>Model Context Protocol</strong> (MCP) server, so an AI agent such as Claude or ChatGPT can read your accounts and prepare changes without you switching tools. It is the same Off Hours you use in the dashboard, with an agent as the caller instead of a browser. The server is live at <code>mcp.off-hours.app</code>.</p>
+
+  <div class="ca tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><div><div class="ca-t">Three things stay true</div><div class="ca-x">A token reaches <strong>only the Amazon Ads accounts you pay Off Hours for</strong>, never another workspace's. Off Hours <strong>never exposes your Amazon credentials</strong> to the agent. And <strong>every call is logged</strong> in an audit row you can read.</div></div></div>
+
+  <h2 class="h2 f" id="endpoint">Endpoint and discovery</h2>
+  <table class="tbl">
+    <thead><tr><th>Item</th><th>Value</th></tr></thead>
+    <tbody>
+      <tr><td>MCP endpoint</td><td><code>https://mcp.off-hours.app/api/mcp</code> &middot; Streamable HTTP, JSON-RPC 2.0</td></tr>
+      <tr><td>Tool list version</td><td>1.1.0</td></tr>
+      <tr><td>Discovery documents</td><td><code>/.well-known/mcp.json</code>, <code>/.well-known/oauth-authorization-server</code>, <code>/.well-known/oauth-protected-resource</code></td></tr>
+      <tr><td>Authentication</td><td>OAuth 2.1 with PKCE (S256) and dynamic client registration</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="h2" id="auth">How an agent connects</h2>
+  <p class="p">Authentication is OAuth 2.1. The agent registers itself through dynamic client registration, the account owner approves a consent screen, and the agent receives a token scoped to the owner's paid accounts. Off Hours never sees your Amazon password, and neither does the agent.</p>
+  <div class="steps">
+    <div class="step"><div class="snum">1</div><div><div class="stitle">Point your agent at the MCP server</div><div class="sdesc">Add <code>https://mcp.off-hours.app/api/mcp</code> to your MCP client. It reads the discovery documents and registers itself automatically.</div></div></div>
+    <div class="step"><div class="snum">2</div><div><div class="stitle">Approve the consent screen</div><div class="sdesc">You sign in to Off Hours and approve the connection. The token is scoped to the accounts you pay Off Hours for, and nothing else.</div></div></div>
+    <div class="step"><div class="snum">3</div><div><div class="stitle">The agent reads, then proposes</div><div class="sdesc">Reads are immediate. Anything that would change an account arrives as a proposal for you to approve or reject yourself.</div></div></div>
+  </div>
+
+  <h2 class="h2" id="reads">What an agent can read</h2>
+  <p class="p">Reads are immediate and safe to call at any time. Nothing in this list changes an account. Reads that hit Amazon are marked <strong>Amazon live</strong>; the rest read Off Hours' own stored state.</p>
+  <table class="tbl">
+    <thead><tr><th>Tool</th><th>Returns</th></tr></thead>
+    <tbody>
+      <tr><td><code>list_accounts</code></td><td>The sellers in scope and their Amazon Ads accounts. Never exposes tokens.</td></tr>
+      <tr><td><code>get_account</code></td><td>One seller or account: detail, entitlement state, and rule counts.</td></tr>
+      <tr><td><code>list_campaigns</code> <span style="font-family:'Space Mono',monospace;font-size:9px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:0.05em;">Amazon live</span></td><td>Live campaigns for an account: id, name, state, daily budget, and targeting.</td></tr>
+      <tr><td><code>get_campaign</code> <span style="font-family:'Space Mono',monospace;font-size:9px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:0.05em;">Amazon live</span></td><td>One live campaign's state and daily budget.</td></tr>
+      <tr><td><code>list_targets</code> <span style="font-family:'Space Mono',monospace;font-size:9px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:0.05em;">Amazon live</span></td><td>Keyword and product targets with their current bids.</td></tr>
+      <tr><td><code>list_placement_bids</code> <span style="font-family:'Space Mono',monospace;font-size:9px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:0.05em;">Amazon live</span></td><td>Placement bid multipliers for a campaign.</td></tr>
+      <tr><td><code>get_budget_state</code> <span style="font-family:'Space Mono',monospace;font-size:9px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:0.05em;">Amazon live</span></td><td>Live daily budget plus the budget snapshot totals and recent budget actions.</td></tr>
+      <tr><td><code>get_performance</code></td><td>Daily spend, impressions, clicks, and sales for a date range. Daily grain only.</td></tr>
+      <tr><td><code>list_rules</code></td><td>Automation rules (schedules) for an account: type, config, targeting, timezone, state.</td></tr>
+      <tr><td><code>get_rule</code></td><td>One rule and its slot configuration.</td></tr>
+      <tr><td><code>list_rule_activity</code></td><td>A rule's run and action history.</td></tr>
+      <tr><td><code>get_drift_state</code></td><td>Drift and invariant state for a date range: decisions, findings, uncontrollable campaigns, restores.</td></tr>
+      <tr><td><code>list_recommendations</code></td><td>Where the decision ledger surfaced a decision that is not "no finding." Not a modeled engine.</td></tr>
+      <tr><td><code>list_notifications</code></td><td>In-app notification rows for an account.</td></tr>
+      <tr><td><code>get_alert_settings</code></td><td>Alert settings and email flags for an account.</td></tr>
+      <tr><td><code>list_change_log</code></td><td>The owner-visible activity log for an account and date range.</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="h2" id="writes">What an agent can change, and how</h2>
+  <p class="p">Writes are tiered by how much damage a wrong call could do, and every write is logged. <strong>Anything that moves money or changes a live rule is proposed to the account owner, and applied only after their approval, one change at a time.</strong></p>
+  <div class="ca warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><div><div class="ca-t">An agent can never approve its own proposal</div><div class="ca-x">Off Hours reads your intent; it does not act on its own. A write from an agent lands as a proposal in your dashboard. Only a person in your workspace can approve it, each approval applies one change, once, and the change is logged with the previous value and can be undone.</div></div></div>
+  <table class="tbl">
+    <thead><tr><th>Tool</th><th>Class</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><code>set_bid</code></td><td>A &middot; Amazon live</td><td>Writes a target bid to Amazon. Always proposed first.</td></tr>
+      <tr><td><code>set_placement_multiplier</code></td><td>A &middot; Amazon live</td><td>Writes a placement bid multiplier to Amazon. Always proposed first.</td></tr>
+      <tr><td><code>set_campaign_state</code></td><td>A &middot; Amazon live</td><td>Sets a campaign's state on Amazon. Always proposed first.</td></tr>
+      <tr><td><code>set_daily_budget</code></td><td>A &middot; Amazon live</td><td>Sets a campaign's daily budget on Amazon. Always proposed first.</td></tr>
+      <tr><td><code>pause_rule</code></td><td>B</td><td>Deactivates a rule. Always proposed first.</td></tr>
+      <tr><td><code>resume_rule</code></td><td>B</td><td>Reactivates a rule; it will move bids or budgets at its next slot. Always proposed first.</td></tr>
+      <tr><td><code>set_alert_state</code></td><td>C</td><td>Acknowledge, mute, or unmute an alert or alert setting. Direct, and still audited.</td></tr>
+    </tbody>
+  </table>
+  <p class="p">Class A writes move money or live state on Amazon, and Class B writes change a rule's lifecycle. Both are proposed and never applied without a human approval. Class C is direct, and is still written to the audit log.</p>
+
+  <h2 class="h2" id="find">Where to find it</h2>
+  <p class="p">The developer reference, with the live tool list, input schemas, and the OAuth flow, is at <a href="https://mcp.off-hours.app/developers/mcp" target="_blank">mcp.off-hours.app/developers/mcp</a>. Pending proposals appear in your dashboard under <strong>MCP proposals</strong>, where you approve or reject each one.</p>
+
+  <div class="related">
+    <div class="related-label">Related pages</div>
+    <div class="related-grid">
+      <button class="related-card" onclick="nav('aibuilder')" style="background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;transition:border-color 0.2s,transform 0.2s;text-align:left;font-family:'Inter',sans-serif;"><div class="rc-tag">Features</div><div class="rc-name">AI rule builder →</div></button>
+      <button class="related-card" onclick="nav('change-log')" style="background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;transition:border-color 0.2s,transform 0.2s;text-align:left;font-family:'Inter',sans-serif;"><div class="rc-tag">Features</div><div class="rc-name">Change log →</div></button>
+      <button class="related-card" onclick="nav('team')" style="background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;transition:border-color 0.2s,transform 0.2s;text-align:left;font-family:'Inter',sans-serif;"><div class="rc-tag">Features</div><div class="rc-name">Team access →</div></button>
+    </div>
+  </div>
+  <div class="feedback" id="fb-mcp">
+    <div class="feedback-q">Was this page helpful?</div>
+    <div class="feedback-btns">
+      <button class="feedback-btn yes" onclick="fbVote('mcp','yes',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3H14z"/><path d="M7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg> Yes</button>
+      <button class="feedback-btn no" onclick="fbVote('mcp','no',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3H10z"/><path d="M17 2h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"/></svg> Needs work</button>
+    </div>
+    <div class="feedback-thanks" id="fb-thanks-mcp">Thanks for the feedback.</div>
+    <div class="feedback-form" id="fb-form-mcp">
+      <textarea class="feedback-textarea" id="fb-text-mcp" placeholder="What could be clearer? (optional)"></textarea>
+      <button class="feedback-submit" onclick="fbSubmit('mcp')">Send feedback</button>
+    </div>
+  </div>
+  <div class="pnav"><button class="pnc" onclick="nav('team')"><div class="pnc-dir">← Previous</div><div class="pnc-title">Team access</div></button><button class="pnc r" onclick="nav('billing')"><div class="pnc-dir">Next →</div><div class="pnc-title">Billing and plans</div></button></div>
+  <div class="pfoot"><div class="pfoot-c">© 2026 Off Hours · A TCN Group product</div><div class="pfoot-l"><a href="https://dashboard.off-hours.app/privacy" target="_blank">Privacy</a><a href="https://dashboard.off-hours.app/terms" target="_blank">Terms</a></div></div>
+</div>
+
 </main>
 <!-- ON THIS PAGE -->
 <aside class="otp" id="otpPanel">
@@ -2639,12 +2741,12 @@ const searchIndex = [
   {page:'faq',title:'FAQ',cat:'Account',text:'Sponsored Products Sponsored Brands Display roadmap. Setup five minutes no technical knowledge. Free trial 14 days no card required pricing 149 per seller add card Settings Billing read only mode. Rules take effect next check within 15 minutes event rules exact start. 15 minute check execution lag. Manual pause dayparting re-enable next scheduled time, event rule manual pause honored after about an hour. Layer multiple rules event rule precedence. Connection expires no firing reconnect resume. Conflict with other tools most recent change wins Change Log trace. How do I know it is working Change Log entries. Keyword bids match types targeting never modified, placement bids optional via Event or Performance rules. Data stored campaign list rules action history. Multiple sellers marketplaces US MX CA included free Attribution Profiles excluded. Manage multiple clients separate sellers account selector top bar. Cancel rules stop immediately campaigns last state 30 days. Refund 7 days first charge. Per seller pricing scales for agencies enterprise contact.'},
   {page:'agency-partner',title:'Agency partner program',cat:'Programs',text:'agency partner program, commission, 20%, MRR, recurring, referral link, Stripe payout, monthly commission, partner. Amazon Ads agencies earn recurring revenue share referring clients to Off Hours. 20% of 149 monthly equals $29.80 per account per month no cap no tiers. Monthly Stripe payouts first week of calendar month $50 minimum threshold rolls forward no clawbacks. Unique referral link 90 day cookie attribution email backup new accounts only no retroactive existing customers. Priority support early access co-marketing. Cancel commission stops no clawbacks resubscribe earns again. Apply off-hours.app/agency one business day review.'},
   {page:'referral-program',title:'Referral program',cat:'Programs',text:'referral program, $50, cash, quarterly payout, Stripe, refer a friend, referral link, converted referral. Off Hours customers earn cash referring Amazon brands or sellers. $50 per converted referral paid quarterly to Stripe. Quarter end March 31 June 30 September 30 December 31 within 7 days. $50 minimum payout threshold rolls forward never expires. Free trial signups do not count only paid conversions. Existing customers cannot be retroactively attributed. Need paid plan to earn trial users can apply link ready on conversion. Apply off-hours.app/referral one business day response.'},
-];
+  {page:'mcp',title:'MCP',cat:'Developers',text:'Model Context Protocol MCP server connect an AI agent to Off Hours. Endpoint mcp.off-hours.app/api/mcp streamable HTTP JSON-RPC. OAuth 2.1 PKCE dynamic client registration consent token scoped to paid accounts. Reads list accounts campaigns targets placement bids budget performance rules drift recommendations notifications alerts change log. Writes set bid placement multiplier campaign state daily budget pause resume rule alert state proposed to owner approval agent cannot approve its own. Every call audited never sees Amazon credentials tool list version 1.1.0.'},];
 
 // ════════════════════════════════════════════
 // NAVIGATION
 // ════════════════════════════════════════════
-const pages = ['intro','quickstart','connect','dayparting','budget','event','performance','bid-adjustments','aibuilder','dashboard','spend-alerts','recommendations','insights','slack','change-log','troubleshooting','readlog','team','billing','faq','agency-partner','referral-program'];
+const pages = ['intro','quickstart','connect','dayparting','budget','event','performance','bid-adjustments','aibuilder','dashboard','spend-alerts','recommendations','insights','slack','change-log','troubleshooting','readlog','team','billing','faq','agency-partner','referral-program','mcp'];
 let cur = 'intro';
 
 function nav(key, pushState = true) {
