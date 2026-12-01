@@ -11,9 +11,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.x'
-      # Public copy names "Valli Creative". Fails if the retired "TCN Group"
-      # name reappears in the docs source or any generated output.
-      - name: No retired 'TCN Group' brand name in docs
+      # Docs name the Off Hours brand with OJOS, LLC as operator. Fails if the
+      # retired 'TCN Group' name or the 'A Valli Creative product' vendor line
+      # reappears in the docs source or any generated output.
+      - name: No retired brand name or vendor line in docs
         run: python3 scripts/check_brand_naming.py
       # The docs are generated from _src/docs.html. Fails if a page was
       # hand-edited and the committed output no longer matches the source.
