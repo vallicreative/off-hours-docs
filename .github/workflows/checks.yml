@@ -1,0 +1,23 @@
+name: checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      # Public copy names "Valli Creative". Fails if the retired "TCN Group"
+      # name reappears in the docs source or any generated output.
+      - name: No retired 'TCN Group' brand name in docs
+        run: python3 scripts/check_brand_naming.py
+      # The docs are generated from _src/docs.html. Fails if a page was
+      # hand-edited and the committed output no longer matches the source.
+      - name: Generated pages are in sync with _src/docs.html
+        run: |
+          python3 scripts/build_pages.py
+          git diff --exit-code
