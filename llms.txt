@@ -7,7 +7,8 @@
 
 Off Hours pauses and resumes campaigns by hour, raises and restores daily
 budgets on a schedule, and reacts to prior-day performance, on the rules you
-set, for a flat $149 per month per Amazon Ads account. It works on Seller
+set, for a flat $149 per month per seller, with every marketplace under that
+seller included. It has a 14-day free trial with no credit card. It works on Seller
 Central and Vendor Central accounts across all Amazon regions. It does not
 take a percentage of ad spend. It carries five rule types: dayparting,
 budget rules, event rules, performance rules, and scheduled bid adjustments
@@ -25,7 +26,7 @@ https://www.off-hours.app/llm-info.
 - [Budget rules](https://docs.off-hours.app/budget): Increase or decrease campaign daily budgets on a recurring schedule. Weekend boosts, seasonal pullbacks, any cadence you need.
 - [Event rules](https://docs.off-hours.app/event): Handle Prime Day, Black Friday, product launches, and any date-range event. Rules activate automatically, run for the event window, and restore your baseline when they end.
 - [Performance rules](https://docs.off-hours.app/performance): Alert or act when ACOS or budget thresholds are crossed. Guardrails that keep your automation honest, not a replacement for your judgment.
-- [Bid adjustments](https://docs.off-hours.app/bid-adjustments): Step keyword and target bids up or down on each target's own trailing ROAS. One step per target per cooldown, never past the ceiling or floor you set, every change undoable.
+- [Bid adjustments](https://docs.off-hours.app/bid-adjustments): Step keyword and target bids up or down on each target's own trailing ROAS. One step per target per cooldown, never past the ceiling or floor you set.
 - [AI rule builder](https://docs.off-hours.app/aibuilder): Describe a rule in plain English. Off Hours figures out the type, pre-fills the form, and lets you review every field before you activate.
 - [Dashboard](https://docs.off-hours.app/dashboard): Your automation control room. System health, active rules, recent activity, and anything that needs your attention, all in one place.
 - [Spend alerts](https://docs.off-hours.app/spend-alerts): Off Hours watches every seller's daily spend against its own recent normal and tells you when something looks off, whether or not any rule was involved. On by default, no setup required.

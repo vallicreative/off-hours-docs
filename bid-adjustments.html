@@ -4,14 +4,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Bid adjustments &middot; Off Hours Docs</title>
-<meta name="description" id="metaDesc" content="Step keyword and target bids up or down on each target's own trailing ROAS. One step per target per cooldown, never past the ceiling or floor you set, every change undoable.">
+<meta name="description" id="metaDesc" content="Step keyword and target bids up or down on each target's own trailing ROAS. One step per target per cooldown, never past the ceiling or floor you set.">
 <link rel="canonical" id="canonicalLink" href="https://docs.off-hours.app/bid-adjustments">
 <meta property="og:site_name" content="Off Hours Docs">
 <meta property="og:type" content="website">
 <meta property="og:title" id="ogTitle" content="Bid adjustments &middot; Off Hours Docs">
-<meta property="og:description" id="ogDesc" content="Step keyword and target bids up or down on each target's own trailing ROAS. One step per target per cooldown, never past the ceiling or floor you set, every change undoable.">
+<meta property="og:description" id="ogDesc" content="Step keyword and target bids up or down on each target's own trailing ROAS. One step per target per cooldown, never past the ceiling or floor you set.">
 <meta property="og:url" id="ogUrl" content="https://docs.off-hours.app/bid-adjustments">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://docs.off-hours.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Off Hours Docs: setup guides for Amazon Ads dayparting and rules automation">
+<meta name="twitter:image" content="https://docs.off-hours.app/og.png">
+<link rel="alternate" type="text/plain" title="Off Hours Docs for language models" href="/llms.txt">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -405,7 +411,8 @@ code{font-family:'Space Mono',monospace;font-size:12px;background:var(--cream-de
   gtag('config', 'G-6VJV701XV8');
 </script>
 <!-- Structured data: lets an assistant attribute a fact to this page. -->
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Bid adjustments", "description": "Step keyword and target bids up or down on each target's own trailing ROAS. One step per target per cooldown, never past the ceiling or floor you set, every change undoable.", "url": "https://docs.off-hours.app/bid-adjustments", "inLanguage": "en-US", "dateModified": "2026-11-30", "isPartOf": {"@type": "WebSite", "name": "Off Hours Docs", "url": "https://docs.off-hours.app/"}, "publisher": {"@type": "Organization", "name": "Off Hours", "url": "https://off-hours.app"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Bid adjustments", "description": "Step keyword and target bids up or down on each target's own trailing ROAS. One step per target per cooldown, never past the ceiling or floor you set.", "url": "https://docs.off-hours.app/bid-adjustments", "inLanguage": "en-US", "dateModified": "2026-12-04", "isPartOf": {"@type": "WebSite", "name": "Off Hours Docs", "url": "https://docs.off-hours.app/"}, "publisher": {"@type": "Organization", "name": "Off Hours", "url": "https://off-hours.app"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Off Hours Docs", "item": "https://docs.off-hours.app/"}, {"@type": "ListItem", "position": 2, "name": "Rule types"}, {"@type": "ListItem", "position": 3, "name": "Bid adjustments", "item": "https://docs.off-hours.app/bid-adjustments"}]}</script>
 </head>
 <body>
 <div class="grid-bg"></div>
@@ -491,7 +498,7 @@ code{font-family:'Space Mono',monospace;font-size:12px;background:var(--cream-de
   <div class="bc"><span>Docs</span><span class="sep">/</span><span>Rule types</span><span class="sep">/</span><span class="cur">Bid adjustments</span></div>
   <div class="ptag">Rule types</div>
   <h1 class="ptitle">Bid adjustments</h1>
-  <p class="pdesc">Step keyword and target bids up or down on each target's own trailing ROAS. One step per target per cooldown, never past the ceiling or floor you set, every change undoable.</p>
+  <p class="pdesc">Step keyword and target bids up or down on each target's own trailing ROAS. One step per target per cooldown, never past the ceiling or floor you set.</p>
   <div class="rr"></div>
 
   <div class="ca warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><div><div class="ca-t">Coming soon</div><div class="ca-x">Bid adjustments is not generally available yet. It is being tested with a limited set of accounts, and no bids are written for anyone else. This page describes how it works so you can plan for it; it will be marked live when it opens up.</div></div></div>
@@ -499,7 +506,7 @@ code{font-family:'Space Mono',monospace;font-size:12px;background:var(--cream-de
   <h2 class="h2 f" id="what">What bid adjustment rules do</h2>
   <p class="p">A bid rule watches each keyword, product target or auto target in the campaigns you choose, on its own trailing ROAS, orders and clicks. When a target clears the trigger, the rule moves its bid one step in the direction you chose. It is the only rule type that works below the campaign level, and it moves one lever only: the base bid on a target.</p>
   <p class="p">A rule reads like a sentence: <strong>if 14-day ROAS is at or above 5x with 4 or more orders, raise the bid 10%, at most once every 7 days, never above $2.50.</strong> Every part of that sentence is a field.</p>
-  <div class="ca info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><div><div class="ca-t">Not a bid algorithm</div><div class="ca-x">Nothing here optimizes on your behalf. The rule moves one step at a time, stops at your cap and emails you once when it gets there, and every change is logged with the bid it replaced. Pausing or deleting a rule leaves bids where they are; undo is per change.</div></div></div>
+  <div class="ca info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><div><div class="ca-t">Not a bid algorithm</div><div class="ca-x">Nothing here optimizes on your behalf. The rule moves one step at a time, stops at your cap and emails you once when it gets there, and every change is logged with the bid it replaced. Pausing or deleting a rule leaves bids where they are.</div></div></div>
 
   <h2 class="h2" id="how">How a bid moves over time</h2>
   <div class="demo">
@@ -575,9 +582,6 @@ code{font-family:'Space Mono',monospace;font-size:12px;background:var(--cream-de
   </ul>
   <p class="p">There are no per-change emails. A rule that raises forty bids on a Tuesday sends you nothing that day beyond the one first-change email, if that was its first.</p>
 
-  <h2 class="h2" id="undo">Undoing a change</h2>
-  <p class="p">On the Bid Adjustments page, the <strong>Recent bid changes</strong> table lists the last 30 days. Each live change has an <strong>Undo</strong> button. Undo writes the previous bid straight back to Amazon, marks the row reverted, and records a <em>Bid undone</em> event in the change log. Undo is per change; there is no bulk revert, and pausing or deleting a rule does not move bids.</p>
-
   <h2 class="h2" id="issues">Common issues</h2>
   <p class="p"><strong>The preview says there is no target data yet.</strong></p>
   <p class="p">Target-level reporting starts the morning after you connect an account or after this feature reached your account. The first day of data usually appears within 24 hours; a 14-day window fills in over two weeks. The rule can be saved before then and simply has nothing to act on yet.</p>
@@ -588,7 +592,7 @@ code{font-family:'Space Mono',monospace;font-size:12px;background:var(--cream-de
   <p class="p"><strong>Amazon rejected a bid.</strong></p>
   <p class="p">Each marketplace has a minimum and maximum bid (for example $0.02 to $1,000 in the US). Off Hours clamps every step to that range and to your ceiling or floor before writing, and the rule form refuses a cap outside Amazon's range for the account's currency. If a write still fails, the change log records the attempt and the target is retried the next morning.</p>
   <p class="p"><strong>My dashboard says read-only mode.</strong></p>
-  <p class="p">Rule creation, activation and undo are dimmed while the seller is in read-only mode, the same as every other rule type. Restore billing in <strong>Settings → Billing</strong> to re-enable them.</p>
+  <p class="p">Rule creation and activation are dimmed while the seller is in read-only mode, the same as every other rule type. Restore billing in <strong>Settings → Billing</strong> to re-enable them.</p>
 
   <div class="related">
     <div class="related-label">Related pages</div>
