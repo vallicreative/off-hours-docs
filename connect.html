@@ -652,7 +652,7 @@ const pages = ['intro','quickstart','connect','dayparting','budget','event','per
 const cur = 'connect';
 // Server-rendered per URL now: navigation is a plain page load.
 function navHref(k){ return k === 'intro' ? '/' : '/' + k; }
-function nav(k){ location.href = navHref(k); }
+function nav(k){ if (k === cur) return; location.href = navHref(k); }
 
 // ════════════════════════════════════════════
 // OTP — On This Page
@@ -1023,12 +1023,6 @@ function initPageAnimations() {
 // if it matches a known page, navigate there without pushing a duplicate
 // history entry. Always replaceState so a subsequent popstate has a
 // {page} object to restore from.
-(function initFromUrl() {
-  const slug = window.location.pathname.replace(/^\//, '');
-  const target = pages.includes(slug) ? slug : 'intro';
-  window.history.replaceState({ page: target }, '', '/' + target);
-  if (target !== 'intro') nav(target, false);
-})();
 buildOTP();
 buildHeatmap();
 initBudgetViz();
