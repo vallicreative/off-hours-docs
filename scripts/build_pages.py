@@ -160,16 +160,25 @@ NAV_SCRIPT_OLD = re.compile(
 )
 
 
+INIT_FROM_URL = re.compile(r"\(function initFromUrl\(\) \{.*?\}\)\(\);\n", re.S)
+
+
 def rewrite_router(post: str, key: str) -> str:
     stub = (
         f"const cur = '{key}';\n"
         "// Server-rendered per URL now: navigation is a plain page load.\n"
         "function navHref(k){ return k === 'intro' ? '/' : '/' + k; }\n"
-        "function nav(k){ location.href = navHref(k); }\n\n"
+        "function nav(k){ if (k === cur) return; location.href = navHref(k); }\n\n"
     )
     new, n = NAV_SCRIPT_OLD.subn(stub, post, count=1)
     if n != 1:
         raise SystemExit("router block not found to rewrite")
+    # The SPA's initFromUrl() called nav(slug) on load. With nav() now a real
+    # page load, that reloaded every non-intro page forever. Each page is
+    # already rendered for its own URL, so the block is dropped outright.
+    new, n = INIT_FROM_URL.subn("", new, count=1)
+    if n != 1:
+        raise SystemExit("initFromUrl block not found to remove")
     return new
 
 
