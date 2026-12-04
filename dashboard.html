@@ -485,6 +485,7 @@ code{background:var(--card);border:0;border-radius:6px;padding:2px 6px;color:var
 .cv,.rb,.layer-diagram,.ai-live,.ic{border:0;border-radius:20px;box-shadow:0 0 0 1px var(--ink-8);}
 .cv{background:#fff;padding:32px;}
 .cv-logo.az{background:var(--card);color:var(--ink);}
+.cv-logo.oh{background:#fff;box-shadow:inset 0 0 0 1px var(--ink-8);}
 .cv-logo{border-radius:14px;width:56px;height:56px;}
 .cv-line{background:var(--ink);}
 .cv-desc{color:var(--ink);font-size:14px;}
@@ -521,6 +522,11 @@ code{background:var(--card);border:0;border-radius:6px;padding:2px 6px;color:var
 .pfoot{border-top:0;background:var(--paper);border-radius:20px;padding:20px 24px;}
 .otp-item{font-size:13px;}
 .otp-item.active{color:var(--ink);border-left-color:var(--ink);}
+.nav-menu{display:none;width:40px;height:40px;border-radius:10px;border:0;background:var(--ink-8);color:var(--ink);align-items:center;justify-content:center;margin-right:12px;flex-shrink:0;cursor:pointer;}
+.nav-menu svg{width:18px;height:18px;}
+@media(max-width:768px){.nav-menu{display:inline-flex;}
+  body.menu-open .sidebar{display:block;position:fixed;top:var(--nav-h);left:0;right:0;bottom:0;height:auto;z-index:90;background:var(--cream);padding:12px 16px 40px;}
+  body.menu-open{overflow:hidden;}}
 @media(max-width:768px){.phero{padding:28px 22px;border-radius:18px;}.content{padding:20px 16px 80px;}
   .nav-brand{width:auto;padding:0 16px;}.nav-mid{padding:0 8px 0 0;justify-content:flex-end;}.nav-search{min-width:0;font-size:0;gap:0;padding:10px;}.nav-search .kbd{display:none;}.nav-right{display:none;}
   .demo-body{overflow-x:auto;}.tbl{display:block;overflow-x:auto;}.cwrap,.content{min-width:0;max-width:100%;}}
@@ -569,6 +575,7 @@ code{background:var(--card);border:0;border-radius:6px;padding:2px 6px;color:var
       Search docs…<span class="kbd">⌘K</span>
     </div>
   </div>
+<button class="nav-menu" aria-label="Open menu" aria-expanded="false" onclick="toggleMenu(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
   <div class="nav-right">
     <div class="status-pill"><span class="sdot"></span>All systems operational</div>
     <a href="https://off-hours.app" class="nlink">← Marketing site</a>
@@ -654,26 +661,26 @@ code{background:var(--card);border:0;border-radius:6px;padding:2px 6px;color:var
     <div class="demo-body" style="padding:0;">
       <div style="display:grid;grid-template-columns:64px 28px 1fr auto;gap:12px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);">
         <div style="font-family:'Space Mono',monospace;font-size:10px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:0.04em;font-weight:400;"><div style="color:var(--ink);">11:00</div><div style="font-size:9.5px;font-weight:400;text-transform:none;letter-spacing:0;color:var(--ink-faint);">3 min ago</div></div>
-        <div style="width:24px;height:24px;border-radius:6px;background:var(--ink);color:var(--cream);display:grid;place-items:center;font-family:'Scoutie Sans',system-ui,sans-serif;font-weight:600;font-size:10px;">OH</div>
+        <div style="width:24px;height:24px;border-radius:7px;background:#fff;box-shadow:inset 0 0 0 1px var(--ink-8);display:grid;place-items:center;"><svg viewBox="0 0 26 26" aria-hidden="true" style="width:14px;height:14px"><path d="M13 13 L13 3 A10 10 0 0 1 23 13 Z" fill="#4FB46C"/><circle cx="13" cy="13" r="11.5" fill="none" stroke="#0F2A1E" stroke-width="3"/></svg></div>
         <div style="font-size:13px;color:var(--ink);"><span style="font-weight:500;">Off Hours</span> <span style="color:var(--ink-soft);">enabled</span> <span style="font-family:'Space Mono',monospace;font-size:12px;font-weight:400;padding:1px 5px;border-radius:4px;background:transparent;border:1px solid var(--line-mid);">24 campaigns</span> <span style="display:inline-flex;align-items:center;gap:5px;padding:1px 8px;border-radius:999px;background:transparent;border:1px solid var(--line-mid);font-family:'Space Mono',monospace;font-size:10px;font-weight:400;text-transform:uppercase;letter-spacing:0.04em;color:var(--ink-soft);"><span style="width:5px;height:5px;border-radius:50%;background:var(--peach-deep);"></span>Weekday morning</span></div>
         <div style="font-family:'Space Mono',monospace;font-size:10px;font-weight:400;color:var(--moss);">+24</div>
       </div>
       <div style="display:grid;grid-template-columns:64px 28px 1fr auto;gap:12px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);">
         <div style="font-family:'Space Mono',monospace;font-size:10px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:0.04em;font-weight:400;"><div style="color:var(--ink);">10:00</div><div style="font-size:9.5px;font-weight:400;text-transform:none;letter-spacing:0;color:var(--ink-faint);">1h ago</div></div>
-        <div style="width:24px;height:24px;border-radius:6px;background:var(--ink);color:var(--cream);display:grid;place-items:center;font-family:'Scoutie Sans',system-ui,sans-serif;font-weight:600;font-size:10px;">OH</div>
+        <div style="width:24px;height:24px;border-radius:7px;background:#fff;box-shadow:inset 0 0 0 1px var(--ink-8);display:grid;place-items:center;"><svg viewBox="0 0 26 26" aria-hidden="true" style="width:14px;height:14px"><path d="M13 13 L13 3 A10 10 0 0 1 23 13 Z" fill="#4FB46C"/><circle cx="13" cy="13" r="11.5" fill="none" stroke="#0F2A1E" stroke-width="3"/></svg></div>
         <div style="font-size:13px;color:var(--ink);"><span style="font-weight:500;">Off Hours</span> <span style="color:var(--ink-soft);">raised daily budget on</span> <span style="font-family:'Space Mono',monospace;font-size:12px;font-weight:400;padding:1px 5px;border-radius:4px;background:transparent;border:1px solid var(--line-mid);">6 campaigns</span> <span style="display:inline-flex;align-items:center;gap:5px;padding:1px 8px;border-radius:999px;background:transparent;border:1px solid var(--line-mid);font-family:'Space Mono',monospace;font-size:10px;font-weight:400;text-transform:uppercase;letter-spacing:0.04em;color:var(--ink-soft);"><span style="width:5px;height:5px;border-radius:50%;background:var(--butter-deep);"></span>Weekend boost</span></div>
         <div style="font-family:'Space Mono',monospace;font-size:10px;font-weight:400;color:var(--ink);">+30%</div>
       </div>
       <div style="display:grid;grid-template-columns:64px 28px 1fr auto;gap:12px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);">
         <div style="font-family:'Space Mono',monospace;font-size:10px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:0.04em;font-weight:400;"><div style="color:var(--ink);">06:00</div><div style="font-size:9.5px;font-weight:400;text-transform:none;letter-spacing:0;color:var(--ink-faint);">5h ago</div></div>
-        <div style="width:24px;height:24px;border-radius:6px;background:var(--ink);color:var(--cream);display:grid;place-items:center;font-family:'Scoutie Sans',system-ui,sans-serif;font-weight:600;font-size:10px;">OH</div>
+        <div style="width:24px;height:24px;border-radius:7px;background:#fff;box-shadow:inset 0 0 0 1px var(--ink-8);display:grid;place-items:center;"><svg viewBox="0 0 26 26" aria-hidden="true" style="width:14px;height:14px"><path d="M13 13 L13 3 A10 10 0 0 1 23 13 Z" fill="#4FB46C"/><circle cx="13" cy="13" r="11.5" fill="none" stroke="#0F2A1E" stroke-width="3"/></svg></div>
         <div style="font-size:13px;color:var(--ink);"><span style="font-weight:500;">Off Hours</span> <span style="color:var(--ink-soft);">paused</span> <span style="font-family:'Space Mono',monospace;font-size:12px;font-weight:400;padding:1px 5px;border-radius:4px;background:transparent;border:1px solid var(--line-mid);">18 campaigns</span> <span style="display:inline-flex;align-items:center;gap:5px;padding:1px 8px;border-radius:999px;background:transparent;border:1px solid var(--line-mid);font-family:'Space Mono',monospace;font-size:10px;font-weight:400;text-transform:uppercase;letter-spacing:0.04em;color:var(--ink-soft);"><span style="width:5px;height:5px;border-radius:50%;background:var(--peach-deep);"></span>Overnight pause</span></div>
         <div style="font-family:'Space Mono',monospace;font-size:10px;font-weight:400;color:var(--ink-faint);">-18</div>
       </div>
       <div style="display:grid;grid-template-columns:64px 28px 1fr auto;gap:12px;align-items:center;padding:12px 16px;position:relative;">
         <div aria-hidden style="position:absolute;left:0;top:8px;bottom:8px;width:3px;border-radius:0 999px 999px 0;background:var(--butter-deep);"></div>
         <div style="font-family:'Space Mono',monospace;font-size:10px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:0.04em;font-weight:400;padding-left:8px;"><div style="color:var(--ink);">06:00</div><div style="font-size:9.5px;font-weight:400;text-transform:none;letter-spacing:0;color:var(--ink-faint);">5h ago</div></div>
-        <div style="width:24px;height:24px;border-radius:6px;background:var(--butter-deep);color:var(--ink);display:grid;place-items:center;font-family:'Scoutie Sans',system-ui,sans-serif;font-weight:600;font-size:10px;">OH</div>
+        <div style="width:24px;height:24px;border-radius:7px;background:var(--butter);box-shadow:inset 0 0 0 1px var(--ink-8);display:grid;place-items:center;"><svg viewBox="0 0 26 26" aria-hidden="true" style="width:14px;height:14px"><path d="M13 13 L13 3 A10 10 0 0 1 23 13 Z" fill="#4FB46C"/><circle cx="13" cy="13" r="11.5" fill="none" stroke="#0F2A1E" stroke-width="3"/></svg></div>
         <div style="font-size:13px;color:var(--ink);"><span style="font-weight:500;">Off Hours</span> <span style="color:var(--ink-soft);">triggered ACOS alert on</span> <span style="font-family:'Space Mono',monospace;font-size:12px;font-weight:400;padding:1px 5px;border-radius:4px;background:transparent;border:1px solid var(--line-mid);">3 campaigns</span> <span style="display:inline-flex;align-items:center;gap:5px;padding:1px 8px;border-radius:999px;background:transparent;border:1px solid var(--line-mid);font-family:'Space Mono',monospace;font-size:10px;font-weight:400;text-transform:uppercase;letter-spacing:0.04em;color:var(--ink-soft);"><span style="width:5px;height:5px;border-radius:50%;background:var(--mint-deep);"></span>ACOS threshold</span> <span style="padding:1px 8px;border-radius:999px;background:transparent;border:1px solid var(--butter-deep);color:#7a5c00;font-family:'Space Mono',monospace;font-size:9.5px;font-weight:400;text-transform:uppercase;letter-spacing:0.06em;">Warning</span></div>
         <div style="font-family:'Space Mono',monospace;font-size:10px;font-weight:400;color:#7a5c00;">Alert</div>
       </div>
@@ -760,6 +767,7 @@ function nav(k){ if (k === cur) return; location.href = navHref(k); }
 // ════════════════════════════════════════════
 // OTP — On This Page
 // ════════════════════════════════════════════
+function toggleMenu(b){const o=document.body.classList.toggle('menu-open');b.setAttribute('aria-expanded',o);}
 function buildOTP() {
   const panel = document.getElementById('otpPanel');
   const pg = document.getElementById('page-' + cur);
