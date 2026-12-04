@@ -2006,7 +2006,7 @@ code{font-family:'Space Mono',monospace;font-size:12px;background:var(--cream-de
     <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">I'm getting too many alerts<span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a"><div class="faq-a-inner">Set your threshold higher. 1.5x to 2x your target ACOS is a good starting point. Alerts at exactly your target will fire frequently during normal volatility. You can also switch to alert-only mode so no campaigns are paused automatically.</div></div></div>
     <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">A performance rule paused campaigns I didn't expect<span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a"><div class="faq-a-inner">Check the rule's campaign scope. If set to all campaigns, it applies broadly. Review the Change Log for the specific tick and expand it to see which campaigns were affected. Edit the rule to narrow the scope if needed.</div></div></div>
     <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">What does ACOS threshold mean exactly?<span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a"><div class="faq-a-inner">ACOS (Advertising Cost of Sale) is your ad spend divided by ad revenue, expressed as a percentage. An ACOS threshold rule watches for when a campaign's ACOS rises above or falls below a value you set, then takes an action (pausing the campaign, alerting you, or adjusting a budget).</div></div></div>
-    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">How often does Off Hours check performance metrics?<span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a"><div class="faq-a-inner">Performance rules run once daily, in the early morning (around 6am in the account's timezone), using prior-day data. This cadence is intentional — Amazon's reporting has a 3-12 hour lag, so checking more often would produce unreliable results. Dayparting, budget, and event rules still run every 15 minutes.</div></div></div>
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">How often does Off Hours check performance metrics?<span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a"><div class="faq-a-inner">Performance rules run once daily, in the early morning (around 6am in the account's timezone), using prior-day data. This cadence is intentional. Amazon's reporting has a 3-12 hour lag, so checking more often would produce unreliable results. Dayparting, budget, and event rules still run every 15 minutes.</div></div></div>
     <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">The rule triggered but I did not expect it to<span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a"><div class="faq-a-inner">Open the Change Log and find the execution. The entry will show which campaigns were affected and the ACOS value that triggered the rule. If the threshold was met unexpectedly, check whether the campaign had an unusual spend or revenue day.</div></div></div>
   </div>
 
@@ -2811,7 +2811,7 @@ function updateMeta(key) {
   if (!pg) return;
   const titleEl = pg.querySelector('.ptitle');
   const descEl = pg.querySelector('.pdesc');
-  const title = (titleEl ? titleEl.textContent.trim() : key) + ' — Off Hours Docs';
+  const title = (titleEl ? titleEl.textContent.trim() : key) + ' · Off Hours Docs';
   const desc = descEl ? descEl.textContent.trim() : '';
   const url = 'https://docs.off-hours.app/' + (key === 'intro' ? '' : key);
   document.title = title;
@@ -3025,7 +3025,7 @@ const aiResponses = {
       const pct = lower.match(/\d+/)?.[0] || '60';
       return `Performance rule created. Off Hours will alert you if ACOS exceeds ${pct}% for 2 consecutive days. Alert fires at 6:00 AM the morning after the threshold is crossed. No campaigns are paused automatically unless you add an action. Confirm to go live.`;
     }
-    return `Rule configured based on your description. Off Hours parsed your request and set up the rule — review the details below and confirm to go live, or edit any field first.`;
+    return `Rule configured based on your description. Off Hours parsed your request and set up the rule. Review the details below and confirm to go live, or edit any field first.`;
   }
 };
 
@@ -3157,7 +3157,7 @@ function buildHeatmap() {
       const cell=document.createElement('div');cell.className='hcell';
       const l=lvl(d,h);if(l)cell.classList.add('l'+l);
       if(d===nd&&h===nh)cell.classList.add('now');
-      cell.title=`${day} ${h}:00 — ${lbls[l]}`;
+      cell.title=`${day} ${h}:00 · ${lbls[l]}`;
       cell.style.cssText='opacity:0;transform:scale(0.7);transition:opacity 0.3s,transform 0.3s;';
       setTimeout(()=>{cell.style.opacity='';cell.style.transform='';},100+(d*24+h)*2);
       g.appendChild(cell);

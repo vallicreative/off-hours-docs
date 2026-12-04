@@ -792,7 +792,7 @@ const aiResponses = {
       const pct = lower.match(/\d+/)?.[0] || '60';
       return `Performance rule created. Off Hours will alert you if ACOS exceeds ${pct}% for 2 consecutive days. Alert fires at 6:00 AM the morning after the threshold is crossed. No campaigns are paused automatically unless you add an action. Confirm to go live.`;
     }
-    return `Rule configured based on your description. Off Hours parsed your request and set up the rule — review the details below and confirm to go live, or edit any field first.`;
+    return `Rule configured based on your description. Off Hours parsed your request and set up the rule. Review the details below and confirm to go live, or edit any field first.`;
   }
 };
 
@@ -924,7 +924,7 @@ function buildHeatmap() {
       const cell=document.createElement('div');cell.className='hcell';
       const l=lvl(d,h);if(l)cell.classList.add('l'+l);
       if(d===nd&&h===nh)cell.classList.add('now');
-      cell.title=`${day} ${h}:00 — ${lbls[l]}`;
+      cell.title=`${day} ${h}:00 · ${lbls[l]}`;
       cell.style.cssText='opacity:0;transform:scale(0.7);transition:opacity 0.3s,transform 0.3s;';
       setTimeout(()=>{cell.style.opacity='';cell.style.transform='';},100+(d*24+h)*2);
       g.appendChild(cell);
