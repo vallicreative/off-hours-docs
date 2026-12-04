@@ -392,6 +392,139 @@ code{font-family:'Space Mono',monospace;font-size:12px;background:var(--cream-de
 /* ESTIMATED TIME badges in sidebar */
 .stime{margin-left:auto;font-family:'Space Mono',monospace;font-size:9px;color:var(--ink-faint);opacity:0.7;}
 
+/* ===================================================================
+   BRAND REFRESH (2026-12). Aligns the docs with the approved Off Hours
+   site template: pastel gradient panels, card surfaces, 10px buttons,
+   square-dot tags, no grid background or rainbow rules.
+   =================================================================== */
+:root{--card:#ECE7DA;--lilac:#DAD5FF;--ink-2:#0F2A1EA3;--ink-8:#0F2A1E14;--nav-h:64px;--sidebar-w:272px;
+  --g-start:radial-gradient(100% 90% at 0% 0%,#F5E6A8 0%,transparent 60%),radial-gradient(100% 100% at 100% 30%,#CDE1E8 0%,transparent 60%),radial-gradient(120% 90% at 30% 100%,#B9DCA2 0%,transparent 60%),#C9E2B8;
+  --g-rules:radial-gradient(120% 90% at 10% 10%,#FFB59A 0%,transparent 55%),radial-gradient(90% 90% at 90% 20%,#F5E6A8 0%,transparent 60%),radial-gradient(110% 100% at 60% 100%,#FF8A66 0%,transparent 60%),#FFD4B8;
+  --g-feat:radial-gradient(110% 90% at 0% 100%,#FFD4B8 0%,transparent 55%),radial-gradient(100% 100% at 100% 0%,#C7BFFF 0%,transparent 60%),radial-gradient(120% 100% at 20% 0%,#CDE1E8 0%,transparent 60%),#DAD5FF;
+  --g-dev:radial-gradient(100% 90% at 100% 100%,#FF8A66 0%,transparent 55%),radial-gradient(100% 100% at 0% 0%,#DAD5FF 0%,transparent 60%),#FFD4B8;
+  --g-acct:radial-gradient(100% 100% at 0% 0%,#FFFFFF 0%,transparent 55%),radial-gradient(110% 100% at 100% 100%,#A9CBD6 0%,transparent 60%),#CDE1E8;
+  --g-prog:radial-gradient(110% 90% at 100% 0%,#FFD4B8 0%,transparent 55%),radial-gradient(100% 100% at 0% 100%,#F5E6A8 0%,transparent 60%),#F5E6A8;}
+body{font-size:15px;}
+.grid-bg,.rr{display:none;}
+.pb{background:var(--moss);height:2px;}
+.demo::before,.dm-top::before,.search-box::before,.ai-live-head::before{display:none;}
+
+/* nav */
+.top-nav{background:#F5F1E8E6;border-bottom:1px solid var(--ink-8);}
+.nav-brand{border-right:0;padding:0 24px;}
+.bb{font-size:11px;padding:5px 9px;border-radius:8px;background:var(--paper);border:1px solid var(--ink-8);color:var(--ink);letter-spacing:.08em;display:inline-flex;align-items:center;gap:7px;}
+.bb::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--mint-deep);}
+.nav-search{border-radius:10px;background:var(--paper);border:1px solid var(--ink-8);padding:9px 14px;min-width:280px;font-size:14px;}
+.nlink{font-size:14px;border-radius:10px;padding:9px 14px;}
+.nlink:hover{background:var(--ink-8);}
+.ncta{border-radius:10px;padding:10px 16px;font-size:14px;background:var(--moss);color:#fff;gap:8px;}
+.ncta .arr{background:none;color:inherit;width:auto;height:auto;font-size:14px;transition:transform .3s;}
+.ncta:hover .arr{transform:translateX(3px);}
+.status-pill{border:1px solid var(--ink-8);background:var(--paper);color:var(--ink);border-radius:8px;padding:5px 9px;font-size:10px;}
+
+/* sidebar */
+.sidebar{background:transparent;border-right:1px solid var(--ink-8);padding:20px 12px 48px;}
+.sl{font-size:11px;color:var(--ink-2);padding:18px 12px 8px;display:flex;align-items:center;gap:8px;}
+.sl::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--sl,var(--mint));}
+.sdiv{display:none;}
+.si{border-radius:10px;padding:8px 12px;font-size:14px;color:var(--ink);}
+.si svg{opacity:.5;}
+.si:hover{background:var(--ink-8);}
+.si.active{background:var(--card);color:var(--ink);font-weight:500;}
+.si.active::before{display:none;}
+.stime{display:none;}
+.sbadge,.snew{border:0;border-radius:6px;padding:2px 6px;font-size:9.5px;color:var(--ink);}
+.sbadge{background:var(--lilac);}
+.snew{background:var(--butter);}
+
+/* page header */
+.content{padding:40px 56px 120px;max-width:880px;}
+.bc{font-size:11px;color:var(--ink-2);margin-bottom:16px;}
+.phero{border-radius:20px;padding:40px 40px 36px;margin-bottom:40px;background:var(--g-start);display:flex;flex-direction:column;gap:14px;}
+.phero.s-rules{background:var(--g-rules);}.phero.s-feat{background:var(--g-feat);}.phero.s-dev{background:var(--g-dev);}
+.phero.s-acct{background:var(--g-acct);}.phero.s-prog{background:var(--g-prog);}
+.ptag{align-self:flex-start;padding:6px 10px;border-radius:8px;background:#FFFFFFB3;color:var(--ink);font-size:11px;margin:0;letter-spacing:.08em;}
+.ptag::before{width:8px;height:8px;border-radius:2px;background:var(--ink);box-shadow:none;}
+.ptitle{font-size:clamp(36px,4.6vw,54px);line-height:1;letter-spacing:-0.04em;margin:0;}
+.pdesc{font-size:18px;line-height:1.6;font-weight:300;color:#0F2A1EC7;max-width:620px;margin:0;}
+
+/* type */
+.h2{font-size:30px;line-height:1.1;letter-spacing:-0.035em;margin:56px 0 14px;padding-top:0;border-top:0;}
+.h3{font-size:20px;letter-spacing:-0.025em;margin:28px 0 10px;}
+.p{font-size:15.5px;line-height:1.75;color:#0F2A1EC2;}
+.ul li{font-size:15.5px;color:#0F2A1EC2;padding-left:22px;}
+.ul li::before{width:8px;height:8px;border-radius:2px;top:9px;background:var(--mint-deep);}
+.p a,.dl{color:var(--ink);text-decoration-color:var(--moss);text-decoration-thickness:1.5px;font-size:inherit;}
+code{background:var(--card);border:0;border-radius:6px;padding:2px 6px;color:var(--ink);font-size:12.5px;}
+
+/* callouts */
+.ca{border:0!important;border-radius:16px;padding:18px 20px;gap:14px;}
+.ca.info{background:var(--sky);}.ca.tip{background:var(--mint);}.ca.warn{background:var(--butter);}
+.ca svg{width:18px;height:18px;color:var(--ink)!important;}
+.ca-t{font-size:15px;font-weight:500;color:var(--ink)!important;}
+.ca-x{font-size:14.5px;color:#0F2A1EC2;line-height:1.6;}
+
+/* steps */
+.steps{gap:10px;margin:22px 0;}
+.step{background:var(--paper);border:1px solid var(--ink-8);border-radius:16px;padding:18px 20px;}
+.step:last-child{border-bottom:1px solid var(--ink-8);}
+.snum{width:34px;height:34px;border-radius:10px;font-family:'Scoutie Sans',system-ui,sans-serif;font-size:15px;margin-top:-2px;}
+.stitle{font-size:16px;font-weight:500;}
+.sdesc{font-size:14.5px;color:#0F2A1EC2;}
+
+/* tables */
+.tbl{background:#fff;border-radius:16px;overflow:hidden;border-collapse:separate;border-spacing:0;box-shadow:inset 0 0 0 1px var(--ink-8);font-size:14px;}
+.tbl th{background:var(--card);color:var(--ink-2);font-size:10.5px;padding:12px 16px;border-bottom:0;}
+.tbl td{padding:13px 16px;border-bottom:1px solid var(--ink-8);color:#0F2A1EC2;}
+
+/* product frames, cards */
+.demo{border:0;border-radius:20px;background:var(--paper);padding:8px;box-shadow:0 24px 50px -30px #0F2A1E59,0 0 0 1px var(--ink-8);}
+.demo-bar{background:transparent;border:0;padding:6px 10px 12px;}
+.demo-body{background:#fff;border-radius:12px;}
+.dm-top{background:var(--ink);border-radius:12px 12px 0 0;}
+.cv,.rb,.layer-diagram,.ai-live,.ic{border:0;border-radius:20px;box-shadow:0 0 0 1px var(--ink-8);}
+.cv{background:#fff;padding:32px;}
+.cv-logo.az{background:var(--card);color:var(--ink);}
+.cv-logo{border-radius:14px;width:56px;height:56px;}
+.cv-line{background:var(--ink);}
+.cv-desc{color:var(--ink);font-size:14px;}
+.rcards{gap:12px;}
+.rcard{border:0;border-radius:20px;padding:22px;background:var(--card);}
+.rcard::before{display:none;}
+.rcard.c1{background:var(--peach);}.rcard.c2{background:var(--butter);}.rcard.c3{background:var(--sky);}.rcard.c4{background:var(--mint);}.rcard.c5{background:var(--lilac);}
+.rc-title{font-size:22px;}.rc-desc{font-size:14px;color:#0F2A1EC2;}.rc-lbl{color:var(--ink-2);}
+.ai-send,.rb-p,.ai-confirm-btn.p,.feedback-submit{border-radius:10px;}
+.ai-chip,.rb-g,.ai-confirm-btn.g,.feedback-btn{border-radius:10px;}
+
+/* faq */
+.faq-group{gap:0;background:var(--paper);border:1px solid var(--ink-8);border-radius:18px;padding:4px 0;}
+.faq-item{border:0;border-radius:0;border-bottom:1px solid var(--ink-8);}
+.faq-item:last-child{border-bottom:0;}
+.faq-q,.faq-item.open .faq-q,.faq-q:hover{background:transparent;font-size:15.5px;padding:18px 20px;}
+.faq-icon{width:26px;height:26px;background:var(--ink-8);}
+.faq-a-inner{border-top:0;padding-top:0;font-size:15px;}
+.faq-item.open .faq-a{padding:0 20px 18px;}
+
+/* related, page nav, feedback, footer */
+.related{border-top:0;}
+.related-grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;}
+.related-card{background:#fff!important;border:0!important;border-radius:16px!important;padding:18px!important;box-shadow:inset 0 0 0 1px var(--ink-8);transition:box-shadow .25s,transform .25s;}
+.related-card:hover{box-shadow:inset 0 0 0 1px var(--ink),0 16px 30px -22px #0F2A1E66;transform:translateY(-2px);}
+.rc-name{font-size:16px;}
+.pnav{border-top:0;gap:12px;}
+.pnc{background:var(--card);border:0;border-radius:16px;padding:18px 20px;}
+.pnc:hover{background:var(--ink);transform:none;}
+.pnc:hover .pnc-dir,.pnc:hover .pnc-title{color:var(--cream);}
+.pnc-title{font-family:'Scoutie Sans',system-ui,sans-serif;font-weight:400;font-size:20px;letter-spacing:-0.03em;}
+.feedback{background:var(--card);border:0;border-radius:20px;padding:28px;}
+.feedback-btn{background:var(--paper);border:0;}
+.pfoot{border-top:0;background:var(--paper);border-radius:20px;padding:20px 24px;}
+.otp-item{font-size:13px;}
+.otp-item.active{color:var(--ink);border-left-color:var(--ink);}
+@media(max-width:768px){.phero{padding:28px 22px;border-radius:18px;}.content{padding:20px 16px 80px;}
+  .nav-brand{width:auto;padding:0 16px;}.nav-mid{padding:0 8px 0 0;justify-content:flex-end;}.nav-search{min-width:0;font-size:0;gap:0;padding:10px;}.nav-search .kbd{display:none;}.nav-right{display:none;}
+  .demo-body{overflow-x:auto;}.tbl{display:block;overflow-x:auto;}.cwrap,.content{min-width:0;max-width:100%;}}
+
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6VJV701XV8"></script>
@@ -445,19 +578,19 @@ code{font-family:'Space Mono',monospace;font-size:12px;background:var(--cream-de
 
 <div class="layout">
 <aside class="sidebar" id="sidebar">
-  <span class="sl">Getting started</span>
+  <span class="sl" style="--sl:var(--mint-deep)">Getting started</span>
   <a class="si" id="si-intro" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg>Introduction<span class="stime">2 min</span></a>
   <a class="si active" id="si-quickstart" href="/quickstart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>Quick start<span class="snew">5 min</span></a>
   <a class="si" id="si-connect" href="/connect"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.5-1.5"/></svg>Connect Amazon account<span class="stime">3 min</span></a>
   <div class="sdiv"></div>
-  <span class="sl">Rule types</span>
+  <span class="sl" style="--sl:var(--coral)">Rule types</span>
   <a class="si" id="si-dayparting" href="/dayparting"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>Dayparting<span class="stime">4 min</span></a>
   <a class="si" id="si-budget" href="/budget"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M8 15h4"/></svg>Budget rules<span class="stime">3 min</span></a>
   <a class="si" id="si-event" href="/event"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Event rules<span class="stime">3 min</span></a>
   <a class="si" id="si-performance" href="/performance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="3 17 9 11 13 15 21 7"/><polyline points="15 7 21 7 21 13"/></svg>Performance rules<span class="stime">3 min</span></a>
   <a class="si" id="si-bid-adjustments" href="/bid-adjustments"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 20h5v-5h5v-5h5V5"/><path d="M15 5h3v3"/></svg>Bid adjustments<span class="snew">Coming soon</span></a>
   <div class="sdiv"></div>
-  <span class="sl">Features</span>
+  <span class="sl" style="--sl:#B9A9FF">Features</span>
   <a class="si" id="si-aibuilder" href="/aibuilder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg>AI rule builder<span class="stime">3 min</span></a>
   <a class="si" id="si-dashboard" href="/dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Dashboard<span class="stime">4 min</span></a>
   <a class="si" id="si-spend-alerts" href="/spend-alerts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/><circle cx="12" cy="12" r="4"/></svg>Spend alerts<span class="snew">New</span></a>
@@ -470,13 +603,13 @@ code{font-family:'Space Mono',monospace;font-size:12px;background:var(--cream-de
   <a class="si" id="si-team" href="/team"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>Team access</a>
   <div class="sdiv"></div>
   <div class="sdiv"></div>
-  <span class="sl">Developers</span>
+  <span class="sl" style="--sl:var(--peach-deep)">Developers</span>
   <a class="si" id="si-mcp" href="/mcp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 7V3M15 7V3M7 7h10v5a5 5 0 0 1-5 5v0a5 5 0 0 1-5-5z"/><path d="M12 17v4"/></svg>MCP<span class="snew">New</span></a>
-  <span class="sl">Account</span>
+  <span class="sl" style="--sl:var(--sky-deep)">Account</span>
   <a class="si" id="si-billing" href="/billing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 8v8M8 12h8"/></svg>Billing and plans<span class="stime">3 min</span></a>
   <a class="si" id="si-faq" href="/faq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>FAQ</a>
   <div class="sdiv"></div>
-  <span class="sl">Programs</span>
+  <span class="sl" style="--sl:var(--butter-deep)">Programs</span>
   <a class="si" id="si-agency-partner" href="/agency-partner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg>Agency partner program</a>
   <a class="si" id="si-referral-program" href="/referral-program"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>Referral program</a>
 </aside>
@@ -487,10 +620,11 @@ code{font-family:'Space Mono',monospace;font-size:12px;background:var(--cream-de
 <!-- ========== QUICK START ========== -->
 <div class="doc-page active" id="page-quickstart">
   <div class="bc"><span>Docs</span><span class="sep">/</span><span>Getting started</span><span class="sep">/</span><span class="cur">Quick start</span></div>
-  <div class="ptag">Getting started</div>
-  <h1 class="ptitle">Quick start</h1>
-  <p class="pdesc">Most users have their first rule running within 20 minutes of connecting their Amazon account. Here's exactly what that looks like.</p>
-  <div class="rr"></div>
+  <header class="phero s-start">
+    <div class="ptag">Getting started</div>
+    <h1 class="ptitle">Quick start</h1>
+    <p class="pdesc">Most users have their first rule running within 20 minutes of connecting their Amazon account. Here's exactly what that looks like.</p>
+  </header>
   <div class="ca tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><div><div class="ca-t">You will need</div><div class="ca-x">An Amazon Advertising account with at least one active Sponsored Products campaign. No API keys required. Off Hours connects via your Amazon Ads login.</div></div></div>
   <h2 class="h2 f" id="steps">Steps</h2>
   <div class="steps">
