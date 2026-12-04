@@ -11,7 +11,13 @@
 <meta property="og:title" id="ogTitle" content="AI rule builder &middot; Off Hours Docs">
 <meta property="og:description" id="ogDesc" content="Describe a rule in plain English. Off Hours figures out the type, pre-fills the form, and lets you review every field before you activate.">
 <meta property="og:url" id="ogUrl" content="https://docs.off-hours.app/aibuilder">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://docs.off-hours.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Off Hours Docs: setup guides for Amazon Ads dayparting and rules automation">
+<meta name="twitter:image" content="https://docs.off-hours.app/og.png">
+<link rel="alternate" type="text/plain" title="Off Hours Docs for language models" href="/llms.txt">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -389,6 +395,8 @@ code{font-family:'Space Mono',monospace;font-size:12px;background:var(--cream-de
 .layer-hour-lbl{display:flex;justify-content:space-between;margin-top:4px;padding:0 0 0 90px;}
 .layer-hour-lbl span{font-family:'Space Mono',monospace;font-size:8px;color:var(--ink-faint);}
 
+.codeblock{background:var(--ink);color:var(--cream);border-radius:14px;padding:16px 18px;margin:14px 0 18px;overflow-x:auto;}
+.codeblock code{background:none;border:0;padding:0;color:inherit;font-size:12.5px;line-height:1.6;}
 /* ESTIMATED TIME badges in sidebar */
 .stime{margin-left:auto;font-family:'Space Mono',monospace;font-size:9px;color:var(--ink-faint);opacity:0.7;}
 
@@ -542,7 +550,8 @@ code{background:var(--card);border:0;border-radius:6px;padding:2px 6px;color:var
   gtag('config', 'G-6VJV701XV8');
 </script>
 <!-- Structured data: lets an assistant attribute a fact to this page. -->
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "AI rule builder", "description": "Describe a rule in plain English. Off Hours figures out the type, pre-fills the form, and lets you review every field before you activate.", "url": "https://docs.off-hours.app/aibuilder", "inLanguage": "en-US", "dateModified": "2026-11-30", "isPartOf": {"@type": "WebSite", "name": "Off Hours Docs", "url": "https://docs.off-hours.app/"}, "publisher": {"@type": "Organization", "name": "Off Hours", "url": "https://off-hours.app"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "AI rule builder", "description": "Describe a rule in plain English. Off Hours figures out the type, pre-fills the form, and lets you review every field before you activate.", "url": "https://docs.off-hours.app/aibuilder", "inLanguage": "en-US", "dateModified": "2026-12-04", "isPartOf": {"@type": "WebSite", "name": "Off Hours Docs", "url": "https://docs.off-hours.app/"}, "publisher": {"@type": "Organization", "name": "Off Hours", "url": "https://off-hours.app"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Off Hours Docs", "item": "https://docs.off-hours.app/"}, {"@type": "ListItem", "position": 2, "name": "Features"}, {"@type": "ListItem", "position": 3, "name": "AI rule builder", "item": "https://docs.off-hours.app/aibuilder"}]}</script>
 </head>
 <body>
 <div class="grid-bg"></div>
@@ -736,7 +745,7 @@ code{background:var(--card);border:0;border-radius:6px;padding:2px 6px;color:var
 // ════════════════════════════════════════════
 const searchIndex = [
   {page:'intro',title:'Introduction',cat:'Getting started',text:'Off Hours automates Amazon Ads campaigns hour by hour across sellers marketplaces. Pause overnight boost weekends react ACOS spikes restore budgets after events. Who uses Off Hours solo sellers growing brands agencies. Rule types 15 minute check layering change log weekly insights global pause until manual resume bids move only through bid rules within caps you set optional placement bid adjustment. 14 day trial no card required.'},
-  {page:'quickstart',title:'Quick start',cat:'Getting started',text:'Most users have first rule running within 20 minutes. Create account connect Amazon seller build first rule activate. Pause campaigns midnight 6am weekdays good first rule. After your first rule Change Log first entry hour. Next steps budget rule event rule Prime Day BFCM invite teammate Workspace Team weekly insights Monday.'},
+  {page:'quickstart',title:'Quick start',cat:'Getting started',text:'Most people have first rule running about five minutes after connecting. Create account connect Amazon seller build first rule activate. Pause campaigns midnight 6am weekdays good first rule. After your first rule Change Log first entry hour. Next steps budget rule event rule Prime Day BFCM invite teammate Workspace Team weekly insights Monday.'},
   {page:'connect',title:'Connect Amazon account',cat:'Getting started',text:'Amazon OAuth authorization no API keys no manual setup. Sellers marketplaces US MX CA. One seller billable. Attribution Profiles excluded. advertising campaign_management scope. Reconnect expired seller token banner. Active toggle per marketplace.'},
   {page:'dayparting',title:'Dayparting',cat:'Rule types',text:'Schedule campaigns run pause hourly schedule. 7 by 24 grid 168 cells. Active hours paused hours. Weekday overnight pause weekend. Recommended schedule 6am midnight. Interacts event rules override restoration. Common issues rule not firing reauth timezone campaign scope multiple schedules.'},
   {page:'budget',title:'Budget rules',cat:'Rule types',text:'Increase decrease campaign daily budgets recurring schedule. Weekend boost Friday 5pm Sunday reset. Weekday pullback seasonal scaling budget pacing. Percentage adjustments compound layered. Common issues budget did not change check Change Log tick higher than expected overlapping rules restoration baseline. Budget always restores even if you deactivate or delete the rule, restore happens immediately, delete blocked until restore succeeds.'},
@@ -756,7 +765,7 @@ const searchIndex = [
   {page:'faq',title:'FAQ',cat:'Account',text:'Sponsored Products Sponsored Brands Display roadmap. Setup five minutes no technical knowledge. Free trial 14 days no card required pricing 149 per seller add card Settings Billing read only mode. Rules take effect next check within 15 minutes event rules exact start. 15 minute check execution lag. Manual pause dayparting re-enable next scheduled time, event rule manual pause honored after about an hour. Layer multiple rules event rule precedence. Connection expires no firing reconnect resume. Conflict with other tools most recent change wins Change Log trace. How do I know it is working Change Log entries. Keyword bids match types targeting never modified, placement bids optional via Event or Performance rules. Data stored campaign list rules action history. Multiple sellers marketplaces US MX CA included free Attribution Profiles excluded. Manage multiple clients separate sellers account selector top bar. Cancel rules stop immediately campaigns last state 30 days. Refund 7 days first charge. Per seller pricing scales for agencies enterprise contact.'},
   {page:'agency-partner',title:'Agency partner program',cat:'Programs',text:'agency partner program, commission, 20%, MRR, recurring, referral link, Stripe payout, monthly commission, partner. Amazon Ads agencies earn recurring revenue share referring clients to Off Hours. 20% of 149 monthly equals $29.80 per account per month no cap no tiers. Monthly Stripe payouts first week of calendar month $50 minimum threshold rolls forward no clawbacks. Unique referral link 90 day cookie attribution email backup new accounts only no retroactive existing customers. Priority support early access co-marketing. Cancel commission stops no clawbacks resubscribe earns again. Apply off-hours.app/agency one business day review.'},
   {page:'referral-program',title:'Referral program',cat:'Programs',text:'referral program, $50, cash, quarterly payout, Stripe, refer a friend, referral link, converted referral. Off Hours customers earn cash referring Amazon brands or sellers. $50 per converted referral paid quarterly to Stripe. Quarter end March 31 June 30 September 30 December 31 within 7 days. $50 minimum payout threshold rolls forward never expires. Free trial signups do not count only paid conversions. Existing customers cannot be retroactively attributed. Need paid plan to earn trial users can apply link ready on conversion. Apply off-hours.app/referral one business day response.'},
-  {page:'mcp',title:'MCP',cat:'Developers',text:'Model Context Protocol MCP server connect an AI agent to Off Hours. Endpoint mcp.off-hours.app/api/mcp streamable HTTP JSON-RPC. OAuth 2.1 PKCE dynamic client registration consent token scoped to paid accounts. 17 read tools accounts campaigns targets placement bids budget performance rules drift recommendations notifications alerts bid alerts settings change log. 9 write tools create rule update rule set bid placement multiplier campaign state daily budget pause resume rule alert state. Class A and B writes proposed to owner approval agent cannot approve its own class C direct audited. Every call audited never sees Amazon credentials tool list version 1.2.0.'},];
+  {page:'mcp',title:'MCP',cat:'Developers',text:'Model Context Protocol MCP server connect Claude ChatGPT Cursor custom connector plugin mcp.json connect an AI agent to Off Hours. Endpoint mcp.off-hours.app/api/mcp streamable HTTP JSON-RPC. OAuth 2.1 PKCE dynamic client registration consent token scoped to paid accounts. 17 read tools accounts campaigns targets placement bids budget performance rules drift recommendations notifications alerts bid alerts settings change log. 9 write tools create rule update rule set bid placement multiplier campaign state daily budget pause resume rule alert state. Class A and B writes proposed to owner approval agent cannot approve its own class C direct audited. Every call audited never sees Amazon credentials tool list version 1.2.0.'},];
 
 // ════════════════════════════════════════════
 // NAVIGATION
@@ -948,7 +957,7 @@ const aiResponses = {
       const pct = lower.match(/\d+/)?.[0] || '60';
       return `Performance rule created. Off Hours will alert you if ACOS exceeds ${pct}% for 2 consecutive days. Alert fires at 6:00 AM the morning after the threshold is crossed. No campaigns are paused automatically unless you add an action. Confirm to go live.`;
     }
-    return `Rule configured based on your description. Off Hours parsed your request and set up the rule — review the details below and confirm to go live, or edit any field first.`;
+    return `Rule configured based on your description. Off Hours parsed your request and set up the rule. Review the details below and confirm to go live, or edit any field first.`;
   }
 };
 
@@ -1080,7 +1089,7 @@ function buildHeatmap() {
       const cell=document.createElement('div');cell.className='hcell';
       const l=lvl(d,h);if(l)cell.classList.add('l'+l);
       if(d===nd&&h===nh)cell.classList.add('now');
-      cell.title=`${day} ${h}:00 — ${lbls[l]}`;
+      cell.title=`${day} ${h}:00 · ${lbls[l]}`;
       cell.style.cssText='opacity:0;transform:scale(0.7);transition:opacity 0.3s,transform 0.3s;';
       setTimeout(()=>{cell.style.opacity='';cell.style.transform='';},100+(d*24+h)*2);
       g.appendChild(cell);
