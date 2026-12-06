@@ -38,7 +38,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "_src" / "docs.html"
 BASE_URL = "https://docs.off-hours.app"
-DATE_MODIFIED = "2026-11-30"
+DATE_MODIFIED = "2026-12-04"
 
 SITE_TITLE_SUFFIX = "Off Hours Docs"
 
@@ -91,9 +91,28 @@ def block_meta(block: str):
     return title, desc
 
 
-def build_head(head: str, key: str, title: str, desc: str) -> str:
+# Search titles: what people type, not the on-page heading. The page's <h1>
+# stays as written; only <title>, og:title and the JSON-LD headline use these.
+SEO_TITLES = {
+    "intro": "Off Hours Docs: Amazon Ads dayparting and rules automation",
+    "quickstart": "Quick start: your first Amazon Ads rule in 5 minutes",
+    "connect": "Connect Amazon Ads to Off Hours",
+    "dayparting": "Amazon Ads dayparting: set up an hourly schedule",
+    "budget": "Amazon Ads budget rules: schedule budget changes",
+    "event": "Prime Day and BFCM budget rules for Amazon Ads",
+    "performance": "ACOS and ROAS rules for Amazon Ads",
+    "bid-adjustments": "Amazon Ads bid adjustment rules (coming soon)",
+    "spend-alerts": "Amazon Ads spend alerts",
+    "aibuilder": "Build Amazon Ads rules in plain English",
+    "mcp": "Amazon Ads MCP server for Claude, ChatGPT and Cursor",
+}
+
+
+def build_head(head: str, key: str, title: str, desc: str, block: str = "") -> str:
     url = page_url(key)
-    full_title = f"{title} &middot; {SITE_TITLE_SUFFIX}" if title else SITE_TITLE_SUFFIX
+    seo = SEO_TITLES.get(key)
+    full_title = (f"{seo} &middot; Off Hours" if key != "intro" else seo) if seo else (
+        f"{title} &middot; {SITE_TITLE_SUFFIX}" if title else SITE_TITLE_SUFFIX)
 
     head = head.replace("<title>Off Hours Docs</title>", f"<title>{full_title}</title>")
     head = re.sub(
@@ -116,7 +135,7 @@ def build_head(head: str, key: str, title: str, desc: str) -> str:
     ld = {
         "@context": "https://schema.org",
         "@type": "TechArticle",
-        "headline": title,
+        "headline": strip_tags(full_title.replace("&middot;", "·")),
         "description": desc,
         "url": url,
         "inLanguage": "en-US",
@@ -124,13 +143,56 @@ def build_head(head: str, key: str, title: str, desc: str) -> str:
         "isPartOf": {"@type": "WebSite", "name": SITE_TITLE_SUFFIX, "url": BASE_URL + "/"},
         "publisher": {"@type": "Organization", "name": "Off Hours", "url": "https://off-hours.app"},
     }
-    ld_html = (
-        '<!-- Structured data: lets an assistant attribute a fact to this page. -->\n'
-        '<script type="application/ld+json">'
-        + json.dumps(ld, ensure_ascii=False)
-        + "</script>\n"
+    graph = [ld]
+    section = re.search(r'<div class="ptag">([^<]*)</div>', block)
+    crumbs = [{"@type": "ListItem", "position": 1, "name": SITE_TITLE_SUFFIX, "item": BASE_URL + "/"}]
+    if key != "intro":
+        if section:
+            crumbs.append({"@type": "ListItem", "position": 2, "name": section.group(1)})
+        crumbs.append({"@type": "ListItem", "position": len(crumbs) + 1, "name": title, "item": url})
+    graph.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": crumbs})
+    faqs = faq_pairs(block)
+    if faqs:
+        graph.append({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "url": url,
+            "mainEntity": [
+                {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+                for q, a in faqs
+            ],
+        })
+    ld_html = '<!-- Structured data: lets an assistant attribute a fact to this page. -->\n' + "".join(
+        '<script type="application/ld+json">' + json.dumps(g, ensure_ascii=False) + "</script>\n"
+        for g in graph
     )
     return head.replace("</head>", ld_html + "</head>")
+
+
+FAQ_RE = re.compile(
+    r'<button class="faq-q"[^>]*>(.*?)<span class="faq-icon">.*?<div class="faq-a-inner">(.*?)</div>',
+    re.S,
+)
+
+
+def faq_pairs(block: str):
+    """Question and answer pairs from a page's FAQ accordion, as plain text."""
+    return [(strip_tags(q), strip_tags(a)) for q, a in FAQ_RE.findall(block)]
+
+
+def build_sitemap(pages) -> str:
+    prio = {"intro": "1.0", "quickstart": "0.9", "connect": "0.9", "dayparting": "0.9", "mcp": "0.8"}
+    rows = [
+        f"<url><loc>{page_url(k) if k != 'intro' else BASE_URL + '/'}</loc><lastmod>{DATE_MODIFIED}</lastmod>"
+        f"<priority>{prio.get(k, '0.7')}</priority></url>"
+        for k, _, _ in pages
+    ]
+    return (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "\n".join(rows)
+        + "\n</urlset>\n"
+    )
 
 
 def activate_sidebar(shell: str, key: str) -> str:
@@ -193,7 +255,8 @@ def build_llms(pages) -> str:
         "",
         "Off Hours pauses and resumes campaigns by hour, raises and restores daily",
         "budgets on a schedule, and reacts to prior-day performance, on the rules you",
-        "set, for a flat $149 per month per Amazon Ads account. It works on Seller",
+        "set, for a flat $149 per month per seller, with every marketplace under that",
+        "seller included. It has a 14-day free trial with no credit card. It works on Seller",
         "Central and Vendor Central accounts across all Amazon regions. It does not",
         "take a percentage of ad spend. It carries five rule types: dayparting,",
         "budget rules, event rules, performance rules, and scheduled bid adjustments",
@@ -220,7 +283,7 @@ def build_llms(pages) -> str:
 
 def build_llms_full(pages, blocks) -> str:
     out = [
-        "# Off Hours Docs — full text",
+        "# Off Hours Docs: full text",
         "",
         "Every docs page as plain text, for language models. Generated from",
         "`_src/docs.html`. Canonical HTML: %s" % BASE_URL,
@@ -244,7 +307,7 @@ def main():
     wanted = {"intro", "mcp"}
     written = []
     for (key, title, desc), block in zip(pages, blocks):
-        page_head = build_head(head, key, title, desc)
+        page_head = build_head(head, key, title, desc, block)
         page_shell = activate_sidebar(shell, key)
         # Mark this page visible.
         body_block = block.replace('class="doc-page" ', 'class="doc-page active" ', 1)
@@ -258,6 +321,7 @@ def main():
 
     (ROOT / "llms.txt").write_text(build_llms(pages), encoding="utf-8")
     (ROOT / "llms-full.txt").write_text(build_llms_full(pages, blocks), encoding="utf-8")
+    (ROOT / "sitemap.xml").write_text(build_sitemap(pages), encoding="utf-8")
 
     print(f"Generated {len(pages)} pages + llms.txt + llms-full.txt")
     print("Wrote:", ", ".join(sorted(set(written))))

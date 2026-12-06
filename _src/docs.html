@@ -11,7 +11,13 @@
 <meta property="og:title" id="ogTitle" content="Off Hours Docs">
 <meta property="og:description" id="ogDesc" content="Documentation for Off Hours, Amazon Ads scheduling and automation.">
 <meta property="og:url" id="ogUrl" content="https://docs.off-hours.app/">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://docs.off-hours.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Off Hours Docs: setup guides for Amazon Ads dayparting and rules automation">
+<meta name="twitter:image" content="https://docs.off-hours.app/og.png">
+<link rel="alternate" type="text/plain" title="Off Hours Docs for language models" href="/llms.txt">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -389,6 +395,8 @@ code{font-family:'Space Mono',monospace;font-size:12px;background:var(--cream-de
 .layer-hour-lbl{display:flex;justify-content:space-between;margin-top:4px;padding:0 0 0 90px;}
 .layer-hour-lbl span{font-family:'Space Mono',monospace;font-size:8px;color:var(--ink-faint);}
 
+.codeblock{background:var(--ink);color:var(--cream);border-radius:14px;padding:16px 18px;margin:14px 0 18px;overflow-x:auto;}
+.codeblock code{background:none;border:0;padding:0;color:inherit;font-size:12.5px;line-height:1.6;}
 /* ESTIMATED TIME badges in sidebar */
 .stime{margin-left:auto;font-family:'Space Mono',monospace;font-size:9px;color:var(--ink-faint);opacity:0.7;}
 
@@ -437,7 +445,8 @@ code{font-family:'Space Mono',monospace;font-size:12px;background:var(--cream-de
   <div class="nav-right">
     <div class="status-pill"><span class="sdot"></span>All systems operational</div>
     <a href="https://off-hours.app" class="nlink">← Marketing site</a>
-    <a href="https://dashboard.off-hours.app" class="ncta">Go to dashboard <span class="arr">→</span></a>
+    <a href="https://dashboard.off-hours.app/login" class="nlink">Log in</a>
+    <a href="https://dashboard.off-hours.app/signup" class="ncta">Start free trial <span class="arr">→</span></a>
   </div>
 </nav>
 
@@ -618,15 +627,15 @@ code{font-family:'Space Mono',monospace;font-size:12px;background:var(--cream-de
   <div class="bc"><span>Docs</span><span class="sep">/</span><span>Getting started</span><span class="sep">/</span><span class="cur">Quick start</span></div>
   <div class="ptag">Getting started</div>
   <h1 class="ptitle">Quick start</h1>
-  <p class="pdesc">Most users have their first rule running within 20 minutes of connecting their Amazon account. Here's exactly what that looks like.</p>
+  <p class="pdesc">Most people have their first rule running about five minutes after connecting their Amazon account. Here's exactly what that looks like.</p>
   <div class="rr"></div>
   <div class="ca tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><div><div class="ca-t">You will need</div><div class="ca-x">An Amazon Advertising account with at least one active Sponsored Products campaign. No API keys required. Off Hours connects via your Amazon Ads login.</div></div></div>
   <h2 class="h2 f" id="steps">Steps</h2>
   <div class="steps">
     <div class="step"><div class="snum">1</div><div><div class="stitle">Create your Off Hours account</div><div class="sdesc">Go to <strong>dashboard.off-hours.app/signup</strong>. Enter your email and set a password. No credit card required. You start immediately on a 14-day free trial with full access to every live rule type.</div></div></div>
-    <div class="step"><div class="snum">2</div><div><div class="stitle">Connect your first Amazon seller</div><div class="sdesc">From the sidebar, click <strong>Amazon Accounts</strong> then <strong>Connect seller</strong>. You will be redirected to Amazon to authorize Off Hours. Off Hours imports the seller, every marketplace tied to it, and every active Sponsored Products campaign automatically. No manual setup.</div></div></div>
-    <div class="step"><div class="snum">3</div><div><div class="stitle">Build your first rule</div><div class="sdesc">Go to <strong>Dayparting</strong> in the sidebar and click <strong>Create rule</strong>. Type what you want in the AI rule builder. For example: "Pause all campaigns midnight to 6am on weekdays." Off Hours configures the rule and shows you a plain-English summary to confirm before anything goes live.</div></div></div>
-    <div class="step"><div class="snum">4</div><div><div class="stitle">Activate and watch it run</div><div class="sdesc">Click <strong>Confirm and activate</strong>. Off Hours will execute the rule on its next check, within 15 minutes. Watch every action in the Activity feed on your dashboard.</div></div></div>
+    <div class="step"><div class="snum">2</div><div><div class="stitle">Connect your first Amazon seller</div><div class="sdesc">From the sidebar, click <strong>Amazon Accounts</strong> then <strong>Connect Amazon account</strong>. You will be redirected to Amazon to authorize Off Hours. Off Hours imports the seller, every marketplace tied to it, and every active Sponsored Products campaign automatically. No manual setup.</div></div></div>
+    <div class="step"><div class="snum">3</div><div><div class="stitle">Build your first rule</div><div class="sdesc">Go to <strong>Dayparting</strong> in the sidebar and click <strong>New schedule</strong>. Type what you want in the <strong>AI Assist</strong> box, for example "Pause all campaigns midnight to 6am on weekdays," and it fills in the steps for you. The summary beside the form updates as you go, so you can check it before anything goes live.</div></div></div>
+    <div class="step"><div class="snum">4</div><div><div class="stitle">Create it and watch it run</div><div class="sdesc">Click <strong>Create schedule</strong>, then confirm the short note on how dayparting controls your campaigns. Off Hours runs the rule on its next check, within 15 minutes. Every action shows up in the Change Log.</div></div></div>
   </div>
   <div class="ca tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><div><div class="ca-t">Good first rule for most accounts</div><div class="ca-x">Pause all campaigns midnight to 6am on weekdays. Conservative, low risk, and for most categories immediately profitable. Tighten the schedule after reviewing your first week of data.</div></div></div>
   <h2 class="h2" id="after">After your first rule</h2>
@@ -720,9 +729,9 @@ code{font-family:'Space Mono',monospace;font-size:12px;background:var(--cream-de
           </div>
         </div>
       </div>
-      <!-- Maison Bleu seller group -->
+      <!-- Sunhollow Supply seller group -->
       <div style="padding:4px 12px 8px;">
-        <div style="font-family:'Space Mono',monospace;font-size:9.5px;text-transform:uppercase;letter-spacing:0.06em;color:var(--ink-faint);padding:6px 4px 4px;">Maison Bleu <span style="opacity:0.65;">· 1 marketplace</span></div>
+        <div style="font-family:'Space Mono',monospace;font-size:9.5px;text-transform:uppercase;letter-spacing:0.06em;color:var(--ink-faint);padding:6px 4px 4px;">Sunhollow Supply <span style="opacity:0.65;">· 1 marketplace</span></div>
         <div style="margin-left:10px;border-left:1px solid var(--line);padding-left:6px;">
           <div style="display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;font-family:'Space Mono',monospace;font-size:10.5px;text-transform:uppercase;letter-spacing:0.05em;color:var(--ink-soft);">
             <span style="flex:1;min-width:0;">US</span>
@@ -737,7 +746,7 @@ code{font-family:'Space Mono',monospace;font-size:12px;background:var(--cream-de
       <!-- Attribution Profiles section -->
       <div style="padding:8px 12px 10px;opacity:0.7;">
         <div style="font-family:'Space Mono',monospace;font-size:9px;font-weight:400;text-transform:uppercase;letter-spacing:0.08em;color:var(--ink-faint);padding:4px 4px 4px;">Attribution profiles · billing-excluded</div>
-        <div style="font-family:'Space Mono',monospace;font-size:9.5px;text-transform:uppercase;letter-spacing:0.06em;color:var(--ink-faint);padding:6px 4px 4px;">Maison Bleu Attribution <span style="opacity:0.65;">· 1 profile</span></div>
+        <div style="font-family:'Space Mono',monospace;font-size:9.5px;text-transform:uppercase;letter-spacing:0.06em;color:var(--ink-faint);padding:6px 4px 4px;">Sunhollow Supply Attribution <span style="opacity:0.65;">· 1 profile</span></div>
         <div style="margin-left:10px;border-left:1px solid var(--line);padding-left:6px;">
           <div style="display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;font-family:'Space Mono',monospace;font-size:10.5px;text-transform:uppercase;letter-spacing:0.05em;color:var(--ink-soft);">
             <span style="flex:1;min-width:0;">US</span>
@@ -754,7 +763,7 @@ code{font-family:'Space Mono',monospace;font-size:12px;background:var(--cream-de
   <h2 class="h2" id="how">How to connect</h2>
   <div class="steps">
     <div class="step"><div class="snum">1</div><div><div class="stitle">Go to Amazon Accounts in the sidebar</div><div class="sdesc">Click <strong>Amazon Accounts</strong> in the left sidebar. This shows all currently connected sellers, grouped with the marketplaces under each one, and a button to add a new seller.</div></div></div>
-    <div class="step"><div class="snum">2</div><div><div class="stitle">Click Connect seller</div><div class="sdesc">You will be redirected to Amazon's authorization page. Log in with the Amazon Seller Central account you want to manage. If you operate several distinct sellers, you connect each one in turn.</div></div></div>
+    <div class="step"><div class="snum">2</div><div><div class="stitle">Click Connect Amazon account</div><div class="sdesc">You will be redirected to Amazon's authorization page. Log in with the Amazon Seller Central account you want to manage. If you operate several distinct sellers, you connect each one in turn.</div></div></div>
     <div class="step"><div class="snum">3</div><div><div class="stitle">Sellers and marketplaces import automatically</div><div class="sdesc">Off Hours imports the seller, every marketplace tied to that seller, and every active Sponsored Products campaign under each marketplace. Attribution Profiles are imported into a separate, read-only section.</div></div></div>
     <div class="step"><div class="snum">4</div><div><div class="stitle">Set marketplaces to active</div><div class="sdesc">Each marketplace under a seller has its own <strong>Active</strong> toggle. Turn on the marketplaces you want Off Hours to manage. Inactive marketplaces are visible but no rules execute against them.</div></div></div>
   </div>
@@ -804,11 +813,13 @@ code{font-family:'Space Mono',monospace;font-size:12px;background:var(--cream-de
   </div>
   <h2 class="h2" id="creating">Creating a dayparting rule</h2>
   <div class="steps">
-    <div class="step"><div class="snum">1</div><div><div class="stitle">Go to Dayparting in the sidebar</div><div class="sdesc">Click <strong>Create rule</strong>. Use the AI rule builder to describe your schedule in plain English, or configure it manually using the schedule grid.</div></div></div>
-    <div class="step"><div class="snum">2</div><div><div class="stitle">Select your campaigns</div><div class="sdesc">Choose which campaigns this rule applies to: all campaigns in a marketplace, a specific subset, or campaigns matching a naming pattern.</div></div></div>
-    <div class="step"><div class="snum">3</div><div><div class="stitle">Set your schedule</div><div class="sdesc">Toggle hours on or off in the grid. Green hours run campaigns. Empty hours pause them. Use weekday/weekend preset buttons as a starting point, then fine-tune individual hours.</div></div></div>
-    <div class="step"><div class="snum">4</div><div><div class="stitle">Confirm and activate</div><div class="sdesc">Review the plain-English rule summary and click <strong>Activate</strong>. The rule executes on the next check, within 15 minutes.</div></div></div>
+    <div class="step"><div class="snum">1</div><div><div class="stitle">Start a new schedule</div><div class="sdesc">Go to <strong>Dayparting</strong> in the sidebar and click <strong>New schedule</strong>. To skip the manual steps, describe the schedule in plain English in the <strong>AI Assist</strong> box and it fills in the form for you.</div></div></div>
+    <div class="step"><div class="snum">2</div><div><div class="stitle">Name it and check the time zone</div><div class="sdesc">Give the schedule a name. The time zone comes from the Amazon account. Change it only if you want the hours to follow a different clock.</div></div></div>
+    <div class="step"><div class="snum">3</div><div><div class="stitle">Choose the account and what to target</div><div class="sdesc">Pick the Amazon account, then choose <strong>All campaigns</strong>, <strong>Pick campaigns</strong>, or <strong>Single campaign</strong>. You can also target ad groups instead of whole campaigns.</div></div></div>
+    <div class="step"><div class="snum">4</div><div><div class="stitle">Set the hours</div><div class="sdesc">Click or drag across the grid to mark the hours campaigns should run. Hours you leave empty are paused. If you prefer, switch to time ranges and enter start and end times instead.</div></div></div>
+    <div class="step"><div class="snum">5</div><div><div class="stitle">Create the schedule</div><div class="sdesc">Check the summary beside the form and click <strong>Create schedule</strong>. The first time, Off Hours asks you to confirm how dayparting controls your campaigns. The rule runs on the next check, within 15 minutes.</div></div></div>
   </div>
+  <div class="ca info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><div><div class="ca-t">If you pause a campaign yourself</div><div class="ca-x">A dayparting rule owns the on and off state of every campaign in it. If you pause one of those campaigns in Amazon Ads while the rule has it running, Off Hours leaves it paused for the rest of that window and tells you. At the next scheduled start time the rule turns it back on. To keep a campaign off, remove it from the rule or turn the rule off.</div></div></div>
   <h2 class="h2" id="schedule">Recommended starting schedule</h2>
   <p class="p">If you don't yet have hourly data for your account, this works as a conservative default for most general merchandise categories:</p>
   <ul class="ul">
@@ -895,7 +906,7 @@ code{font-family:'Space Mono',monospace;font-size:12px;background:var(--cream-de
   </ul>
   <h2 class="h2" id="creating">Creating a budget rule</h2>
   <div class="steps">
-    <div class="step"><div class="snum">1</div><div><div class="stitle">Go to Budget Rules in the sidebar</div><div class="sdesc">Click <strong>Create rule</strong>. Describe the adjustment in the AI rule builder or configure it manually.</div></div></div>
+    <div class="step"><div class="snum">1</div><div><div class="stitle">Go to Budget Rules in the sidebar</div><div class="sdesc">Click <strong>New budget rule</strong>. Describe the adjustment in the AI rule builder or configure it manually.</div></div></div>
     <div class="step"><div class="snum">2</div><div><div class="stitle">Set the adjustment</div><div class="sdesc">Choose increase or decrease, and set the amount as a percentage or fixed daily budget value. Percentage adjustments are applied relative to the campaign's current daily budget when the rule fires.</div></div></div>
     <div class="step"><div class="snum">3</div><div><div class="stitle">Set the schedule</div><div class="sdesc">Choose when the adjustment fires and when it restores. A weekend boost fires Friday at 5 PM and restores Sunday at 11 PM. Restoration is automatic.</div></div></div>
     <div class="step"><div class="snum">4</div><div><div class="stitle">Activate</div><div class="sdesc">Confirm the rule summary and activate. The first execution happens at the next scheduled time.</div></div></div>
@@ -1006,7 +1017,7 @@ code{font-family:'Space Mono',monospace;font-size:12px;background:var(--cream-de
   </ul>
   <h2 class="h2" id="creating">Creating an event rule</h2>
   <div class="steps">
-    <div class="step"><div class="snum">1</div><div><div class="stitle">Go to Event Rules in the sidebar</div><div class="sdesc">Click <strong>Create rule</strong>. Use the AI rule builder or manual configuration.</div></div></div>
+    <div class="step"><div class="snum">1</div><div><div class="stitle">Go to Event Rules in the sidebar</div><div class="sdesc">Click <strong>New event rule</strong>. Use the AI rule builder or manual configuration.</div></div></div>
     <div class="step"><div class="snum">2</div><div><div class="stitle">Set the event window</div><div class="sdesc">Enter the start and end datetime. Times are in the marketplace's timezone. For a 48-hour Prime Day starting July 8 at midnight, set start to July 8 12:00 AM and end to July 10 12:00 AM.</div></div></div>
     <div class="step"><div class="snum">3</div><div><div class="stitle">Define event behavior</div><div class="sdesc">Choose what the rule does: suspend dayparting (run campaigns 24 hours), increase daily budgets by a percentage, or both. Off Hours snapshots your pre-event state for accurate restoration.</div></div></div>
     <div class="step"><div class="snum">4</div><div><div class="stitle">Activate and verify</div><div class="sdesc">Activate and confirm the rule appears in your Upcoming section on the dashboard. Do a final walkthrough one day before the event. Confirm the rule is active, date range is correct, and campaigns are the right ones.</div></div></div>
@@ -1176,7 +1187,7 @@ code{font-family:'Space Mono',monospace;font-size:12px;background:var(--cream-de
   <div class="bc"><span>Docs</span><span class="sep">/</span><span>Rule types</span><span class="sep">/</span><span class="cur">Bid adjustments</span></div>
   <div class="ptag">Rule types</div>
   <h1 class="ptitle">Bid adjustments</h1>
-  <p class="pdesc">Step keyword and target bids up or down on each target's own trailing ROAS. One step per target per cooldown, never past the ceiling or floor you set, every change undoable.</p>
+  <p class="pdesc">Step keyword and target bids up or down on each target's own trailing ROAS. One step per target per cooldown, never past the ceiling or floor you set.</p>
   <div class="rr"></div>
 
   <div class="ca warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><div><div class="ca-t">Coming soon</div><div class="ca-x">Bid adjustments is not generally available yet. It is being tested with a limited set of accounts, and no bids are written for anyone else. This page describes how it works so you can plan for it; it will be marked live when it opens up.</div></div></div>
@@ -1184,7 +1195,7 @@ code{font-family:'Space Mono',monospace;font-size:12px;background:var(--cream-de
   <h2 class="h2 f" id="what">What bid adjustment rules do</h2>
   <p class="p">A bid rule watches each keyword, product target or auto target in the campaigns you choose, on its own trailing ROAS, orders and clicks. When a target clears the trigger, the rule moves its bid one step in the direction you chose. It is the only rule type that works below the campaign level, and it moves one lever only: the base bid on a target.</p>
   <p class="p">A rule reads like a sentence: <strong>if 14-day ROAS is at or above 5x with 4 or more orders, raise the bid 10%, at most once every 7 days, never above $2.50.</strong> Every part of that sentence is a field.</p>
-  <div class="ca info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><div><div class="ca-t">Not a bid algorithm</div><div class="ca-x">Nothing here optimizes on your behalf. The rule moves one step at a time, stops at your cap and emails you once when it gets there, and every change is logged with the bid it replaced. Pausing or deleting a rule leaves bids where they are; undo is per change.</div></div></div>
+  <div class="ca info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><div><div class="ca-t">Not a bid algorithm</div><div class="ca-x">Nothing here optimizes on your behalf. The rule moves one step at a time, stops at your cap and emails you once when it gets there, and every change is logged with the bid it replaced. Pausing or deleting a rule leaves bids where they are.</div></div></div>
 
   <h2 class="h2" id="how">How a bid moves over time</h2>
   <div class="demo">
@@ -1260,9 +1271,6 @@ code{font-family:'Space Mono',monospace;font-size:12px;background:var(--cream-de
   </ul>
   <p class="p">There are no per-change emails. A rule that raises forty bids on a Tuesday sends you nothing that day beyond the one first-change email, if that was its first.</p>
 
-  <h2 class="h2" id="undo">Undoing a change</h2>
-  <p class="p">On the Bid Adjustments page, the <strong>Recent bid changes</strong> table lists the last 30 days. Each live change has an <strong>Undo</strong> button. Undo writes the previous bid straight back to Amazon, marks the row reverted, and records a <em>Bid undone</em> event in the change log. Undo is per change; there is no bulk revert, and pausing or deleting a rule does not move bids.</p>
-
   <h2 class="h2" id="issues">Common issues</h2>
   <p class="p"><strong>The preview says there is no target data yet.</strong></p>
   <p class="p">Target-level reporting starts the morning after you connect an account or after this feature reached your account. The first day of data usually appears within 24 hours; a 14-day window fills in over two weeks. The rule can be saved before then and simply has nothing to act on yet.</p>
@@ -1273,7 +1281,7 @@ code{font-family:'Space Mono',monospace;font-size:12px;background:var(--cream-de
   <p class="p"><strong>Amazon rejected a bid.</strong></p>
   <p class="p">Each marketplace has a minimum and maximum bid (for example $0.02 to $1,000 in the US). Off Hours clamps every step to that range and to your ceiling or floor before writing, and the rule form refuses a cap outside Amazon's range for the account's currency. If a write still fails, the change log records the attempt and the target is retried the next morning.</p>
   <p class="p"><strong>My dashboard says read-only mode.</strong></p>
-  <p class="p">Rule creation, activation and undo are dimmed while the seller is in read-only mode, the same as every other rule type. Restore billing in <strong>Settings → Billing</strong> to re-enable them.</p>
+  <p class="p">Rule creation and activation are dimmed while the seller is in read-only mode, the same as every other rule type. Restore billing in <strong>Settings → Billing</strong> to re-enable them.</p>
 
   <div class="related">
     <div class="related-label">Related pages</div>
@@ -1822,7 +1830,7 @@ code{font-family:'Space Mono',monospace;font-size:12px;background:var(--cream-de
         </div>
         <div style="min-width:0;">
           <div style="font-size:13px;color:var(--ink);display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
-            <span><span style="font-weight:500;">Raised daily budget on 6 campaigns</span> <span style="color:var(--ink-soft);">·</span> <span style="color:var(--ink-soft);">Maison Bleu</span></span>
+            <span><span style="font-weight:500;">Raised daily budget on 6 campaigns</span> <span style="color:var(--ink-soft);">·</span> <span style="color:var(--ink-soft);">Sunhollow Supply</span></span>
             <span style="display:inline-flex;align-items:center;padding:1px 8px;border-radius:999px;background:transparent;border:1px solid var(--line-mid);font-family:'Space Mono',monospace;font-size:9.5px;text-transform:uppercase;letter-spacing:0.04em;color:var(--ink-soft);">Weekend boost</span>
           </div>
           <div style="margin-top:5px;display:flex;align-items:center;gap:7px;font-family:'Space Mono',monospace;font-size:9.5px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:0.06em;">
@@ -1872,7 +1880,7 @@ code{font-family:'Space Mono',monospace;font-size:12px;background:var(--cream-de
         </div>
         <div style="min-width:0;">
           <div style="font-size:13px;color:var(--ink);display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
-            <span><span style="font-weight:500;">Could not update 3 campaigns</span> <span style="color:var(--ink-soft);">·</span> <span style="color:var(--ink-soft);">Maison Bleu</span></span>
+            <span><span style="font-weight:500;">Could not update 3 campaigns</span> <span style="color:var(--ink-soft);">·</span> <span style="color:var(--ink-soft);">Sunhollow Supply</span></span>
             <span style="display:inline-flex;align-items:center;padding:1px 8px;border-radius:999px;background:transparent;border:1px solid var(--line-mid);font-family:'Space Mono',monospace;font-size:9.5px;text-transform:uppercase;letter-spacing:0.04em;color:var(--ink-soft);">Overnight pause</span>
           </div>
           <div style="margin-top:5px;display:flex;align-items:center;gap:7px;font-family:'Space Mono',monospace;font-size:9.5px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:0.06em;">
@@ -1999,7 +2007,7 @@ code{font-family:'Space Mono',monospace;font-size:12px;background:var(--cream-de
     <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">I'm getting too many alerts<span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a"><div class="faq-a-inner">Set your threshold higher. 1.5x to 2x your target ACOS is a good starting point. Alerts at exactly your target will fire frequently during normal volatility. You can also switch to alert-only mode so no campaigns are paused automatically.</div></div></div>
     <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">A performance rule paused campaigns I didn't expect<span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a"><div class="faq-a-inner">Check the rule's campaign scope. If set to all campaigns, it applies broadly. Review the Change Log for the specific tick and expand it to see which campaigns were affected. Edit the rule to narrow the scope if needed.</div></div></div>
     <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">What does ACOS threshold mean exactly?<span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a"><div class="faq-a-inner">ACOS (Advertising Cost of Sale) is your ad spend divided by ad revenue, expressed as a percentage. An ACOS threshold rule watches for when a campaign's ACOS rises above or falls below a value you set, then takes an action (pausing the campaign, alerting you, or adjusting a budget).</div></div></div>
-    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">How often does Off Hours check performance metrics?<span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a"><div class="faq-a-inner">Performance rules run once daily, in the early morning (around 6am in the account's timezone), using prior-day data. This cadence is intentional — Amazon's reporting has a 3-12 hour lag, so checking more often would produce unreliable results. Dayparting, budget, and event rules still run every 15 minutes.</div></div></div>
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">How often does Off Hours check performance metrics?<span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a"><div class="faq-a-inner">Performance rules run once daily, in the early morning (around 6am in the account's timezone), using prior-day data. This cadence is intentional. Amazon's reporting has a 3-12 hour lag, so checking more often would produce unreliable results. Dayparting, budget, and event rules still run every 15 minutes.</div></div></div>
     <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">The rule triggered but I did not expect it to<span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a"><div class="faq-a-inner">Open the Change Log and find the execution. The entry will show which campaigns were affected and the ACOS value that triggered the rule. If the threshold was met unexpectedly, check whether the campaign had an unusual spend or revenue day.</div></div></div>
   </div>
 
@@ -2120,7 +2128,7 @@ code{font-family:'Space Mono',monospace;font-size:12px;background:var(--cream-de
         </div>
         <div style="min-width:0;">
           <div style="font-size:13px;color:var(--ink);display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
-            <span><span style="font-weight:500;">Raised daily budget on 6 campaigns</span> <span style="color:var(--ink-soft);">·</span> <span style="color:var(--ink-soft);">Maison Bleu</span></span>
+            <span><span style="font-weight:500;">Raised daily budget on 6 campaigns</span> <span style="color:var(--ink-soft);">·</span> <span style="color:var(--ink-soft);">Sunhollow Supply</span></span>
             <span style="display:inline-flex;align-items:center;padding:1px 8px;border-radius:999px;background:transparent;border:1px solid var(--line-mid);font-family:'Space Mono',monospace;font-size:9.5px;text-transform:uppercase;letter-spacing:0.04em;color:var(--ink-soft);">Weekend boost</span>
           </div>
           <div style="margin-top:5px;display:flex;align-items:center;gap:7px;font-family:'Space Mono',monospace;font-size:9.5px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:0.06em;">
@@ -2170,7 +2178,7 @@ code{font-family:'Space Mono',monospace;font-size:12px;background:var(--cream-de
         </div>
         <div style="min-width:0;">
           <div style="font-size:13px;color:var(--ink);display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
-            <span><span style="font-weight:500;">Could not update 3 campaigns</span> <span style="color:var(--ink-soft);">·</span> <span style="color:var(--ink-soft);">Maison Bleu</span></span>
+            <span><span style="font-weight:500;">Could not update 3 campaigns</span> <span style="color:var(--ink-soft);">·</span> <span style="color:var(--ink-soft);">Sunhollow Supply</span></span>
             <span style="display:inline-flex;align-items:center;padding:1px 8px;border-radius:999px;background:transparent;border:1px solid var(--line-mid);font-family:'Space Mono',monospace;font-size:9.5px;text-transform:uppercase;letter-spacing:0.04em;color:var(--ink-soft);">Overnight pause</span>
           </div>
           <div style="margin-top:5px;display:flex;align-items:center;gap:7px;font-family:'Space Mono',monospace;font-size:9.5px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:0.06em;">
@@ -2456,7 +2464,7 @@ code{font-family:'Space Mono',monospace;font-size:12px;background:var(--cream-de
     <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">How often does Off Hours check and execute rules?<span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a"><div class="faq-a-inner">Off Hours checks every 15 minutes and executes any rules due in that window. Maximum execution lag is 15 minutes from the scheduled time. If a rule is set to fire at midnight, it will execute between midnight and 12:15 AM.</div></div></div>
     <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">What happens if I pause a campaign manually while a rule is active?<span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a"><div class="faq-a-inner">Depends on the rule type. For <strong>dayparting</strong>, Off Hours will re-enable the campaign at the next scheduled enable time, since dayparting continuously enforces the schedule you defined. If you want to keep a campaign paused outside the schedule, either pause the specific rule, remove that campaign from the rule, or use the global pause.<br><br>For an <strong>event rule running 24 hours</strong>, it is different: if you manually pause a campaign that the event force-enabled, Off Hours notices within about an hour and stops re-enabling it for the rest of the event, treating your pause as a deliberate decision. You will get a one-time notification confirming this. See <button class="link-btn" onclick="nav('event')" style="background:none;border:none;padding:0;color:var(--moss);text-decoration:underline;cursor:pointer;font:inherit;">Event rules</button> for details.</div></div></div>
     <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Can I layer multiple rules on the same campaigns?<span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a"><div class="faq-a-inner">Yes. Rules layer cleanly. A dayparting rule, a budget rule, and an event rule can all apply to the same campaigns simultaneously. Event rules take precedence during their active window and restore other rules' behavior automatically when they end. See the layering diagram on the Introduction page for a visual example.</div></div></div>
-    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Does Off Hours touch keyword bids?<span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a"><div class="faq-a-inner">Only through bid rules, and only when you turn them on. Off Hours enables and pauses campaigns, adjusts daily budgets, and adjusts placement multipliers. Keyword and target bids move only through bid rules, within the caps you set, and every change is logged with the previous bid and can be undone. Match types and targeting settings are never modified. If you explicitly configure an Event or Performance rule to, it can also adjust a placement's bid percentage (Top of Search, Product Pages, Rest of Search) and restore it automatically when the rule's window ends or its trigger clears.</div></div></div>
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Does Off Hours touch keyword bids?<span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a"><div class="faq-a-inner">Only through bid rules, and only when you turn them on. Off Hours enables and pauses campaigns, adjusts daily budgets, and adjusts placement multipliers. Keyword and target bids will move only through bid rules (coming soon), within the caps you set, and every change is logged with the previous bid. Match types and targeting settings are never modified. If you explicitly configure an Event or Performance rule to, it can also adjust a placement's bid percentage (Top of Search, Product Pages, Rest of Search) and restore it automatically when the rule's window ends or its trigger clears.</div></div></div>
     <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">What happens when an event rule ends?<span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a"><div class="faq-a-inner">Off Hours automatically restores your pre-event state at the end of the event window. Budgets return to their original values, dayparting schedules resume, and no manual intervention is needed. The Change log records the restoration actions with timestamps so you can verify everything was restored correctly.</div></div></div>
     <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">What happens if my Amazon connection expires while a rule is running?<span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a"><div class="faq-a-inner">Rules will not fire while the connection is interrupted. No campaigns will be paused or enabled by Off Hours during this period. Reconnect your seller in Amazon Accounts. Rules resume automatically on the next check, within 15 minutes, after reconnection.</div></div></div>
     <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Will Off Hours conflict with my Amazon campaign manager or other tools?<span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a"><div class="faq-a-inner">Off Hours makes the same API calls a human would in Amazon Ads. It enables or pauses campaigns and adjusts daily budgets. If another tool or team member makes changes to the same campaigns, the most recent change wins. Use the Change Log to trace which system last touched a campaign.</div></div></div>
@@ -2641,6 +2649,29 @@ code{font-family:'Space Mono',monospace;font-size:12px;background:var(--cream-de
     <div class="step"><div class="snum">3</div><div><div class="stitle">The agent reads, then proposes</div><div class="sdesc">Reads are immediate. Anything that moves money or changes a live rule arrives as a proposal for you to approve or reject yourself. Small state changes, like acknowledging an alert, apply directly and are still logged.</div></div></div>
   </div>
 
+  <h2 class="h2" id="clients">Connect your AI tool</h2>
+  <p class="p">Every client uses the same server address: <code>https://mcp.off-hours.app/api/mcp</code>. You sign in to Off Hours once per client, and you can disconnect at any time.</p>
+  <h3 class="h3">Claude</h3>
+  <div class="steps">
+    <div class="step"><div class="snum">1</div><div><div class="stitle">Open Customize, then Connectors</div><div class="sdesc">In Claude on the web or desktop, go to <strong>Customize</strong> and then <strong>Connectors</strong>. Click <strong>+ Add</strong>, then <strong>Add custom connector</strong>. On a Team or Enterprise plan, an owner adds the connector for the organization first, under <strong>Organization settings</strong>, then <strong>Connectors</strong>.</div></div></div>
+    <div class="step"><div class="snum">2</div><div><div class="stitle">Enter the server address</div><div class="sdesc">Name it Off Hours and paste <code>https://mcp.off-hours.app/api/mcp</code>. Leave authentication on OAuth. If Claude asks how to identify itself, choose <strong>Register automatically</strong>.</div></div></div>
+    <div class="step"><div class="snum">3</div><div><div class="stitle">Sign in and turn it on</div><div class="sdesc">Click <strong>Connect</strong>, sign in to Off Hours and approve. In a chat, turn Off Hours on from the <strong>+</strong> menu under <strong>Connectors</strong>.</div></div></div>
+  </div>
+  <h3 class="h3">ChatGPT</h3>
+  <div class="steps">
+    <div class="step"><div class="snum">1</div><div><div class="stitle">Add a custom MCP server</div><div class="sdesc">On ChatGPT on the web, open <strong>Plugins</strong>, click <strong>+</strong>, then <strong>Add custom MCP server</strong>. Your workspace admin may need to allow custom servers first.</div></div></div>
+    <div class="step"><div class="snum">2</div><div><div class="stitle">Enter the server address</div><div class="sdesc">Name it Off Hours, paste <code>https://mcp.off-hours.app/api/mcp</code> as the <strong>Server URL</strong>, and choose <strong>OAuth</strong>. Accept the warning and click <strong>Create as a plugin</strong>.</div></div></div>
+    <div class="step"><div class="snum">3</div><div><div class="stitle">Install and sign in</div><div class="sdesc">Install the plugin from your plugins list, sign in to Off Hours and approve. It is then available in your conversations.</div></div></div>
+  </div>
+  <h3 class="h3">Cursor and other MCP clients</h3>
+  <p class="p">Any client that supports remote MCP servers over Streamable HTTP with OAuth can connect. In Cursor, add Off Hours to <code>~/.cursor/mcp.json</code> for every project, or to <code>.cursor/mcp.json</code> for one project:</p>
+  <pre class="codeblock"><code>{
+  "mcpServers": {
+    "off-hours": { "url": "https://mcp.off-hours.app/api/mcp" }
+  }
+}</code></pre>
+  <p class="p">Open Cursor's MCP settings, where Off Hours appears with a prompt to sign in. Sign in to Off Hours, approve, and the tools become available to the agent. For other clients, add the same address wherever the client takes a remote server URL.</p>
+
   <h2 class="h2" id="reads">What an agent can read</h2>
   <p class="p">Reads are immediate and safe to call at any time. Nothing in this list changes an account. Reads that hit Amazon are marked <strong>Amazon live</strong>; the rest read Off Hours' own stored state.</p>
   <table class="tbl">
@@ -2726,7 +2757,7 @@ code{font-family:'Space Mono',monospace;font-size:12px;background:var(--cream-de
 // ════════════════════════════════════════════
 const searchIndex = [
   {page:'intro',title:'Introduction',cat:'Getting started',text:'Off Hours automates Amazon Ads campaigns hour by hour across sellers marketplaces. Pause overnight boost weekends react ACOS spikes restore budgets after events. Who uses Off Hours solo sellers growing brands agencies. Rule types 15 minute check layering change log weekly insights global pause until manual resume bids move only through bid rules within caps you set optional placement bid adjustment. 14 day trial no card required.'},
-  {page:'quickstart',title:'Quick start',cat:'Getting started',text:'Most users have first rule running within 20 minutes. Create account connect Amazon seller build first rule activate. Pause campaigns midnight 6am weekdays good first rule. After your first rule Change Log first entry hour. Next steps budget rule event rule Prime Day BFCM invite teammate Workspace Team weekly insights Monday.'},
+  {page:'quickstart',title:'Quick start',cat:'Getting started',text:'Most people have first rule running about five minutes after connecting. Create account connect Amazon seller build first rule activate. Pause campaigns midnight 6am weekdays good first rule. After your first rule Change Log first entry hour. Next steps budget rule event rule Prime Day BFCM invite teammate Workspace Team weekly insights Monday.'},
   {page:'connect',title:'Connect Amazon account',cat:'Getting started',text:'Amazon OAuth authorization no API keys no manual setup. Sellers marketplaces US MX CA. One seller billable. Attribution Profiles excluded. advertising campaign_management scope. Reconnect expired seller token banner. Active toggle per marketplace.'},
   {page:'dayparting',title:'Dayparting',cat:'Rule types',text:'Schedule campaigns run pause hourly schedule. 7 by 24 grid 168 cells. Active hours paused hours. Weekday overnight pause weekend. Recommended schedule 6am midnight. Interacts event rules override restoration. Common issues rule not firing reauth timezone campaign scope multiple schedules.'},
   {page:'budget',title:'Budget rules',cat:'Rule types',text:'Increase decrease campaign daily budgets recurring schedule. Weekend boost Friday 5pm Sunday reset. Weekday pullback seasonal scaling budget pacing. Percentage adjustments compound layered. Common issues budget did not change check Change Log tick higher than expected overlapping rules restoration baseline. Budget always restores even if you deactivate or delete the rule, restore happens immediately, delete blocked until restore succeeds.'},
@@ -2746,7 +2777,7 @@ const searchIndex = [
   {page:'faq',title:'FAQ',cat:'Account',text:'Sponsored Products Sponsored Brands Display roadmap. Setup five minutes no technical knowledge. Free trial 14 days no card required pricing 149 per seller add card Settings Billing read only mode. Rules take effect next check within 15 minutes event rules exact start. 15 minute check execution lag. Manual pause dayparting re-enable next scheduled time, event rule manual pause honored after about an hour. Layer multiple rules event rule precedence. Connection expires no firing reconnect resume. Conflict with other tools most recent change wins Change Log trace. How do I know it is working Change Log entries. Keyword bids match types targeting never modified, placement bids optional via Event or Performance rules. Data stored campaign list rules action history. Multiple sellers marketplaces US MX CA included free Attribution Profiles excluded. Manage multiple clients separate sellers account selector top bar. Cancel rules stop immediately campaigns last state 30 days. Refund 7 days first charge. Per seller pricing scales for agencies enterprise contact.'},
   {page:'agency-partner',title:'Agency partner program',cat:'Programs',text:'agency partner program, commission, 20%, MRR, recurring, referral link, Stripe payout, monthly commission, partner. Amazon Ads agencies earn recurring revenue share referring clients to Off Hours. 20% of 149 monthly equals $29.80 per account per month no cap no tiers. Monthly Stripe payouts first week of calendar month $50 minimum threshold rolls forward no clawbacks. Unique referral link 90 day cookie attribution email backup new accounts only no retroactive existing customers. Priority support early access co-marketing. Cancel commission stops no clawbacks resubscribe earns again. Apply off-hours.app/agency one business day review.'},
   {page:'referral-program',title:'Referral program',cat:'Programs',text:'referral program, $50, cash, quarterly payout, Stripe, refer a friend, referral link, converted referral. Off Hours customers earn cash referring Amazon brands or sellers. $50 per converted referral paid quarterly to Stripe. Quarter end March 31 June 30 September 30 December 31 within 7 days. $50 minimum payout threshold rolls forward never expires. Free trial signups do not count only paid conversions. Existing customers cannot be retroactively attributed. Need paid plan to earn trial users can apply link ready on conversion. Apply off-hours.app/referral one business day response.'},
-  {page:'mcp',title:'MCP',cat:'Developers',text:'Model Context Protocol MCP server connect an AI agent to Off Hours. Endpoint mcp.off-hours.app/api/mcp streamable HTTP JSON-RPC. OAuth 2.1 PKCE dynamic client registration consent token scoped to paid accounts. 17 read tools accounts campaigns targets placement bids budget performance rules drift recommendations notifications alerts bid alerts settings change log. 9 write tools create rule update rule set bid placement multiplier campaign state daily budget pause resume rule alert state. Class A and B writes proposed to owner approval agent cannot approve its own class C direct audited. Every call audited never sees Amazon credentials tool list version 1.2.0.'},];
+  {page:'mcp',title:'MCP',cat:'Developers',text:'Model Context Protocol MCP server connect Claude ChatGPT Cursor custom connector plugin mcp.json connect an AI agent to Off Hours. Endpoint mcp.off-hours.app/api/mcp streamable HTTP JSON-RPC. OAuth 2.1 PKCE dynamic client registration consent token scoped to paid accounts. 17 read tools accounts campaigns targets placement bids budget performance rules drift recommendations notifications alerts bid alerts settings change log. 9 write tools create rule update rule set bid placement multiplier campaign state daily budget pause resume rule alert state. Class A and B writes proposed to owner approval agent cannot approve its own class C direct audited. Every call audited never sees Amazon credentials tool list version 1.2.0.'},];
 
 // ════════════════════════════════════════════
 // NAVIGATION
@@ -2781,7 +2812,7 @@ function updateMeta(key) {
   if (!pg) return;
   const titleEl = pg.querySelector('.ptitle');
   const descEl = pg.querySelector('.pdesc');
-  const title = (titleEl ? titleEl.textContent.trim() : key) + ' — Off Hours Docs';
+  const title = (titleEl ? titleEl.textContent.trim() : key) + ' · Off Hours Docs';
   const desc = descEl ? descEl.textContent.trim() : '';
   const url = 'https://docs.off-hours.app/' + (key === 'intro' ? '' : key);
   document.title = title;
@@ -2995,7 +3026,7 @@ const aiResponses = {
       const pct = lower.match(/\d+/)?.[0] || '60';
       return `Performance rule created. Off Hours will alert you if ACOS exceeds ${pct}% for 2 consecutive days. Alert fires at 6:00 AM the morning after the threshold is crossed. No campaigns are paused automatically unless you add an action. Confirm to go live.`;
     }
-    return `Rule configured based on your description. Off Hours parsed your request and set up the rule — review the details below and confirm to go live, or edit any field first.`;
+    return `Rule configured based on your description. Off Hours parsed your request and set up the rule. Review the details below and confirm to go live, or edit any field first.`;
   }
 };
 
@@ -3127,7 +3158,7 @@ function buildHeatmap() {
       const cell=document.createElement('div');cell.className='hcell';
       const l=lvl(d,h);if(l)cell.classList.add('l'+l);
       if(d===nd&&h===nh)cell.classList.add('now');
-      cell.title=`${day} ${h}:00 — ${lbls[l]}`;
+      cell.title=`${day} ${h}:00 · ${lbls[l]}`;
       cell.style.cssText='opacity:0;transform:scale(0.7);transition:opacity 0.3s,transform 0.3s;';
       setTimeout(()=>{cell.style.opacity='';cell.style.transform='';},100+(d*24+h)*2);
       g.appendChild(cell);
