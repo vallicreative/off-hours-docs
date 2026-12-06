@@ -91,9 +91,28 @@ def block_meta(block: str):
     return title, desc
 
 
+# Search titles: what people type, not the on-page heading. The page's <h1>
+# stays as written; only <title>, og:title and the JSON-LD headline use these.
+SEO_TITLES = {
+    "intro": "Off Hours Docs: Amazon Ads dayparting and rules automation",
+    "quickstart": "Quick start: your first Amazon Ads rule in 5 minutes",
+    "connect": "Connect Amazon Ads to Off Hours",
+    "dayparting": "Amazon Ads dayparting: set up an hourly schedule",
+    "budget": "Amazon Ads budget rules: schedule budget changes",
+    "event": "Prime Day and BFCM budget rules for Amazon Ads",
+    "performance": "ACOS and ROAS rules for Amazon Ads",
+    "bid-adjustments": "Amazon Ads bid adjustment rules (coming soon)",
+    "spend-alerts": "Amazon Ads spend alerts",
+    "aibuilder": "Build Amazon Ads rules in plain English",
+    "mcp": "Amazon Ads MCP server for Claude, ChatGPT and Cursor",
+}
+
+
 def build_head(head: str, key: str, title: str, desc: str, block: str = "") -> str:
     url = page_url(key)
-    full_title = f"{title} &middot; {SITE_TITLE_SUFFIX}" if title else SITE_TITLE_SUFFIX
+    seo = SEO_TITLES.get(key)
+    full_title = (f"{seo} &middot; Off Hours" if key != "intro" else seo) if seo else (
+        f"{title} &middot; {SITE_TITLE_SUFFIX}" if title else SITE_TITLE_SUFFIX)
 
     head = head.replace("<title>Off Hours Docs</title>", f"<title>{full_title}</title>")
     head = re.sub(
@@ -116,7 +135,7 @@ def build_head(head: str, key: str, title: str, desc: str, block: str = "") -> s
     ld = {
         "@context": "https://schema.org",
         "@type": "TechArticle",
-        "headline": title,
+        "headline": strip_tags(full_title.replace("&middot;", "·")),
         "description": desc,
         "url": url,
         "inLanguage": "en-US",
