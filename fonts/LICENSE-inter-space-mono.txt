@@ -1,0 +1,9 @@
+Inter (fonts/inter-*.woff2)
+Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
+
+Space Mono (fonts/space-mono-*.woff2)
+Copyright 2016 Google Inc. All Rights Reserved.
+
+Both fonts are licensed under the SIL Open Font License, Version 1.1.
+Full text: https://openfontlicense.org/open-font-license-official-text/
+Files were downloaded unmodified from Google Fonts (latin and latin-ext subsets).
