@@ -506,6 +506,9 @@ code{background:var(--card);border:0;border-radius:6px;padding:2px 6px;color:var
 .rcard::before{display:none;}
 .rcard.c1{background:var(--peach);}.rcard.c2{background:var(--butter);}.rcard.c3{background:var(--sky);}.rcard.c4{background:var(--mint);}.rcard.c5{background:var(--lilac);}
 .rc-title{font-size:22px;}.rc-desc{font-size:14px;color:#0F2A1EC2;}.rc-lbl{color:var(--ink-2);}
+/* Card links are real <a> elements on the built pages: no underline, no default blue/purple. */
+a.rcard,a.related-card,a.pnc{text-decoration:none;color:var(--ink);}
+a.rcard:visited,a.related-card:visited,a.pnc:visited{color:var(--ink);}
 .ai-send,.rb-p,.ai-confirm-btn.p,.feedback-submit{border-radius:10px;}
 .ai-chip,.rb-g,.ai-confirm-btn.g,.feedback-btn{border-radius:10px;}
 
