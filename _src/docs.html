@@ -606,6 +606,15 @@ a.rcard:visited,a.related-card:visited,a.pnc:visited{color:var(--ink);}
   <button class="si" id="si-quickstart" onclick="nav('quickstart')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>Quick start<span class="snew">5 min</span></button>
   <button class="si" id="si-connect" onclick="nav('connect')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.5-1.5"/></svg>Connect Amazon account<span class="stime">3 min</span></button>
   <div class="sdiv"></div>
+  <span class="sl" style="--sl:var(--mint-deep)">Playbooks</span>
+  <button class="si" id="si-playbook-overnight" onclick="nav('playbook-overnight')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Overnight pause<span class="stime">2 min</span></button>
+  <button class="si" id="si-playbook-spend-more" onclick="nav('playbook-spend-more')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Spend more on strong days<span class="stime">2 min</span></button>
+  <button class="si" id="si-playbook-sale-day" onclick="nav('playbook-sale-day')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Big sale day<span class="stime">2 min</span></button>
+  <button class="si" id="si-playbook-runaway-spend" onclick="nav('playbook-runaway-spend')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Runaway spend<span class="stime">2 min</span></button>
+  <button class="si" id="si-playbook-spend-alerts" onclick="nav('playbook-spend-alerts')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Spend jumps and drops<span class="stime">2 min</span></button>
+  <button class="si" id="si-playbook-time-off" onclick="nav('playbook-time-off')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Time off<span class="stime">2 min</span></button>
+  <button class="si" id="si-playbook-agencies" onclick="nav('playbook-agencies')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Clients and markets<span class="stime">2 min</span></button>
+  <div class="sdiv"></div>
   <span class="sl" style="--sl:var(--coral)">Rule types</span>
   <button class="si" id="si-dayparting" onclick="nav('dayparting')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>Dayparting<span class="stime">4 min</span></button>
   <button class="si" id="si-budget" onclick="nav('budget')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M8 15h4"/></svg>Budget rules<span class="stime">3 min</span></button>
@@ -947,6 +956,458 @@ a.rcard:visited,a.related-card:visited,a.pnc:visited{color:var(--ink);}
     </div>
   </div>
   <div class="pnav"><button class="pnc" onclick="nav('quickstart')"><div class="pnc-dir">← Previous</div><div class="pnc-title">Quick start</div></button><button class="pnc r" onclick="nav('dayparting')"><div class="pnc-dir">Next →</div><div class="pnc-title">Dayparting</div></button></div>
+  <div class="pfoot"><div class="pfoot-c">© 2026 Off Hours · a product of OJOS, LLC</div><div class="pfoot-l"><a href="https://dashboard.off-hours.app/privacy" target="_blank">Privacy</a><a href="https://dashboard.off-hours.app/terms" target="_blank">Terms</a></div></div>
+</div>
+
+<!-- ========== PLAYBOOK: STOP PAYING FOR CLICKS OVERNIGHT ========== -->
+<div class="doc-page" id="page-playbook-overnight">
+  <div class="bc"><span>Docs</span><span class="sep">/</span><span>Playbooks</span><span class="sep">/</span><span class="cur">Stop paying for clicks overnight</span></div>
+  <header class="phero s-start">
+    <div class="ptag">Playbook</div>
+    <h1 class="ptitle">Stop paying for clicks overnight</h1>
+    <p class="pdesc">Pause your ads while shoppers sleep and turn them back on in the morning. The setup to start from, how to check it ran, and what to look at after a week.</p>
+  </header>
+  <div class="ca tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><div><div class="ca-t">Who it's for</div><div class="ca-x">Brands whose shoppers buy during the day, and anyone whose budget runs out before the evening.</div></div></div>
+  <h2 class="h2 f" id="what">What it does</h2>
+  <p class="p">A dayparting rule pauses your campaigns overnight and turns them back on in the morning. Off Hours checks every 15 minutes, so you never have to remember.</p>
+  <h2 class="h2" id="setup">Start with this setup</h2>
+  <p class="p"><strong>Weeknight pause.</strong> Ads off 10 PM to 6 AM, Monday to Friday. Weekends run all day.</p>
+  <div class="steps">
+    <div class="step"><div class="snum">1</div><div><div class="stitle">Open New rule</div><div class="sdesc">Click <strong>+ New rule</strong> at the top of the sidebar and pick <strong>Stop paying for clicks overnight</strong>.</div></div></div>
+    <div class="step"><div class="snum">2</div><div><div class="stitle">Pick the setup</div><div class="sdesc">Choose <strong>Weeknight pause</strong> and click <strong>Review</strong>. Not sure about weekends? Pick <strong>Overnight pause, every night</strong> instead (ads run 9 AM to 9 PM every day).</div></div></div>
+    <div class="step"><div class="snum">3</div><div><div class="stitle">Check the time zone and campaigns</div><div class="sdesc">The time zone comes from your Amazon account. Change it only if you want the hours to follow a different clock. Start with all campaigns, or just your biggest spenders, and add more later.</div></div></div>
+    <div class="step"><div class="snum">4</div><div><div class="stitle">Create it</div><div class="sdesc">Click <strong>Create schedule</strong> and confirm the short note on how dayparting controls your campaigns. It runs on the next check, within 15 minutes.</div></div></div>
+  </div>
+  <h2 class="h2" id="day-one">Day 1: check it ran</h2>
+  <p class="p">At the first pause time, open the <strong>Change Log</strong> (under Activity). You should see one line for each campaign that was paused, within 15 minutes of 10 PM. We also email you "Your first rule just ran" with the list. Nothing there? The usual reasons are an Amazon connection that needs a reconnect, a time zone that isn't the one you meant, or campaigns outside the rule.</p>
+  <h2 class="h2" id="after-a-week">After a week: what to look at</h2>
+  <ul class="ul">
+    <li><strong>Spend</strong> for those campaigns should be lower, or the same spend should now go to daytime hours.</li>
+    <li><strong>Sales</strong> should hold steady. Shoppers who would have clicked at 2 AM usually come back in the morning.</li>
+    <li><strong>ACOS</strong> tells you if it's working. Lower ACOS with steady sales means you stopped paying for clicks that weren't selling.</li>
+  </ul>
+  <p class="p">Open Results and compare this week with the week before. Give spend a full week before judging. Give sales and ACOS two weeks, because Amazon keeps adding sales to a day for up to 14 days after it.</p>
+  <h2 class="h2" id="adjust">When to adjust</h2>
+  <ul class="ul">
+    <li><strong>Sales dipped?</strong> Your shoppers may buy later than most. Start the pause at 11 PM or midnight instead.</li>
+    <li><strong>Budgets still run out early?</strong> Start the morning later, at 7 or 8 AM, so more of the budget is left for the evening.</li>
+    <li><strong>Weekends look weak too?</strong> Switch to Overnight pause, every night.</li>
+    <li><strong>One campaign behaves differently?</strong> Give it its own rule with its own hours.</li>
+  </ul>
+  <h2 class="h2" id="good-to-know">Good to know</h2>
+  <ul class="ul">
+    <li>If you pause a campaign yourself in Amazon Ads, the rule turns it back on at the next start time. To keep it off, remove it from the rule.</li>
+    <li>A Prime Day or BFCM event rule can run your campaigns around the clock for the event, then put your overnight pause back on its own.</li>
+  </ul>
+  <div class="ca tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><div><div class="ca-t">Ask Amelia</div><div class="ca-x">In the app, click Ask Amelia and try: "Set up an overnight pause for my top campaigns." She drafts it for you to review. Nothing goes live until you save it.</div></div></div>
+
+  <div class="related">
+    <div class="related-label">Related pages</div>
+    <div class="related-grid">
+      <button class="related-card" onclick="nav('dayparting')" style="background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;transition:border-color 0.2s,transform 0.2s;text-align:left;font-family:'Inter',sans-serif;"><div class="rc-tag">Rule types</div><div class="rc-name">Dayparting →</div></button>
+      <button class="related-card" onclick="nav('change-log')" style="background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;transition:border-color 0.2s,transform 0.2s;text-align:left;font-family:'Inter',sans-serif;"><div class="rc-tag">Features</div><div class="rc-name">Change log →</div></button>
+      <button class="related-card" onclick="nav('playbook-sale-day')" style="background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;transition:border-color 0.2s,transform 0.2s;text-align:left;font-family:'Inter',sans-serif;"><div class="rc-tag">Playbooks</div><div class="rc-name">Get ready for a big sale day →</div></button>
+    </div>
+  </div>
+  <div class="feedback" id="fb-playbook-overnight">
+    <div class="feedback-q">Was this page helpful?</div>
+    <div class="feedback-btns">
+      <button class="feedback-btn yes" onclick="fbVote('playbook-overnight','yes',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3H14z"/><path d="M7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg> Yes</button>
+      <button class="feedback-btn no" onclick="fbVote('playbook-overnight','no',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3H10z"/><path d="M17 2h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"/></svg> Needs work</button>
+    </div>
+    <div class="feedback-thanks" id="fb-thanks-playbook-overnight">Thanks for the feedback.</div>
+    <div class="feedback-form" id="fb-form-playbook-overnight">
+      <textarea class="feedback-textarea" id="fb-text-playbook-overnight" placeholder="What could be clearer? (optional)"></textarea>
+      <button class="feedback-submit" onclick="fbSubmit('playbook-overnight')">Send feedback</button>
+    </div>
+  </div>
+  <div class="pnav"><button class="pnc" onclick="nav('connect')"><div class="pnc-dir">← Previous</div><div class="pnc-title">Connect Amazon account</div></button><button class="pnc r" onclick="nav('playbook-spend-more')"><div class="pnc-dir">Next →</div><div class="pnc-title">Increase spend when sales are strong</div></button></div>
+  <div class="pfoot"><div class="pfoot-c">© 2026 Off Hours · a product of OJOS, LLC</div><div class="pfoot-l"><a href="https://dashboard.off-hours.app/privacy" target="_blank">Privacy</a><a href="https://dashboard.off-hours.app/terms" target="_blank">Terms</a></div></div>
+</div>
+
+<!-- ========== PLAYBOOK: INCREASE SPEND WHEN SALES ARE STRONG ========== -->
+<div class="doc-page" id="page-playbook-spend-more">
+  <div class="bc"><span>Docs</span><span class="sep">/</span><span>Playbooks</span><span class="sep">/</span><span class="cur">Increase spend when sales are strong</span></div>
+  <header class="phero s-start">
+    <div class="ptag">Playbook</div>
+    <h1 class="ptitle">Increase spend when sales are strong</h1>
+    <p class="pdesc">Raise budgets on the days that sell best, then put them back automatically. The setup to start from, how to check it ran, and what to look at after a week.</p>
+  </header>
+  <div class="ca tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><div><div class="ca-t">Who it's for</div><div class="ca-x">Brands that sell more on certain days, often weekends or midweek, and whose best campaigns run out of budget on those days.</div></div></div>
+  <h2 class="h2 f" id="what">What it does</h2>
+  <p class="p">A budget rule raises daily budgets on the days you pick and puts them back when the window ends. Off Hours notes each budget before it changes it, so the restore is exact.</p>
+  <h2 class="h2" id="setup">Start with this setup</h2>
+  <p class="p"><strong>Weekend budget boost.</strong> Budgets up 20% on Saturday and Sunday, back to normal on Monday.</p>
+  <div class="steps">
+    <div class="step"><div class="snum">1</div><div><div class="stitle">Open New rule</div><div class="sdesc">Click <strong>+ New rule</strong> and pick <strong>Increase spend when sales are strong</strong>.</div></div></div>
+    <div class="step"><div class="snum">2</div><div><div class="stitle">Pick the setup</div><div class="sdesc">Choose <strong>Weekend budget boost</strong>, or <strong>Midweek lift</strong> (budgets up 15% Tuesday to Thursday) if your weekdays sell better. Click <strong>Review</strong>.</div></div></div>
+    <div class="step"><div class="snum">3</div><div><div class="stitle">Choose campaigns</div><div class="sdesc">Start with campaigns that sell well and often hit their budget. A campaign that never spends its budget won't spend more just because the budget is higher.</div></div></div>
+    <div class="step"><div class="snum">4</div><div><div class="stitle">Create it</div><div class="sdesc">Click <strong>Create budget rule</strong>. It takes effect at the start of the next window.</div></div></div>
+  </div>
+  <h2 class="h2" id="day-one">Day 1: check it ran</h2>
+  <p class="p">When the window opens (midnight Saturday in the account's time zone for the weekend boost), the <strong>Change Log</strong> shows each budget raised, with the old and new amount. When it closes, you'll see each one restored.</p>
+  <h2 class="h2" id="after-a-week">After a week: what to look at</h2>
+  <ul class="ul">
+    <li><strong>Did the boosted days spend more?</strong> If a campaign didn't use the extra budget, budget wasn't what held it back. Take it out of the rule.</li>
+    <li><strong>Sales on the boosted days</strong> compared with the same days before the rule.</li>
+    <li><strong>ACOS on the boosted days.</strong> A small rise is normal when you buy more clicks. A big jump means the extra spend isn't selling.</li>
+  </ul>
+  <p class="p">Open Results and compare two boosted windows with the two before. Sales keep landing for up to 14 days, so judge sales and ACOS after two weeks.</p>
+  <h2 class="h2" id="adjust">When to adjust</h2>
+  <ul class="ul">
+    <li><strong>Extra spend sold well?</strong> Raise the boost 10 points at a time.</li>
+    <li><strong>ACOS jumped?</strong> Drop to a 10% boost, or keep only your best campaigns in the rule.</li>
+    <li><strong>Not sure which days sell best?</strong> Look at sales by day of week in your Amazon Ads reports and boost those days.</li>
+  </ul>
+  <h2 class="h2" id="good-to-know">Good to know</h2>
+  <ul class="ul">
+    <li>When the window ends, each budget goes back to what it was when the window started.</li>
+    <li>A budget rule and an overnight pause work together: the boost raises the budget, the pause decides the hours.</li>
+  </ul>
+  <div class="ca tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><div><div class="ca-t">Ask Amelia</div><div class="ca-x">In the app, click Ask Amelia and try: "Raise budgets 20% on weekends for my best campaigns." She drafts it for you to review. Nothing goes live until you save it.</div></div></div>
+
+  <div class="related">
+    <div class="related-label">Related pages</div>
+    <div class="related-grid">
+      <button class="related-card" onclick="nav('budget')" style="background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;transition:border-color 0.2s,transform 0.2s;text-align:left;font-family:'Inter',sans-serif;"><div class="rc-tag">Rule types</div><div class="rc-name">Budget rules →</div></button>
+      <button class="related-card" onclick="nav('playbook-overnight')" style="background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;transition:border-color 0.2s,transform 0.2s;text-align:left;font-family:'Inter',sans-serif;"><div class="rc-tag">Playbooks</div><div class="rc-name">Stop paying for clicks overnight →</div></button>
+      <button class="related-card" onclick="nav('change-log')" style="background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;transition:border-color 0.2s,transform 0.2s;text-align:left;font-family:'Inter',sans-serif;"><div class="rc-tag">Features</div><div class="rc-name">Change log →</div></button>
+    </div>
+  </div>
+  <div class="feedback" id="fb-playbook-spend-more">
+    <div class="feedback-q">Was this page helpful?</div>
+    <div class="feedback-btns">
+      <button class="feedback-btn yes" onclick="fbVote('playbook-spend-more','yes',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3H14z"/><path d="M7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg> Yes</button>
+      <button class="feedback-btn no" onclick="fbVote('playbook-spend-more','no',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3H10z"/><path d="M17 2h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"/></svg> Needs work</button>
+    </div>
+    <div class="feedback-thanks" id="fb-thanks-playbook-spend-more">Thanks for the feedback.</div>
+    <div class="feedback-form" id="fb-form-playbook-spend-more">
+      <textarea class="feedback-textarea" id="fb-text-playbook-spend-more" placeholder="What could be clearer? (optional)"></textarea>
+      <button class="feedback-submit" onclick="fbSubmit('playbook-spend-more')">Send feedback</button>
+    </div>
+  </div>
+  <div class="pnav"><button class="pnc" onclick="nav('playbook-overnight')"><div class="pnc-dir">← Previous</div><div class="pnc-title">Stop paying for clicks overnight</div></button><button class="pnc r" onclick="nav('playbook-sale-day')"><div class="pnc-dir">Next →</div><div class="pnc-title">Get ready for a big sale day</div></button></div>
+  <div class="pfoot"><div class="pfoot-c">© 2026 Off Hours · a product of OJOS, LLC</div><div class="pfoot-l"><a href="https://dashboard.off-hours.app/privacy" target="_blank">Privacy</a><a href="https://dashboard.off-hours.app/terms" target="_blank">Terms</a></div></div>
+</div>
+
+<!-- ========== PLAYBOOK: GET READY FOR A BIG SALE DAY ========== -->
+<div class="doc-page" id="page-playbook-sale-day">
+  <div class="bc"><span>Docs</span><span class="sep">/</span><span>Playbooks</span><span class="sep">/</span><span class="cur">Get ready for a big sale day</span></div>
+  <header class="phero s-start">
+    <div class="ptag">Playbook</div>
+    <h1 class="ptitle">Get ready for a big sale day</h1>
+    <p class="pdesc">Boost budgets for Prime Day, BFCM, a launch or a deal, then ease back on their own. The setup to start from, how to check it ran, and what to look at after.</p>
+  </header>
+  <div class="ca tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><div><div class="ca-t">Who it's for</div><div class="ca-x">Anyone running Prime Day, Black Friday and Cyber Monday, a launch, a lightning deal or a coupon push.</div></div></div>
+  <h2 class="h2 f" id="what">What it does</h2>
+  <p class="p">An event rule raises budgets for the dates you pick and puts everything back when the event ends. It can also run campaigns around the clock for the event, even if they normally pause overnight.</p>
+  <h2 class="h2" id="setup">Start with this setup</h2>
+  <p class="p"><strong>Deal or coupon push.</strong> Budgets up 40% for the dates you pick, back to normal after.</p>
+  <div class="steps">
+    <div class="step"><div class="snum">1</div><div><div class="stitle">Open New rule</div><div class="sdesc">Click <strong>+ New rule</strong> and pick <strong>Get ready for a big sale day</strong>.</div></div></div>
+    <div class="step"><div class="snum">2</div><div><div class="stitle">Pick the setup</div><div class="sdesc">Choose <strong>Deal or coupon push</strong> for a short deal, or <strong>Your own event</strong> to set the size of the boost yourself. For Prime Day or BFCM, switch to <strong>Advanced</strong>, open Event rules and use the <strong>Prime Day</strong> (50%, around the clock) or <strong>BFCM</strong> (75%, around the clock) setup.</div></div></div>
+    <div class="step"><div class="snum">3</div><div><div class="stitle">Set the dates and campaigns</div><div class="sdesc">Pick the start and end dates in the account's time zone, and the campaigns that are part of the sale.</div></div></div>
+    <div class="step"><div class="snum">4</div><div><div class="stitle">Create it early</div><div class="sdesc">Click <strong>Create event rule</strong> a week ahead, so it's ready even if you're busy on the day.</div></div></div>
+  </div>
+  <h2 class="h2" id="day-one">Day 1: check it ran</h2>
+  <p class="p">When the event starts, the <strong>Change Log</strong> shows each budget raised. The morning after it ends, check the Change Log again: you should see every budget restored, with the event rule as the source.</p>
+  <h2 class="h2" id="after-a-week">After a week: what to look at</h2>
+  <ul class="ul">
+    <li><strong>Spend during the event</strong> compared with the week before. Did campaigns use the extra budget, or run out anyway?</li>
+    <li><strong>Sales during the event.</strong> Give them up to 14 days to settle before judging.</li>
+    <li><strong>The restore.</strong> Every boosted budget should be back to its normal amount.</li>
+  </ul>
+  <p class="p">Write down what you'd change while it's fresh. When the next event comes, open the event rule's menu and pick Duplicate for next time.</p>
+  <h2 class="h2" id="adjust">When to adjust</h2>
+  <ul class="ul">
+    <li><strong>Ran out of budget at peak?</strong> Use a bigger boost next time, or start a day early.</li>
+    <li><strong>ACOS spiked with little extra sales?</strong> Use a smaller boost or fewer campaigns.</li>
+    <li><strong>Sales tailed off slowly?</strong> End the event a day later so the boost covers the last shoppers.</li>
+  </ul>
+  <h2 class="h2" id="good-to-know">Good to know</h2>
+  <ul class="ul">
+    <li>Spend Alerts don't flag a spike on days an event rule covers, because the jump is expected.</li>
+    <li>Don't set performance rules to pause campaigns during big events. Unusual traffic sets them off when nothing is wrong.</li>
+  </ul>
+  <div class="ca tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><div><div class="ca-t">Ask Amelia</div><div class="ca-x">In the app, click Ask Amelia and try: "Boost budgets 50% for Prime Day on all campaigns." She drafts it for you to review. Nothing goes live until you save it.</div></div></div>
+
+  <div class="related">
+    <div class="related-label">Related pages</div>
+    <div class="related-grid">
+      <button class="related-card" onclick="nav('event')" style="background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;transition:border-color 0.2s,transform 0.2s;text-align:left;font-family:'Inter',sans-serif;"><div class="rc-tag">Rule types</div><div class="rc-name">Event rules →</div></button>
+      <button class="related-card" onclick="nav('spend-alerts')" style="background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;transition:border-color 0.2s,transform 0.2s;text-align:left;font-family:'Inter',sans-serif;"><div class="rc-tag">Features</div><div class="rc-name">Spend alerts →</div></button>
+      <button class="related-card" onclick="nav('playbook-spend-more')" style="background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;transition:border-color 0.2s,transform 0.2s;text-align:left;font-family:'Inter',sans-serif;"><div class="rc-tag">Playbooks</div><div class="rc-name">Increase spend when sales are strong →</div></button>
+    </div>
+  </div>
+  <div class="feedback" id="fb-playbook-sale-day">
+    <div class="feedback-q">Was this page helpful?</div>
+    <div class="feedback-btns">
+      <button class="feedback-btn yes" onclick="fbVote('playbook-sale-day','yes',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3H14z"/><path d="M7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg> Yes</button>
+      <button class="feedback-btn no" onclick="fbVote('playbook-sale-day','no',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3H10z"/><path d="M17 2h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"/></svg> Needs work</button>
+    </div>
+    <div class="feedback-thanks" id="fb-thanks-playbook-sale-day">Thanks for the feedback.</div>
+    <div class="feedback-form" id="fb-form-playbook-sale-day">
+      <textarea class="feedback-textarea" id="fb-text-playbook-sale-day" placeholder="What could be clearer? (optional)"></textarea>
+      <button class="feedback-submit" onclick="fbSubmit('playbook-sale-day')">Send feedback</button>
+    </div>
+  </div>
+  <div class="pnav"><button class="pnc" onclick="nav('playbook-spend-more')"><div class="pnc-dir">← Previous</div><div class="pnc-title">Increase spend when sales are strong</div></button><button class="pnc r" onclick="nav('playbook-runaway-spend')"><div class="pnc-dir">Next →</div><div class="pnc-title">Catch spend that runs away</div></button></div>
+  <div class="pfoot"><div class="pfoot-c">© 2026 Off Hours · a product of OJOS, LLC</div><div class="pfoot-l"><a href="https://dashboard.off-hours.app/privacy" target="_blank">Privacy</a><a href="https://dashboard.off-hours.app/terms" target="_blank">Terms</a></div></div>
+</div>
+
+<!-- ========== PLAYBOOK: CATCH SPEND THAT RUNS AWAY ========== -->
+<div class="doc-page" id="page-playbook-runaway-spend">
+  <div class="bc"><span>Docs</span><span class="sep">/</span><span>Playbooks</span><span class="sep">/</span><span class="cur">Catch spend that runs away</span></div>
+  <header class="phero s-start">
+    <div class="ptag">Playbook</div>
+    <h1 class="ptitle">Catch spend that runs away</h1>
+    <p class="pdesc">Hear about it, or pause it, when a campaign spends too much for what it sells. The setup to start from, how to check it ran, and what to look at after a week.</p>
+  </header>
+  <div class="ca tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><div><div class="ca-t">Who it's for</div><div class="ca-x">Anyone who can't watch every campaign every day, and accounts with many campaigns or big budgets.</div></div></div>
+  <h2 class="h2 f" id="what">What it does</h2>
+  <p class="p">A performance rule checks yesterday's numbers for each campaign once a day, at about 6 AM in the account's time zone. When a campaign crosses your line, it flags it, changes its budget, or pauses it, depending on what you choose.</p>
+  <h2 class="h2" id="setup">Start with this setup</h2>
+  <p class="p"><strong>High ACOS alert.</strong> Flags campaigns for review when 14-day ACOS goes over 50%. Changes nothing on its own.</p>
+  <div class="steps">
+    <div class="step"><div class="snum">1</div><div><div class="stitle">Open New rule</div><div class="sdesc">Click <strong>+ New rule</strong> and pick <strong>Catch spend that runs away</strong>.</div></div></div>
+    <div class="step"><div class="snum">2</div><div><div class="stitle">Start with the alert</div><div class="sdesc">Choose <strong>High ACOS alert</strong> and click <strong>Review</strong>. Set the ACOS line at 1.5 to 2 times your target ACOS, not at your target.</div></div></div>
+    <div class="step"><div class="snum">3</div><div><div class="stitle">Choose campaigns</div><div class="sdesc">All campaigns is a good start for an alert, since it changes nothing.</div></div></div>
+    <div class="step"><div class="snum">4</div><div><div class="stitle">Create it</div><div class="sdesc">Click <strong>Create performance rule</strong>. It checks the next morning.</div></div></div>
+  </div>
+  <h2 class="h2" id="day-one">Day 1: check it ran</h2>
+  <p class="p">The morning after you create it, flagged campaigns show up in the <strong>Change Log</strong>, and the first time a campaign is flagged we email you. No flags means no campaign crossed the line yesterday, which is good news.</p>
+  <h2 class="h2" id="after-a-week">After a week: what to look at</h2>
+  <ul class="ul">
+    <li><strong>How many flags?</strong> A few a week is about right. Every day means the line is too close to normal.</li>
+    <li><strong>Were the flags real?</strong> Open each flagged campaign in Amazon Ads. If most of them were fine, raise the line.</li>
+    <li><strong>Anything you acted on?</strong> Those are the campaigns where an automatic action could save you time.</li>
+  </ul>
+  <p class="p">Performance rules use yesterday's data, so an alert always arrives the morning after.</p>
+  <h2 class="h2" id="adjust">When to adjust</h2>
+  <ul class="ul">
+    <li><strong>Too many flags?</strong> Raise the ACOS line, or lengthen the look-back so one bad day doesn't count.</li>
+    <li><strong>Confident in the line?</strong> Add <strong>Spend spike pause</strong>: it pauses a campaign when a day's spend runs double its own average.</li>
+    <li><strong>Prefer a softer step than a pause?</strong> Use an action that lowers the budget instead. It goes back once the campaign recovers.</li>
+  </ul>
+  <h2 class="h2" id="good-to-know">Good to know</h2>
+  <ul class="ul">
+    <li>A paused campaign stays paused until you turn it back on, unless you set a restore condition.</li>
+    <li>Spend Alerts already watch each account's total spend for free. This rule watches each campaign.</li>
+  </ul>
+  <div class="ca tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><div><div class="ca-t">Ask Amelia</div><div class="ca-x">In the app, click Ask Amelia and try: "Alert me when a campaign's ACOS goes over 60%." She drafts it for you to review. Nothing goes live until you save it.</div></div></div>
+
+  <div class="related">
+    <div class="related-label">Related pages</div>
+    <div class="related-grid">
+      <button class="related-card" onclick="nav('performance')" style="background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;transition:border-color 0.2s,transform 0.2s;text-align:left;font-family:'Inter',sans-serif;"><div class="rc-tag">Rule types</div><div class="rc-name">Performance rules →</div></button>
+      <button class="related-card" onclick="nav('playbook-spend-alerts')" style="background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;transition:border-color 0.2s,transform 0.2s;text-align:left;font-family:'Inter',sans-serif;"><div class="rc-tag">Playbooks</div><div class="rc-name">Know when spend jumps or drops →</div></button>
+      <button class="related-card" onclick="nav('change-log')" style="background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;transition:border-color 0.2s,transform 0.2s;text-align:left;font-family:'Inter',sans-serif;"><div class="rc-tag">Features</div><div class="rc-name">Change log →</div></button>
+    </div>
+  </div>
+  <div class="feedback" id="fb-playbook-runaway-spend">
+    <div class="feedback-q">Was this page helpful?</div>
+    <div class="feedback-btns">
+      <button class="feedback-btn yes" onclick="fbVote('playbook-runaway-spend','yes',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3H14z"/><path d="M7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg> Yes</button>
+      <button class="feedback-btn no" onclick="fbVote('playbook-runaway-spend','no',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3H10z"/><path d="M17 2h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"/></svg> Needs work</button>
+    </div>
+    <div class="feedback-thanks" id="fb-thanks-playbook-runaway-spend">Thanks for the feedback.</div>
+    <div class="feedback-form" id="fb-form-playbook-runaway-spend">
+      <textarea class="feedback-textarea" id="fb-text-playbook-runaway-spend" placeholder="What could be clearer? (optional)"></textarea>
+      <button class="feedback-submit" onclick="fbSubmit('playbook-runaway-spend')">Send feedback</button>
+    </div>
+  </div>
+  <div class="pnav"><button class="pnc" onclick="nav('playbook-sale-day')"><div class="pnc-dir">← Previous</div><div class="pnc-title">Get ready for a big sale day</div></button><button class="pnc r" onclick="nav('playbook-spend-alerts')"><div class="pnc-dir">Next →</div><div class="pnc-title">Know when spend jumps or drops</div></button></div>
+  <div class="pfoot"><div class="pfoot-c">© 2026 Off Hours · a product of OJOS, LLC</div><div class="pfoot-l"><a href="https://dashboard.off-hours.app/privacy" target="_blank">Privacy</a><a href="https://dashboard.off-hours.app/terms" target="_blank">Terms</a></div></div>
+</div>
+
+<!-- ========== PLAYBOOK: KNOW WHEN SPEND JUMPS OR DROPS ========== -->
+<div class="doc-page" id="page-playbook-spend-alerts">
+  <div class="bc"><span>Docs</span><span class="sep">/</span><span>Playbooks</span><span class="sep">/</span><span class="cur">Know when spend jumps or drops</span></div>
+  <header class="phero s-start">
+    <div class="ptag">Playbook</div>
+    <h1 class="ptitle">Know when spend jumps or drops</h1>
+    <p class="pdesc">Get told when an account's spend jumps, drops or creeps up, with the campaigns behind it. Already on and free. How to tune it and what to do when one arrives.</p>
+  </header>
+  <div class="ca tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><div><div class="ca-t">Who it's for</div><div class="ca-x">Every account. Spend Alerts are on by default and free, with nothing to build.</div></div></div>
+  <h2 class="h2 f" id="what">What it does</h2>
+  <p class="p">Every day Off Hours compares each account's spend with its own recent normal. When it jumps, drops or slowly creeps up, you get an alert that names the campaigns behind it.</p>
+  <h2 class="h2" id="setup">Start with this setup</h2>
+  <p class="p"><strong>Nothing to create.</strong> Alerts start once an account has 14 days of spend history.</p>
+  <div class="steps">
+    <div class="step"><div class="snum">1</div><div><div class="stitle">Check where alerts go</div><div class="sdesc">Open <strong>Settings</strong>, then <strong>Notifications</strong>. Alerts arrive in the bell menu and by email.</div></div></div>
+    <div class="step"><div class="snum">2</div><div><div class="stitle">Add Slack if your team lives there</div><div class="sdesc">Connect Slack in the same place, so a spend drop on a Saturday reaches whoever is on.</div></div></div>
+    <div class="step"><div class="snum">3</div><div><div class="stitle">Set the sensitivity per account</div><div class="sdesc">Each account has its own switch and threshold, 20% by default. A small account swings more day to day than a large one.</div></div></div>
+  </div>
+  <h2 class="h2" id="day-one">When an alert arrives</h2>
+  <p class="p">Read the top movers first: the campaigns that drove the change, with yesterday's spend next to their normal. For a spike, check whether sales kept up. For a drop, check how many campaigns spent nothing, which usually points to a paused campaign or a budget that ran out.</p>
+  <h2 class="h2" id="after-a-week">After a few alerts</h2>
+  <ul class="ul">
+    <li><strong>Were they useful?</strong> An alert you'd want to know about every time means the threshold is right.</li>
+    <li><strong>Mostly noise?</strong> Raise that account's threshold to 30% or 40%.</li>
+    <li><strong>Missed something you'd want to catch?</strong> Lower it.</li>
+  </ul>
+  <p class="p">Off Hours can't see billing or listing status. If a drop isn't explained by a paused campaign or a spent budget, check Seller Central.</p>
+  <h2 class="h2" id="adjust">When to adjust</h2>
+  <ul class="ul">
+    <li><strong>Planned sale coming?</strong> Use an event rule for it. Days an event rule covers are left out, so the expected spike doesn't alert you.</li>
+    <li><strong>Want a campaign-level check too?</strong> Add a performance rule (see Catch spend that runs away).</li>
+  </ul>
+  <h2 class="h2" id="good-to-know">Good to know</h2>
+  <ul class="ul">
+    <li>The normal is the median of the last 14 days, so one odd day doesn't move it.</li>
+    <li>A day that already alerted is never counted in a later normal, so a real problem can't quietly become the new normal.</li>
+  </ul>
+  <div class="ca tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><div><div class="ca-t">Ask Amelia</div><div class="ca-x">In the app, click Ask Amelia and try: "How do spend alerts decide what normal spend is?." She drafts it for you to review. Nothing goes live until you save it.</div></div></div>
+
+  <div class="related">
+    <div class="related-label">Related pages</div>
+    <div class="related-grid">
+      <button class="related-card" onclick="nav('spend-alerts')" style="background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;transition:border-color 0.2s,transform 0.2s;text-align:left;font-family:'Inter',sans-serif;"><div class="rc-tag">Features</div><div class="rc-name">Spend alerts →</div></button>
+      <button class="related-card" onclick="nav('slack')" style="background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;transition:border-color 0.2s,transform 0.2s;text-align:left;font-family:'Inter',sans-serif;"><div class="rc-tag">Features</div><div class="rc-name">Slack notifications →</div></button>
+      <button class="related-card" onclick="nav('playbook-runaway-spend')" style="background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;transition:border-color 0.2s,transform 0.2s;text-align:left;font-family:'Inter',sans-serif;"><div class="rc-tag">Playbooks</div><div class="rc-name">Catch spend that runs away →</div></button>
+    </div>
+  </div>
+  <div class="feedback" id="fb-playbook-spend-alerts">
+    <div class="feedback-q">Was this page helpful?</div>
+    <div class="feedback-btns">
+      <button class="feedback-btn yes" onclick="fbVote('playbook-spend-alerts','yes',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3H14z"/><path d="M7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg> Yes</button>
+      <button class="feedback-btn no" onclick="fbVote('playbook-spend-alerts','no',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3H10z"/><path d="M17 2h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"/></svg> Needs work</button>
+    </div>
+    <div class="feedback-thanks" id="fb-thanks-playbook-spend-alerts">Thanks for the feedback.</div>
+    <div class="feedback-form" id="fb-form-playbook-spend-alerts">
+      <textarea class="feedback-textarea" id="fb-text-playbook-spend-alerts" placeholder="What could be clearer? (optional)"></textarea>
+      <button class="feedback-submit" onclick="fbSubmit('playbook-spend-alerts')">Send feedback</button>
+    </div>
+  </div>
+  <div class="pnav"><button class="pnc" onclick="nav('playbook-runaway-spend')"><div class="pnc-dir">← Previous</div><div class="pnc-title">Catch spend that runs away</div></button><button class="pnc r" onclick="nav('playbook-time-off')"><div class="pnc-dir">Next →</div><div class="pnc-title">Take time off without watching your ads</div></button></div>
+  <div class="pfoot"><div class="pfoot-c">© 2026 Off Hours · a product of OJOS, LLC</div><div class="pfoot-l"><a href="https://dashboard.off-hours.app/privacy" target="_blank">Privacy</a><a href="https://dashboard.off-hours.app/terms" target="_blank">Terms</a></div></div>
+</div>
+
+<!-- ========== PLAYBOOK: TAKE TIME OFF WITHOUT WATCHING YOUR ADS ========== -->
+<div class="doc-page" id="page-playbook-time-off">
+  <div class="bc"><span>Docs</span><span class="sep">/</span><span>Playbooks</span><span class="sep">/</span><span class="cur">Take time off without watching your ads</span></div>
+  <header class="phero s-start">
+    <div class="ptag">Playbook</div>
+    <h1 class="ptitle">Take time off without watching your ads</h1>
+    <p class="pdesc">Set up your account before a holiday or a busy week so nothing needs you, and know what to check when you're back.</p>
+  </header>
+  <div class="ca tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><div><div class="ca-t">Who it's for</div><div class="ca-x">Founders and small teams heading into a holiday, a trip or a week that's all meetings.</div></div></div>
+  <h2 class="h2 f" id="what">What it does</h2>
+  <p class="p">Rules keep running whether or not anyone signs in. A little setup before you go means planned changes happen on time and surprises reach you without you watching.</p>
+  <h2 class="h2" id="setup">Start with this setup</h2>
+  <p class="p"><strong>Before you go:</strong> a safety net for runaway spend, alerts to the place you'll actually look, and every planned change set as a rule with an end date.</p>
+  <div class="steps">
+    <div class="step"><div class="snum">1</div><div><div class="stitle">Send alerts where you'll see them</div><div class="sdesc">Connect Slack, or check that Spend Alerts email you, in Settings, then Notifications.</div></div></div>
+    <div class="step"><div class="snum">2</div><div><div class="stitle">Add a safety net</div><div class="sdesc">Create <strong>Spend spike pause</strong>: it pauses a campaign when a day's spend runs double its own average.</div></div></div>
+    <div class="step"><div class="snum">3</div><div><div class="stitle">Schedule what you'd do by hand</div><div class="sdesc">A sale while you're away? Make it an event rule with dates, so budgets go back on their own. Weekend boost? Make it a budget rule.</div></div></div>
+    <div class="step"><div class="snum">4</div><div><div class="stitle">Check your overnight pause</div><div class="sdesc">If you use dayparting, open the rule once and confirm the hours still fit the season.</div></div></div>
+  </div>
+  <h2 class="h2" id="day-one">While you're away</h2>
+  <p class="p">You don't need to sign in. Spend Alerts and rule alerts reach you if something needs a look. If you want everything to stop, use <strong>Pause all automation</strong> in the account menu at the top right. Campaigns stay exactly as they were last set until you resume.</p>
+  <h2 class="h2" id="after-a-week">When you're back</h2>
+  <ul class="ul">
+    <li><strong>The Change Log</strong> for the days you were out: every change, with the rule that made it.</li>
+    <li><strong>Results</strong> for the week, compared with the week before.</li>
+    <li><strong>Any campaigns the safety net paused.</strong> They stay paused until you turn them back on.</li>
+  </ul>
+  <p class="p">If you used Pause all automation, remember to resume it.</p>
+  <h2 class="h2" id="adjust">When to adjust</h2>
+  <ul class="ul">
+    <li><strong>Got alerts you didn't need?</strong> Raise the Spend Alerts threshold for that account.</li>
+    <li><strong>Did a change wait for you?</strong> Turn it into a rule before your next trip.</li>
+  </ul>
+  <h2 class="h2" id="good-to-know">Good to know</h2>
+  <ul class="ul">
+    <li>Rules run in each account's time zone, wherever you are.</li>
+    <li>Pausing all automation doesn't pause your campaigns. It only stops Off Hours from changing them.</li>
+  </ul>
+  <div class="ca tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><div><div class="ca-t">Ask Amelia</div><div class="ca-x">In the app, click Ask Amelia and try: "I'm away next week. What should I set up before I go?." She drafts it for you to review. Nothing goes live until you save it.</div></div></div>
+
+  <div class="related">
+    <div class="related-label">Related pages</div>
+    <div class="related-grid">
+      <button class="related-card" onclick="nav('playbook-runaway-spend')" style="background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;transition:border-color 0.2s,transform 0.2s;text-align:left;font-family:'Inter',sans-serif;"><div class="rc-tag">Playbooks</div><div class="rc-name">Catch spend that runs away →</div></button>
+      <button class="related-card" onclick="nav('slack')" style="background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;transition:border-color 0.2s,transform 0.2s;text-align:left;font-family:'Inter',sans-serif;"><div class="rc-tag">Features</div><div class="rc-name">Slack notifications →</div></button>
+      <button class="related-card" onclick="nav('change-log')" style="background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;transition:border-color 0.2s,transform 0.2s;text-align:left;font-family:'Inter',sans-serif;"><div class="rc-tag">Features</div><div class="rc-name">Change log →</div></button>
+    </div>
+  </div>
+  <div class="feedback" id="fb-playbook-time-off">
+    <div class="feedback-q">Was this page helpful?</div>
+    <div class="feedback-btns">
+      <button class="feedback-btn yes" onclick="fbVote('playbook-time-off','yes',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3H14z"/><path d="M7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg> Yes</button>
+      <button class="feedback-btn no" onclick="fbVote('playbook-time-off','no',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3H10z"/><path d="M17 2h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"/></svg> Needs work</button>
+    </div>
+    <div class="feedback-thanks" id="fb-thanks-playbook-time-off">Thanks for the feedback.</div>
+    <div class="feedback-form" id="fb-form-playbook-time-off">
+      <textarea class="feedback-textarea" id="fb-text-playbook-time-off" placeholder="What could be clearer? (optional)"></textarea>
+      <button class="feedback-submit" onclick="fbSubmit('playbook-time-off')">Send feedback</button>
+    </div>
+  </div>
+  <div class="pnav"><button class="pnc" onclick="nav('playbook-spend-alerts')"><div class="pnc-dir">← Previous</div><div class="pnc-title">Know when spend jumps or drops</div></button><button class="pnc r" onclick="nav('playbook-agencies')"><div class="pnc-dir">Next →</div><div class="pnc-title">Run rules across clients and markets</div></button></div>
+  <div class="pfoot"><div class="pfoot-c">© 2026 Off Hours · a product of OJOS, LLC</div><div class="pfoot-l"><a href="https://dashboard.off-hours.app/privacy" target="_blank">Privacy</a><a href="https://dashboard.off-hours.app/terms" target="_blank">Terms</a></div></div>
+</div>
+
+<!-- ========== PLAYBOOK: RUN RULES ACROSS CLIENTS AND MARKETS ========== -->
+<div class="doc-page" id="page-playbook-agencies">
+  <div class="bc"><span>Docs</span><span class="sep">/</span><span>Playbooks</span><span class="sep">/</span><span class="cur">Run rules across clients and markets</span></div>
+  <header class="phero s-start">
+    <div class="ptag">Playbook</div>
+    <h1 class="ptitle">Run rules across clients and markets</h1>
+    <p class="pdesc">Set up Off Hours for many clients, or one brand in many marketplaces: one bill per client, rules per market, and the right people on each.</p>
+  </header>
+  <div class="ca tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><div><div class="ca-t">Who it's for</div><div class="ca-x">Agencies managing several brands, and brands selling in more than one Amazon marketplace.</div></div></div>
+  <h2 class="h2 f" id="what">What it does</h2>
+  <p class="p">Each client is one Amazon advertiser with all of its markets under it. Rules run per market, in that market's time zone, and each client is billed once a month however many markets it has.</p>
+  <h2 class="h2" id="setup">Start with this setup</h2>
+  <p class="p"><strong>One client at a time.</strong> Connect it, choose which markets rules can run in, then build rules for the market you're in.</p>
+  <div class="steps">
+    <div class="step"><div class="snum">1</div><div><div class="stitle">Connect each client</div><div class="sdesc">Go to <strong>Accounts</strong> and click <strong>Connect Amazon account</strong>. Every market for that advertiser comes in under the client.</div></div></div>
+    <div class="step"><div class="snum">2</div><div><div class="stitle">Choose where rules can run</div><div class="sdesc">Each market has a switch: <strong>Rules run here</strong> or <strong>Off</strong>. Turn off markets you don't manage. Their data stays, and nothing changes there.</div></div></div>
+    <div class="step"><div class="snum">3</div><div><div class="stitle">Pick the market before you build</div><div class="sdesc">Use the switcher under the logo to pick the client and market. New rule shows where the rule will run before you save it.</div></div></div>
+    <div class="step"><div class="snum">4</div><div><div class="stitle">Bring in your team</div><div class="sdesc">Invite people in <strong>Settings</strong>, then <strong>Team</strong>, and give each one a role and the brands they work on.</div></div></div>
+  </div>
+  <h2 class="h2" id="day-one">Day 1: check it ran</h2>
+  <p class="p">Open the <strong>Change Log</strong> with the client picked in the switcher. You'll see only that client's changes, so you can check each one quickly.</p>
+  <h2 class="h2" id="after-a-week">After a week: what to look at</h2>
+  <ul class="ul">
+    <li><strong>Results per client.</strong> Pick the client in the switcher and compare the week with the one before.</li>
+    <li><strong>A setup that worked?</strong> Build the same rule for the next market or client. Amelia can draft it from one sentence.</li>
+    <li><strong>Markets that are off.</strong> Make sure that's still what you want.</li>
+  </ul>
+  <p class="p">Each market keeps its own time zone, so an overnight pause in the UK and one in the US run on their own clocks.</p>
+  <h2 class="h2" id="adjust">When to adjust</h2>
+  <ul class="ul">
+    <li><strong>A client wants one market billed on its own?</strong> Use Bill this region separately on that client's card.</li>
+    <li><strong>Too many people see everything?</strong> Limit each teammate to the brands they work on.</li>
+  </ul>
+  <h2 class="h2" id="good-to-know">Good to know</h2>
+  <ul class="ul">
+    <li>Turning a market off pauses dayparting, budget and event rules there without deleting them. Performance rules run on their own daily check and still run in markets that are off.</li>
+    <li>Agencies can also earn a share of what clients pay. See the Agency partner program.</li>
+  </ul>
+  <div class="ca tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><div><div class="ca-t">Ask Amelia</div><div class="ca-x">In the app, click Ask Amelia and try: "Draft an overnight pause for my Canada market." She drafts it for you to review. Nothing goes live until you save it.</div></div></div>
+
+  <div class="related">
+    <div class="related-label">Related pages</div>
+    <div class="related-grid">
+      <button class="related-card" onclick="nav('connect')" style="background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;transition:border-color 0.2s,transform 0.2s;text-align:left;font-family:'Inter',sans-serif;"><div class="rc-tag">Getting started</div><div class="rc-name">Connect Amazon account →</div></button>
+      <button class="related-card" onclick="nav('team')" style="background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;transition:border-color 0.2s,transform 0.2s;text-align:left;font-family:'Inter',sans-serif;"><div class="rc-tag">Account</div><div class="rc-name">Team access →</div></button>
+      <button class="related-card" onclick="nav('agency-partner')" style="background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;transition:border-color 0.2s,transform 0.2s;text-align:left;font-family:'Inter',sans-serif;"><div class="rc-tag">Programs</div><div class="rc-name">Agency partner program →</div></button>
+    </div>
+  </div>
+  <div class="feedback" id="fb-playbook-agencies">
+    <div class="feedback-q">Was this page helpful?</div>
+    <div class="feedback-btns">
+      <button class="feedback-btn yes" onclick="fbVote('playbook-agencies','yes',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3H14z"/><path d="M7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg> Yes</button>
+      <button class="feedback-btn no" onclick="fbVote('playbook-agencies','no',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3H10z"/><path d="M17 2h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"/></svg> Needs work</button>
+    </div>
+    <div class="feedback-thanks" id="fb-thanks-playbook-agencies">Thanks for the feedback.</div>
+    <div class="feedback-form" id="fb-form-playbook-agencies">
+      <textarea class="feedback-textarea" id="fb-text-playbook-agencies" placeholder="What could be clearer? (optional)"></textarea>
+      <button class="feedback-submit" onclick="fbSubmit('playbook-agencies')">Send feedback</button>
+    </div>
+  </div>
+  <div class="pnav"><button class="pnc" onclick="nav('playbook-time-off')"><div class="pnc-dir">← Previous</div><div class="pnc-title">Take time off without watching your ads</div></button><button class="pnc r" onclick="nav('dayparting')"><div class="pnc-dir">Next →</div><div class="pnc-title">Dayparting</div></button></div>
   <div class="pfoot"><div class="pfoot-c">© 2026 Off Hours · a product of OJOS, LLC</div><div class="pfoot-l"><a href="https://dashboard.off-hours.app/privacy" target="_blank">Privacy</a><a href="https://dashboard.off-hours.app/terms" target="_blank">Terms</a></div></div>
 </div>
 
@@ -2928,6 +3389,13 @@ a.rcard:visited,a.related-card:visited,a.pnc:visited{color:var(--ink);}
 // SEARCH INDEX — all page content
 // ════════════════════════════════════════════
 const searchIndex = [
+  {page:'playbook-overnight',title:'Stop paying for clicks overnight',cat:'Playbooks',text:'playbook Pause your ads while shoppers sleep and turn them back on in the morning. The setup to start from, how to check it ran, and what to look at after a week. A dayparting rule pauses your campaigns overnight and turns them back on in the morning. Off Hours checks every 15 minutes, so you never have to remember. Weeknight pause. Ads off 10 PM to 6 AM, Monday to Friday. Weekends run all day.'},
+  {page:'playbook-spend-more',title:'Increase spend when sales are strong',cat:'Playbooks',text:'playbook Raise budgets on the days that sell best, then put them back automatically. The setup to start from, how to check it ran, and what to look at after a week. A budget rule raises daily budgets on the days you pick and puts them back when the window ends. Off Hours notes each budget before it changes it, so the restore is exact. Weekend budget boost. Budgets up 20% on Saturday and Sunday, back to normal on Monday.'},
+  {page:'playbook-sale-day',title:'Get ready for a big sale day',cat:'Playbooks',text:'playbook Boost budgets for Prime Day, BFCM, a launch or a deal, then ease back on their own. The setup to start from, how to check it ran, and what to look at after. An event rule raises budgets for the dates you pick and puts everything back when the event ends. It can also run campaigns around the clock for the event, even if they normally pause overnight. Deal or coupon push. Budgets up 40% for the dates you pick, back to normal after.'},
+  {page:'playbook-runaway-spend',title:'Catch spend that runs away',cat:'Playbooks',text:'playbook Hear about it, or pause it, when a campaign spends too much for what it sells. The setup to start from, how to check it ran, and what to look at after a week. A performance rule checks yesterday\'s numbers for each campaign once a day, at about 6 AM in the account\'s time zone. When a campaign crosses your line, it flags it, changes its budget, or pauses it, depending on what you choose. High ACOS alert. Flags campaigns for review when 14-day ACOS goes over 50%. Changes nothing on its own.'},
+  {page:'playbook-spend-alerts',title:'Know when spend jumps or drops',cat:'Playbooks',text:'playbook Get told when an account\'s spend jumps, drops or creeps up, with the campaigns behind it. Already on and free. How to tune it and what to do when one arrives. Every day Off Hours compares each account\'s spend with its own recent normal. When it jumps, drops or slowly creeps up, you get an alert that names the campaigns behind it. Nothing to create. Alerts start once an account has 14 days of spend history.'},
+  {page:'playbook-time-off',title:'Take time off without watching your ads',cat:'Playbooks',text:'playbook Set up your account before a holiday or a busy week so nothing needs you, and know what to check when you\'re back. Rules keep running whether or not anyone signs in. A little setup before you go means planned changes happen on time and surprises reach you without you watching. Before you go: a safety net for runaway spend, alerts to the place you\'ll actually look, and every planned change set as a rule with an end date.'},
+  {page:'playbook-agencies',title:'Run rules across clients and markets',cat:'Playbooks',text:'playbook Set up Off Hours for many clients, or one brand in many marketplaces: one bill per client, rules per market, and the right people on each. Each client is one Amazon advertiser with all of its markets under it. Rules run per market, in that market\'s time zone, and each client is billed once a month however many markets it has. One client at a time. Connect it, choose which markets rules can run in, then build rules for the market you\'re in.'},
   {page:'intro',title:'Introduction',cat:'Getting started',text:'Off Hours automates Amazon Ads campaigns hour by hour across sellers marketplaces. Pause overnight boost weekends react ACOS spikes restore budgets after events. Who uses Off Hours solo sellers growing brands agencies. Rule types 15 minute check layering change log weekly insights global pause until manual resume bids move only through bid rules within caps you set optional placement bid adjustment. 14 day trial no card required.'},
   {page:'quickstart',title:'Quick start',cat:'Getting started',text:'Most people have first rule running about five minutes after connecting. Create account connect Amazon seller build first rule activate. Pause campaigns midnight 6am weekdays good first rule. After your first rule Change Log first entry hour. Next steps budget rule event rule Prime Day BFCM invite teammate Workspace Team weekly insights Monday.'},
   {page:'connect',title:'Connect Amazon account',cat:'Getting started',text:'Amazon OAuth authorization no API keys no manual setup. Sellers marketplaces US MX CA. One seller billable. Attribution Profiles excluded. advertising campaign_management scope. Reconnect expired seller token banner. Active toggle per marketplace.'},
@@ -2954,7 +3422,7 @@ const searchIndex = [
 // ════════════════════════════════════════════
 // NAVIGATION
 // ════════════════════════════════════════════
-const pages = ['intro','quickstart','connect','dayparting','budget','event','performance','bid-adjustments','aibuilder','dashboard','spend-alerts','recommendations','insights','slack','change-log','troubleshooting','readlog','team','billing','faq','agency-partner','referral-program','mcp'];
+const pages = ['intro','quickstart','connect','playbook-overnight','playbook-spend-more','playbook-sale-day','playbook-runaway-spend','playbook-spend-alerts','playbook-time-off','playbook-agencies','dayparting','budget','event','performance','bid-adjustments','aibuilder','dashboard','spend-alerts','recommendations','insights','slack','change-log','troubleshooting','readlog','team','billing','faq','agency-partner','referral-program','mcp'];
 let cur = 'intro';
 
 function nav(key, pushState = true) {

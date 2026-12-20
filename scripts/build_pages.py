@@ -105,6 +105,13 @@ SEO_TITLES = {
     "spend-alerts": "Amazon Ads spend alerts",
     "aibuilder": "Build Amazon Ads rules in plain English",
     "mcp": "Amazon Ads MCP server for Claude, ChatGPT and Cursor",
+    "playbook-overnight": "Amazon Ads overnight pause: dayparting playbook",
+    "playbook-spend-more": "Amazon Ads weekend budget boost: budget rule playbook",
+    "playbook-sale-day": "Prime Day and BFCM budget plan for Amazon Ads: event rule playbook",
+    "playbook-runaway-spend": "Amazon Ads ACOS alert and spend cap: performance rule playbook",
+    "playbook-spend-alerts": "Amazon Ads spend alerts: playbook",
+    "playbook-time-off": "Run Amazon Ads while you're away: time off playbook",
+    "playbook-agencies": "Amazon Ads automation for agencies and multi-market brands: playbook",
 }
 
 
