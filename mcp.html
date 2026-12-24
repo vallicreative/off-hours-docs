@@ -661,7 +661,7 @@ a.rcard:visited,a.related-card:visited,a.pnc:visited{color:var(--ink);}
     <p class="pdesc">Connect an AI agent to Off Hours through the Model Context Protocol. The agent works your Amazon Ads accounts through Off Hours, and reaches exactly the accounts you pay Off Hours for, nothing else.</p>
   </header>
 
-  <p class="p">Off Hours runs an official <strong>Model Context Protocol</strong> (MCP) server, so an AI agent such as Claude or ChatGPT can read your accounts and prepare changes without you switching tools. It is the same Off Hours you use in the dashboard, with an agent as the caller instead of a browser. The server is live at <code>mcp.off-hours.app</code>.</p>
+  <p class="p">Off Hours runs an official <strong>Model Context Protocol</strong> (MCP) server, so an AI agent such as Claude or ChatGPT can read your accounts and make changes for you without you switching tools. It is the same Off Hours you use in the dashboard, with an agent as the caller instead of a browser. The server is live at <code>mcp.off-hours.app</code>.</p>
 
   <div class="ca tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><div><div class="ca-t">Three things stay true</div><div class="ca-x">A token reaches <strong>only the Amazon Ads accounts you pay Off Hours for</strong>, never another workspace's. Off Hours <strong>never exposes your Amazon credentials</strong> to the agent. And <strong>every call is logged</strong> in an audit row you can read.</div></div></div>
 
@@ -670,7 +670,7 @@ a.rcard:visited,a.related-card:visited,a.pnc:visited{color:var(--ink);}
     <thead><tr><th>Item</th><th>Value</th></tr></thead>
     <tbody>
       <tr><td>MCP endpoint</td><td><code>https://mcp.off-hours.app/api/mcp</code> &middot; Streamable HTTP, JSON-RPC 2.0</td></tr>
-      <tr><td>Tool list version</td><td>1.2.0</td></tr>
+      <tr><td>Tool list version</td><td>1.10.0</td></tr>
       <tr><td>Discovery documents</td><td><code>/.well-known/mcp.json</code>, <code>/.well-known/oauth-authorization-server</code>, <code>/.well-known/oauth-protected-resource</code></td></tr>
       <tr><td>Authentication</td><td>OAuth 2.1 with PKCE (S256) and dynamic client registration</td></tr>
     </tbody>
@@ -681,7 +681,7 @@ a.rcard:visited,a.related-card:visited,a.pnc:visited{color:var(--ink);}
   <div class="steps">
     <div class="step"><div class="snum">1</div><div><div class="stitle">Point your agent at the MCP server</div><div class="sdesc">Add <code>https://mcp.off-hours.app/api/mcp</code> to your MCP client. It reads the discovery documents and registers itself automatically.</div></div></div>
     <div class="step"><div class="snum">2</div><div><div class="stitle">Approve the consent screen</div><div class="sdesc">You sign in to Off Hours and approve the connection. The token is scoped to the accounts you pay Off Hours for, and nothing else.</div></div></div>
-    <div class="step"><div class="snum">3</div><div><div class="stitle">The agent reads, then proposes</div><div class="sdesc">Reads are immediate. Anything that moves money or changes a live rule arrives as a proposal for you to approve or reject yourself. Small state changes, like acknowledging an alert, apply directly and are still logged.</div></div></div>
+    <div class="step"><div class="snum">3</div><div><div class="stitle">Ask questions, then ask for changes</div><div class="sdesc">Answers are immediate. Small changes you ask for apply right away and are logged. Bigger ones, and any change to a live rule, show you the before and after in the chat and wait for your yes.</div></div></div>
   </div>
 
   <h2 class="h2" id="clients">Connect your AI tool</h2>
@@ -712,6 +712,9 @@ a.rcard:visited,a.related-card:visited,a.pnc:visited{color:var(--ink);}
   <table class="tbl">
     <thead><tr><th>Tool</th><th>Returns</th></tr></thead>
     <tbody>
+      <tr><td><code>show_welcome</code></td><td>A short welcome with the connected accounts and a few things to ask.</td></tr>
+      <tr><td><code>search_docs</code></td><td>Answers from these docs, with a link to the page used.</td></tr>
+      <tr><td><code>get_rule_guide</code></td><td>The exact format for each rule type, with a working example.</td></tr>
       <tr><td><code>list_accounts</code></td><td>The sellers in scope and their Amazon Ads accounts. Never exposes tokens.</td></tr>
       <tr><td><code>get_account</code></td><td>One seller or account: detail, entitlement state, and rule counts.</td></tr>
       <tr><td><code>list_campaigns</code> <span style="font-family:'Space Mono',monospace;font-size:9px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:0.05em;">Amazon live</span></td><td>Live campaigns for an account: id, name, state, daily budget, and targeting.</td></tr>
@@ -733,26 +736,27 @@ a.rcard:visited,a.related-card:visited,a.pnc:visited{color:var(--ink);}
   </table>
 
   <h2 class="h2" id="writes">What an agent can change, and how</h2>
-  <p class="p">Writes are tiered by how much damage a wrong call could do, and every write is logged. <strong>Anything that moves money or changes a live rule is proposed to the account owner, and applied only after their approval, one change at a time.</strong></p>
-  <div class="ca warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><div><div class="ca-t">An agent can never approve its own proposal</div><div class="ca-x">Off Hours reads your intent; it does not act on its own. A Class A or B write from an agent lands as a proposal in your dashboard. Only a person in your workspace can approve it, each approval applies one change, once, and the change is logged with the value before and after it.</div></div></div>
+  <p class="p">Small changes you ask for apply right away. <strong>Bigger changes, and any change to a live rule, wait for your yes in the chat.</strong> Every change is in your Change Log with the value before and after.</p>
+  <div class="ca warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><div><div class="ca-t">What needs your yes</div><div class="ca-x">The agent shows you the before and after and asks first. In Claude and ChatGPT this appears as a <strong>Ready to go live?</strong> card. Nothing changes until you say yes. One yes applies one change, and the request closes after 30 minutes.</div></div></div>
   <table class="tbl">
-    <thead><tr><th>Tool</th><th>Class</th><th>What it does</th></tr></thead>
+    <thead><tr><th>Tool</th><th>What it does</th><th>Needs your yes?</th></tr></thead>
     <tbody>
-      <tr><td><code>set_bid</code></td><td>A &middot; Amazon live</td><td>Writes a target bid to Amazon. Always proposed first.</td></tr>
-      <tr><td><code>set_placement_multiplier</code></td><td>A &middot; Amazon live</td><td>Writes a placement bid multiplier to Amazon. Always proposed first.</td></tr>
-      <tr><td><code>set_campaign_state</code></td><td>A &middot; Amazon live</td><td>Sets a campaign's state on Amazon. Always proposed first.</td></tr>
-      <tr><td><code>set_daily_budget</code></td><td>A &middot; Amazon live</td><td>Sets a campaign's daily budget on Amazon. Always proposed first.</td></tr>
-      <tr><td><code>create_rule</code></td><td>B when active, C as a draft</td><td>Creates a dayparting, budget, event, performance, or bid rule. A rule created active is proposed first; a draft (<code>is_active:false</code>) applies directly. A bid rule is refused where bid adjustments is not yet enabled (it is coming soon).</td></tr>
-      <tr><td><code>update_rule</code></td><td>B when active, C while inactive</td><td>Edits a rule's name, config, schedule, or active state. Proposed first whenever the rule is active now or the edit turns it on.</td></tr>
-      <tr><td><code>pause_rule</code></td><td>B</td><td>Deactivates a rule. Always proposed first.</td></tr>
-      <tr><td><code>resume_rule</code></td><td>B</td><td>Reactivates a rule; it will move bids or budgets at its next slot. Always proposed first.</td></tr>
-      <tr><td><code>set_alert_state</code></td><td>C</td><td>Acknowledge, mute, or unmute an alert or alert setting. Direct, and still audited.</td></tr>
+      <tr><td><code>set_daily_budget</code></td><td>Sets a campaign's daily budget on Amazon.</td><td>Over 50% up or down</td></tr>
+      <tr><td><code>set_bid</code></td><td>Sets a keyword or target bid on Amazon.</td><td>Over 50% up or down</td></tr>
+      <tr><td><code>set_placement_multiplier</code></td><td>Sets a placement boost on Amazon, from 0 to 900%.</td><td>Over 50 points up or down</td></tr>
+      <tr><td><code>set_campaign_state</code></td><td>Turns one campaign on or off on Amazon. It cannot archive or delete a campaign.</td><td>No, it applies right away</td></tr>
+      <tr><td><code>create_rule</code></td><td>Creates a dayparting, budget, event, or performance rule. Bid adjustments are coming soon and cannot be created yet.</td><td>Only if the rule starts switched on</td></tr>
+      <tr><td><code>update_rule</code></td><td>Edits a rule's name, schedule, or settings. It cannot change which campaigns a rule covers, or delete a rule.</td><td>If the rule is on, or the edit turns it on</td></tr>
+      <tr><td><code>pause_rule</code></td><td>Switches a rule off.</td><td>Always</td></tr>
+      <tr><td><code>resume_rule</code></td><td>Switches a rule back on. It acts at its next scheduled time.</td><td>Always</td></tr>
+      <tr><td><code>confirm_change</code></td><td>Applies one bigger change after you say yes to it.</td><td>This is your yes</td></tr>
+      <tr><td><code>set_alert_state</code></td><td>Mutes or unmutes spend alerts, or marks a notification as read.</td><td>No, it applies right away</td></tr>
     </tbody>
   </table>
-  <p class="p">Class A writes move money or live state on Amazon, and Class B writes change a rule's lifecycle. Both are proposed and never applied without a human approval, and a rule write is judged on the rule's state after the edit: creating or turning on a live rule is Class B and proposed, while a draft that cannot fire is Class C and applies directly. Class C is direct, and is still written to the audit log.</p>
+  <p class="p">Small changes add up. If several budget or bid changes in 24 hours come to more than 50%, the next one needs your yes. The same goes for any change where Off Hours cannot read the current value first. Teammates with view-only access can ask questions but cannot make changes.</p>
 
   <h2 class="h2" id="find">Where to find it</h2>
-  <p class="p">The developer reference, with the live tool list, input schemas, and the OAuth flow, is at <a href="https://mcp.off-hours.app/developers/mcp" target="_blank">mcp.off-hours.app/developers/mcp</a>. Pending proposals appear in your dashboard under <strong>Agent proposals</strong>, where you approve or reject each one.</p>
+  <p class="p">The developer reference, with the live tool list, input schemas, and the OAuth flow, is at <a href="https://mcp.off-hours.app/developers/mcp" target="_blank">mcp.off-hours.app/developers/mcp</a>. In your dashboard, <strong>AI agents</strong> shows which AI apps are connected and lets you disconnect them. Changes they make are in your <strong>Change Log</strong>.</p>
 
   <div class="related">
     <div class="related-label">Related pages</div>
@@ -819,7 +823,7 @@ const searchIndex = [
   {page:'faq',title:'FAQ',cat:'Account',text:'Sponsored Products Sponsored Brands Display roadmap. Setup five minutes no technical knowledge. Free trial 14 days no card required pricing 149 per seller add card Settings Billing read only mode. Rules take effect next check within 15 minutes event rules exact start. 15 minute check execution lag. Manual pause dayparting re-enable next scheduled time, event rule manual pause honored after about an hour. Layer multiple rules event rule precedence. Connection expires no firing reconnect resume. Conflict with other tools most recent change wins Change Log trace. How do I know it is working Change Log entries. Keyword bids match types targeting never modified, placement bids optional via Event or Performance rules. Data stored campaign list rules action history. Multiple sellers marketplaces US MX CA included free Attribution Profiles excluded. Manage multiple clients separate sellers account selector top bar. Cancel rules stop immediately campaigns last state 30 days. Refund 7 days first charge. Per seller pricing scales for agencies enterprise contact.'},
   {page:'agency-partner',title:'Agency partner program',cat:'Programs',text:'agency partner program, commission, 20%, MRR, recurring, referral link, Stripe payout, monthly commission, partner. Amazon Ads agencies earn recurring revenue share referring clients to Off Hours. 20% of 149 monthly equals $29.80 per account per month no cap no tiers. Monthly Stripe payouts first week of calendar month $50 minimum threshold rolls forward no clawbacks. Unique referral link 90 day cookie attribution email backup new accounts only no retroactive existing customers. Priority support early access co-marketing. Cancel commission stops no clawbacks resubscribe earns again. Apply off-hours.app/agency one business day review.'},
   {page:'referral-program',title:'Referral program',cat:'Programs',text:'referral program, $50, cash, quarterly payout, Stripe, refer a friend, referral link, converted referral. Off Hours customers earn cash referring Amazon brands or sellers. $50 per converted referral paid quarterly to Stripe. Quarter end March 31 June 30 September 30 December 31 within 7 days. $50 minimum payout threshold rolls forward never expires. Free trial signups do not count only paid conversions. Existing customers cannot be retroactively attributed. Need paid plan to earn trial users can apply link ready on conversion. Apply off-hours.app/referral one business day response.'},
-  {page:'mcp',title:'MCP',cat:'Developers',text:'Model Context Protocol MCP server connect Claude ChatGPT Cursor custom connector plugin mcp.json connect an AI agent to Off Hours. Endpoint mcp.off-hours.app/api/mcp streamable HTTP JSON-RPC. OAuth 2.1 PKCE dynamic client registration consent token scoped to paid accounts. 17 read tools accounts campaigns targets placement bids budget performance rules drift recommendations notifications alerts bid alerts settings change log. 9 write tools create rule update rule set bid placement multiplier campaign state daily budget pause resume rule alert state. Class A and B writes proposed to owner approval agent cannot approve its own class C direct audited. Every call audited never sees Amazon credentials tool list version 1.2.0.'},];
+  {page:'mcp',title:'MCP',cat:'Developers',text:'Model Context Protocol MCP server connect Claude ChatGPT Cursor custom connector plugin mcp.json connect an AI agent to Off Hours. Endpoint mcp.off-hours.app/api/mcp streamable HTTP JSON-RPC. OAuth 2.1 PKCE dynamic client registration consent token scoped to paid accounts. 20 read tools welcome search docs rule guide accounts campaigns targets placement bids budget performance rules drift recommendations notifications alerts bid alerts settings change log. 10 write tools confirm change create rule update rule set bid placement multiplier campaign state daily budget pause resume rule alert state. Small changes apply right away bigger changes and live rules need your yes in the chat ready to go live card. Every call audited never sees Amazon credentials tool list version 1.10.0.'},];
 
 // ════════════════════════════════════════════
 // NAVIGATION
