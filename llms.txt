@@ -37,17 +37,17 @@ https://www.off-hours.app/llm-info.
 - [Draft rules with Amelia](https://docs.off-hours.app/aibuilder): Describe a rule in a sentence. Amelia, the Off Hours assistant, drafts it and opens the rule editor with every field filled in, so you review it before anything goes live.
 - [Home](https://docs.off-hours.app/dashboard): What Off Hours did for you, what needs a decision, and what changed lately. Home is the first item in the sidebar.
 - [Spend alerts](https://docs.off-hours.app/spend-alerts): Off Hours watches every seller's daily spend against its own recent normal and tells you when something looks off, whether or not any rule was involved. On by default, no setup required.
-- [Weekly insights](https://docs.off-hours.app/insights): Every Monday morning, Off Hours reviews last week's performance and surfaces specific, actionable observations, so you start the week knowing exactly where the leverage is.
-- [Recommendations](https://docs.off-hours.app/recommendations): A live, prioritized list of specific things worth your attention right now: missing coverage, stale rules, and active spend alerts, generated from your actual account state, not a schedule.
-- [Slack Notifications](https://docs.off-hours.app/slack): Connect your Slack workspace to receive Off Hours alerts directly in a channel. Choose which events trigger a Slack message, which stay email-only, or both.
+- [Weekly email](https://docs.off-hours.app/insights): The Monday email is paused while we rebuild it. Here is where to see your results in the meantime.
+- [Recommendations](https://docs.off-hours.app/recommendations): A live, prioritized list of specific things worth your attention right now: unusual spend, rules that have gone quiet, and changes that did not go back. Every card comes from your own rules and spend.
+- [Slack Notifications](https://docs.off-hours.app/slack): Connect your Slack workspace to receive Off Hours alerts directly in a channel. See every notification Off Hours sends, and choose which ones you get.
 - [Change log](https://docs.off-hours.app/change-log): A permanent, timestamped record of every action Off Hours has taken across your sellers, plus every change you and your teammates make inside the app. Full audit trail, always.
 - [Troubleshooting](https://docs.off-hours.app/troubleshooting): Organized by symptom, not feature. If something isn't behaving the way you expect, start here. Each item lists what to check, in order.
 - [Reading the Change Log](https://docs.off-hours.app/readlog): The Change Log is your primary diagnostic tool. Every action Off Hours takes, and every change a team member makes, is recorded here with enough detail to trace exactly what happened and why.
 - [Team access](https://docs.off-hours.app/team): Invite team members with role-based access. Every workspace supports the full set of roles. No seat caps.
 - [Billing and plans](https://docs.off-hours.app/billing): Priced per seller, flat. Marketplaces under the same seller are included free. No percentage of ad spend, no usage fees, no surprises.
 - [Frequently asked questions](https://docs.off-hours.app/faq): The most common questions about Off Hours, answered directly. Can't find what you need? Email us at hello@off-hours.app .
-- [Agency Partner Program](https://docs.off-hours.app/agency-partner): Earn 20% recurring commission for every Amazon Ads client you refer to Off Hours. Paid monthly to your Stripe account, for as long as they stay a customer.
-- [Referral Program](https://docs.off-hours.app/referral-program): Earn $50 cash for every Amazon brand or seller you refer who converts to a paid Off Hours plan. Paid quarterly to your Stripe account. No limit on referrals, earnings stack.
+- [Agency Partner Program](https://docs.off-hours.app/agency-partner): Earn 20% of what each client pays for Off Hours, every month, for as long as they stay. Manage their accounts from your own sign-in.
+- [Referral Program](https://docs.off-hours.app/referral-program): Share your link with an Amazon seller. When they make their first payment, you earn $50. There is no limit on referrals.
 - [Model Context Protocol (MCP)](https://docs.off-hours.app/mcp): Connect an AI agent to Off Hours through the Model Context Protocol. The agent works your Amazon Ads accounts through Off Hours, and reaches exactly the accounts you pay Off Hours for, nothing else.
 
 ## Machine-readable

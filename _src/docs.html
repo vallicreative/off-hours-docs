@@ -627,7 +627,7 @@ a.rcard:visited,a.related-card:visited,a.pnc:visited{color:var(--ink);}
   <button class="si" id="si-dashboard" onclick="nav('dashboard')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Home<span class="stime">4 min</span></button>
   <button class="si" id="si-spend-alerts" onclick="nav('spend-alerts')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/><circle cx="12" cy="12" r="4"/></svg>Spend alerts<span class="snew">New</span></button>
   <button class="si" id="si-recommendations" onclick="nav('recommendations')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg>Recommendations<span class="snew">New</span></button>
-  <button class="si" id="si-insights" onclick="nav('insights')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>Weekly insights<span class="stime">3 min</span></button>
+  <button class="si" id="si-insights" onclick="nav('insights')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>Weekly email<span class="stime">3 min</span></button>
   <button class="si" id="si-slack" onclick="nav('slack')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/></svg>Slack notifications<span class="stime">3 min</span></button>
   <button class="si" id="si-change-log" onclick="nav('change-log')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12a9 9 0 1 0 3-6.7"/><polyline points="3 3 3 9 9 9"/></svg>Change log<span class="stime">3 min</span></button>
   <button class="si" id="si-troubleshooting" onclick="nav('troubleshooting')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Troubleshooting<span class="stime">10 min</span></button>
@@ -729,10 +729,10 @@ a.rcard:visited,a.related-card:visited,a.pnc:visited{color:var(--ink);}
     <tr><td>15-minute check</td><td>Off Hours evaluates all active rules every 15 minutes. Maximum execution lag is 15 minutes.</td></tr>
     <tr><td>Rule layering</td><td>Multiple rules can apply to the same campaigns. Event rules override dayparting during their window, then restore cleanly.</td></tr>
     <tr><td>Change log</td><td>Every automated action is logged with timestamp, rule name, campaign, and seller. Full audit trail, always.</td></tr>
-    <tr><td>Weekly insights</td><td>Every Monday, Off Hours emails a performance summary with deferred spend estimates and actionable observations.</td></tr>
+    <tr><td>Home</td><td>Your results from the last two weeks, what needs a decision, and what changed lately.</td></tr>
     <tr><td>Global pause</td><td>Suspend all rule execution with <strong>Pause all automation</strong> in the account menu. Stays paused until you turn it off manually. Campaigns stay exactly as they were last set.</td></tr>
   </tbody></table>
-  <div class="ca warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><div><div class="ca-t">What Off Hours changes, and what it leaves alone</div><div class="ca-x">Off Hours enables and pauses campaigns, adjusts daily budgets, and adjusts placement multipliers. It moves keyword and target bids only through bid rules, when you turn them on and only within the caps you set. Match types and targeting settings are never modified.</div></div></div>
+  <div class="ca warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><div><div class="ca-t">What Off Hours changes, and what it leaves alone</div><div class="ca-x">Off Hours enables and pauses campaigns, adjusts daily budgets, and adjusts placement multipliers. Rules never change keyword or target bids today. Bid adjustments are coming soon. Match types and targeting settings are never modified.</div></div></div>
 
   <h2 class="h2" id="try-it">Try describing a rule</h2>
   <p class="p">In the app, Amelia, the Off Hours assistant, turns a sentence into a rule and opens it in the editor for you to review. Try the same idea here before you even sign up. Not sure what to build? Start with a <button class="dl" onclick="nav('playbook-overnight')">playbook</button>: each one gives a goal, a starting setup and what to watch in week one.</p>
@@ -805,10 +805,10 @@ a.rcard:visited,a.related-card:visited,a.pnc:visited{color:var(--ink);}
     <li>Add a <button class="dl" onclick="nav('budget')">budget rule</button> to control spend during peak hours</li>
     <li>Set up an <button class="dl" onclick="nav('event')">event rule</button> before the next Prime Day or BFCM</li>
     <li>Configure a <button class="dl" onclick="nav('performance')">performance rule</button> to flag ACOS that crosses your threshold</li>
-    <li>Invite a teammate under <strong>Settings → Team</strong></li>
+    <li>Invite a teammate under <strong>Team</strong></li>
     <li>Read the <button class="dl" onclick="nav('playbook-overnight')">playbooks</button> for proven starting setups by goal</li>
     <li>Work through the <strong>Getting started</strong> checklist in the Help menu</li>
-    <li>Review your first <button class="dl" onclick="nav('insights')">weekly insights</button> email the following Monday</li>
+    <li>After your first full week, check your results on <button class="dl" onclick="nav('dashboard')">Home</button></li>
   </ul>
 
   <div class="related">
@@ -1366,7 +1366,7 @@ a.rcard:visited,a.related-card:visited,a.pnc:visited{color:var(--ink);}
     <div class="step"><div class="snum">1</div><div><div class="stitle">Connect each client</div><div class="sdesc">Go to <strong>Accounts</strong> and click <strong>Connect Amazon account</strong>. Every market for that advertiser comes in under the client.</div></div></div>
     <div class="step"><div class="snum">2</div><div><div class="stitle">Choose where rules can run</div><div class="sdesc">Each market has a switch: <strong>Rules run here</strong> or <strong>Off</strong>. Turn off markets you don't manage. Their data stays, and nothing changes there.</div></div></div>
     <div class="step"><div class="snum">3</div><div><div class="stitle">Pick the market before you build</div><div class="sdesc">Use the switcher under the logo to pick the client and market. New rule shows where the rule will run before you save it.</div></div></div>
-    <div class="step"><div class="snum">4</div><div><div class="stitle">Bring in your team</div><div class="sdesc">Invite people in <strong>Settings</strong>, then <strong>Team</strong>, and give each one a role and the brands they work on.</div></div></div>
+    <div class="step"><div class="snum">4</div><div><div class="stitle">Bring in your team</div><div class="sdesc">Invite people under <strong>Team</strong>, and give each one a role and the brands they work on.</div></div></div>
   </div>
   <h2 class="h2" id="day-one">Day 1: check it ran</h2>
   <p class="p">Open the <strong>Change Log</strong> with the client picked in the switcher. You'll see only that client's changes, so you can check each one quickly.</p>
@@ -1532,7 +1532,7 @@ a.rcard:visited,a.related-card:visited,a.pnc:visited{color:var(--ink);}
 
   <h2 class="h2" id="issues">Common issues</h2>
   <p class="p"><strong>Why didn't my budget change?</strong></p>
-  <p class="p">Check the Change Log for the rule's tick at the scheduled time. No tick means the rule wasn't active or the schedule window hadn't opened. An error tick means the Amazon connection needs attention.</p>
+  <p class="p">Check the Change Log for the rule's entry at the scheduled time. No entry means the rule wasn't active or the schedule window hadn't opened. An error entry means the Amazon connection needs attention.</p>
   <p class="p"><strong>Why is my budget higher than expected?</strong></p>
   <p class="p">Percentage adjustments compound if multiple rules apply to the same campaigns. Each rule calculates against the budget at the time it fires, not the original baseline. Review your active rules for overlapping scopes.</p>
   <p class="p"><strong>Will my budget always restore?</strong></p>
@@ -1545,7 +1545,7 @@ a.rcard:visited,a.related-card:visited,a.pnc:visited{color:var(--ink);}
     <div class="related-grid">
       <button class="related-card" onclick="nav('dayparting')" style="background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;transition:border-color 0.2s,transform 0.2s;text-align:left;font-family:'Inter',sans-serif;"><div class="rc-tag">Rule types</div><div class="rc-name">Dayparting →</div></button>
       <button class="related-card" onclick="nav('event')" style="background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;transition:border-color 0.2s,transform 0.2s;text-align:left;font-family:'Inter',sans-serif;"><div class="rc-tag">Rule types</div><div class="rc-name">Event rules →</div></button>
-      <button class="related-card" onclick="nav('insights')" style="background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;transition:border-color 0.2s,transform 0.2s;text-align:left;font-family:'Inter',sans-serif;"><div class="rc-tag">Features</div><div class="rc-name">Weekly insights →</div></button>
+      <button class="related-card" onclick="nav('insights')" style="background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;transition:border-color 0.2s,transform 0.2s;text-align:left;font-family:'Inter',sans-serif;"><div class="rc-tag">Features</div><div class="rc-name">Weekly email →</div></button>
     </div>
   </div>
   <div class="feedback" id="fb-budget">
@@ -1646,7 +1646,7 @@ a.rcard:visited,a.related-card:visited,a.pnc:visited{color:var(--ink);}
   <p class="p"><strong>My rule didn't fire at the event start.</strong></p>
   <p class="p">The rule must be Active before the event window opens. It won't backfill. Also verify the start datetime is set in the correct timezone. Open the rule from <strong>Event Rules</strong> to confirm it is on and the dates are right.</p>
   <p class="p"><strong>Campaigns didn't restore after the event.</strong></p>
-  <p class="p">Off Hours restores at the exact end datetime. Check the Change Log for a restoration entry. If none exists and the end time has passed, contact hello@off-hours.app with the rule name and tick ID.</p>
+  <p class="p">Off Hours restores at the exact end datetime. Check the Change Log for a restoration entry. If none exists and the end time has passed, contact hello@off-hours.app with the rule name and run ID.</p>
   <p class="p"><strong>Should I disable dayparting during events?</strong></p>
   <p class="p">You don't have to. Event rules automatically override dayparting schedules during the event window, running campaigns 24 hours regardless of the dayparting schedule. Your dayparting schedule resumes automatically when the event ends.</p>
   <p class="p"><strong>My dashboard says read-only mode, can I still create or edit rules?</strong></p>
@@ -1773,7 +1773,7 @@ a.rcard:visited,a.related-card:visited,a.pnc:visited{color:var(--ink);}
   <p class="p"><strong>I'm getting too many alerts.</strong></p>
   <p class="p">Set your threshold to 1.5x to 2x your target ACOS, not at your target. Normal campaign volatility will cross a threshold set at exactly your target frequently. Review alert history weekly and adjust the threshold based on patterns.</p>
   <p class="p"><strong>A rule paused campaigns I didn't expect.</strong></p>
-  <p class="p">If the rule scope is set to all campaigns, it applies broadly. Check the Change Log, expand the relevant tick, and review which campaigns were affected. Edit the rule to narrow the scope.</p>
+  <p class="p">If the rule scope is set to all campaigns, it applies broadly. Check the Change Log, expand the relevant entry, and review which campaigns were affected. Edit the rule to narrow the scope.</p>
   <p class="p"><strong>My dashboard says read-only mode, can I still create or edit rules?</strong></p>
   <p class="p">No. While the seller is in read-only mode, rule creation and editing are dimmed across all rule types. Existing rules also stop running while the workspace is read-only, whether a trial ended without a plan, a payment failed, or a subscription was canceled. Your rules are kept as they are. Restore billing in <strong>Settings → Billing</strong> and they resume on the next check, within 15 minutes.</p>
 
@@ -2158,37 +2158,23 @@ a.rcard:visited,a.related-card:visited,a.pnc:visited{color:var(--ink);}
 
 <!-- ========== INSIGHTS ========== -->
 <div class="doc-page" id="page-insights">
-  <div class="bc"><span>Docs</span><span class="sep">/</span><span>Features</span><span class="sep">/</span><span class="cur">Weekly insights</span></div>
+  <div class="bc"><span>Docs</span><span class="sep">/</span><span>Features</span><span class="sep">/</span><span class="cur">Weekly email</span></div>
   <header class="phero s-feat">
     <div class="ptag">Features</div>
-    <h1 class="ptitle">Weekly insights</h1>
-    <p class="pdesc">Every Monday morning, Off Hours reviews last week's performance and surfaces specific, actionable observations, so you start the week knowing exactly where the leverage is.</p>
+    <h1 class="ptitle">Weekly email</h1>
+    <p class="pdesc">The Monday email is paused while we rebuild it. Here is where to see your results in the meantime.</p>
   </header>
-  <h2 class="h2 f" id="what">What you get</h2>
+  <h2 class="h2 f" id="what">What changed</h2>
+  <p class="p">We stopped sending the weekly insights email on December 24, 2026. If you have not had one lately, nothing is wrong with your account. Your rules, alerts and Change Log work as usual.</p>
+  <h2 class="h2" id="instead">Where to look in the meantime</h2>
   <ul class="ul">
-    <li><strong>Budget exhaustion patterns.</strong> Campaigns that ran out of budget before peak hours, with a recommendation for a budget boost rule.</li>
-    <li><strong>ACOS anomalies.</strong> Accounts or campaigns where ACOS moved significantly week over week.</li>
-    <li><strong>Upcoming events.</strong> Major shopping events in the next 14 days with no event rule configured yet.</li>
-    <li><strong>Automation impact.</strong> An estimate of deferred spend from your rules last week, calculated from your actual hourly spend rates.</li>
+    <li><strong>What your rules did.</strong> <button class="dl" onclick="nav('dashboard')">Home</button> opens with your results from the last two weeks.</li>
+    <li><strong>Every change, one by one.</strong> The <button class="dl" onclick="nav('change-log')">Change Log</button> shows what changed, when, and who or which rule did it.</li>
+    <li><strong>Unusual spend.</strong> <button class="dl" onclick="nav('spend-alerts')">Spend alerts</button> tell you when a day runs well above or below normal.</li>
+    <li><strong>Rules that need a look.</strong> <button class="dl" onclick="nav('recommendations')">Recommendations</button> lists rules that have gone quiet or have no campaigns.</li>
   </ul>
-  <div class="demo">
-    <div class="demo-bar"><div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div><div class="demo-url">dashboard.off-hours.app → Weekly insights</div></div>
-    <div class="demo-body" style="padding:0;">
-      <div class="ic">
-        <div class="ic-head"><div class="ic-title">This week's insights</div><div class="ic-date">Week of Apr 7, 2026</div></div>
-        <div class="ic-row"><div class="ic-dot" style="background:var(--butter-deep)"></div><div><div class="ic-text"><b>Northlane Goods</b> ran out of budget before 6pm on 5 of 7 days last week. Consider a budget boost rule to stretch spend into the evening.</div><div class="ic-cta">Create rule →</div></div></div>
-        <div class="ic-row"><div class="ic-dot" style="background:var(--coral)"></div><div><div class="ic-text"><b>Prime Day is 12 days away.</b> You don't have an event rule set up yet for any of your accounts.</div><div class="ic-cta">Set up event →</div></div></div>
-        <div class="ic-row"><div class="ic-dot" style="background:var(--mint-deep)"></div><div><div class="ic-text">Your weeknight pause rule saved an estimated <b>$340 in off-hours spend</b> last week across Parkway Home campaigns.</div></div></div>
-        <div class="ic-row"><div class="ic-dot" style="background:var(--sky-deep)"></div><div><div class="ic-text"><b>Harbor Kitchen</b> had 71% ACOS last week, up from 38% the prior week. Consider a performance rule to flag if ACOS exceeds 50%.</div><div class="ic-cta">Create rule →</div></div></div>
-      </div>
-    </div>
-  </div>
-  <h2 class="h2" id="calc">How the deferred spend estimate is generated</h2>
-  <p class="p">Deferred spend is an AI-generated estimate based on your campaign activity and paused hours during the week. It is not derived from a fixed formula. The estimate is intended to give you a directional sense of automation impact, not a precise dollar figure.</p>
-  <div class="ca info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><div><div class="ca-t">Use as a directional signal</div><div class="ca-x">Treat the deferred spend number as a directional signal, not a guaranteed savings figure. If you need a precise number for a client report, calculate it from your own ad spend data.</div></div></div>
-  <h2 class="h2" id="delivery">Delivery and settings</h2>
-  <p class="p">Insights are sent every Monday at 11 AM Eastern to all team members with email notifications enabled. To adjust notification preferences, go to <strong>Settings → Notifications</strong>.</p>
-  <div class="ca info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><div><div class="ca-t">Weekly insights are not the same as Recommendations</div><div class="ca-x">This page is a Monday-morning email digest, written by AI, that arrives once a week. The <button class="link-btn" onclick="nav('recommendations')" style="background:none;border:none;padding:0;color:var(--moss);text-decoration:underline;cursor:pointer;font:inherit;">Recommendations page</button> is a different feature: a live, always-current set of specific observations you can check any time, not on a schedule and not AI-generated.</div></div></div>
+  <h2 class="h2" id="delivery">Your email setting</h2>
+  <p class="p">The <strong>Weekly email</strong> switch in <strong>Settings → Notifications</strong> is still there. It decides whether you get the new email when it starts.</p>
 
   <div class="related">
     <div class="related-label">Related pages</div>
@@ -2220,32 +2206,32 @@ a.rcard:visited,a.related-card:visited,a.pnc:visited{color:var(--ink);}
   <header class="phero s-feat">
     <div class="ptag">Features</div>
     <h1 class="ptitle">Recommendations</h1>
-    <p class="pdesc">A live, prioritized list of specific things worth your attention right now: missing coverage, stale rules, and active spend alerts, generated from your actual account state, not a schedule.</p>
+    <p class="pdesc">A live, prioritized list of specific things worth your attention right now: unusual spend, rules that have gone quiet, and changes that did not go back. Every card comes from your own rules and spend.</p>
   </header>
 
   <h2 class="h2 f" id="what">What you get</h2>
-  <p class="p">The Recommendations page shows up to three cards at a time, the highest-priority items across every seller in your workspace. Each card names something specific and links directly to where you'd fix it.</p>
+  <p class="p">The Recommendations page shows up to three cards at a time, the most important first. Each card names something specific and links directly to where you'd fix it.</p>
   <table class="tbl"><thead><tr><th>Source</th><th>Example</th></tr></thead><tbody>
-    <tr><td>Event</td><td>"Prime Day in 12 days, no event rule yet on Harbor Kitchen."</td></tr>
-    <tr><td>Performance</td><td>"No dayparting rule running overnight on Northlane Goods." or "ACOS spike on Parkway Home with no performance rule."</td></tr>
+    <tr><td>Changes not restored</td><td>"3 changes from "Weekend boost" haven't restored." A budget or campaign that should have gone back when the rule ended, and did not.</td></tr>
     <tr><td>Spend alert</td><td>"Spending 43% above normal on Harbor Kitchen." Same detection as <button class="link-btn" onclick="nav('spend-alerts')" style="background:none;border:none;padding:0;color:var(--moss);text-decoration:underline;cursor:pointer;font:inherit;">Spend alerts</button>, surfaced here too until it clears.</td></tr>
-    <tr><td>Rule health</td><td>'"Weeknight pause" hasn't fired in 14+ days.' or a rule with zero campaigns selected.</td></tr>
+    <tr><td>Rule health</td><td>"Weeknight pause" hasn't fired in 14+ days, or a rule has 0 campaigns selected.</td></tr>
+    <tr><td>Your own pauses</td><td>During an event rule, a note that Off Hours is leaving the campaigns you paused yourself alone.</td></tr>
   </tbody></table>
 
   <h2 class="h2" id="priority">Priority and the 3-card cap</h2>
-  <p class="p">Recommendations are ranked, not just listed. A stuck restore, a budget or campaign change that should have reverted after a rule ended but hasn't, always outranks everything else, since it means real money is sitting at the wrong setting right now. Event and performance gaps rank next, then general rule-health notices. Only the top 3 across your entire workspace are shown at once, so the page never turns into a wall of low-priority noise.</p>
+  <p class="p">Recommendations are ranked, not just listed. A stuck restore, a budget or campaign change that should have reverted after a rule ended but hasn't, always outranks everything else, since it means real money is sitting at the wrong setting right now. You see up to three at once. Dismiss one and the next moves up on your next visit.</p>
 
   <h2 class="h2" id="acting">Acting on a card</h2>
-  <p class="p">Each card has an action button that goes straight to the fix, usually a pre-filled rule creation page or the relevant Change Log entry. You can also dismiss a card. Dismissing hides it for 14 days, as long as the underlying condition hasn't changed. If the same seller trips a fresh spend alert on a later date, that's treated as new and will resurface even during the dismiss window for the earlier one.</p>
+  <p class="p">Each card has an action button that goes straight to the fix, usually the rule itself or the matching Change Log entry. You can also dismiss a card, and it stays dismissed. A new spend alert on a later date is a new card, so you will still see it.</p>
 
   <h2 class="h2" id="refresh">How current is this page</h2>
-  <p class="p">Recommendations are computed live from your current rules, schedules, and recent performance data every time you load the page. There's no weekly refresh cycle to wait for and nothing to manually regenerate.</p>
+  <p class="p">Recommendations are computed live from your current rules, schedules, and recent performance data every time you load the page. There is nothing to refresh.</p>
 
   <div class="related">
     <div class="related-label">Related pages</div>
     <div class="related-grid">
       <button class="related-card" onclick="nav('spend-alerts')" style="background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;transition:border-color 0.2s,transform 0.2s;text-align:left;font-family:'Inter',sans-serif;"><div class="rc-tag">Features</div><div class="rc-name">Spend alerts →</div></button>
-      <button class="related-card" onclick="nav('insights')" style="background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;transition:border-color 0.2s,transform 0.2s;text-align:left;font-family:'Inter',sans-serif;"><div class="rc-tag">Features</div><div class="rc-name">Weekly insights →</div></button>
+      <button class="related-card" onclick="nav('insights')" style="background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;transition:border-color 0.2s,transform 0.2s;text-align:left;font-family:'Inter',sans-serif;"><div class="rc-tag">Features</div><div class="rc-name">Weekly email →</div></button>
       <button class="related-card" onclick="nav('change-log')" style="background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;transition:border-color 0.2s,transform 0.2s;text-align:left;font-family:'Inter',sans-serif;"><div class="rc-tag">Features</div><div class="rc-name">Change log →</div></button>
     </div>
   </div>
@@ -2261,7 +2247,7 @@ a.rcard:visited,a.related-card:visited,a.pnc:visited{color:var(--ink);}
       <button class="feedback-submit" onclick="fbSubmit('recommendations')">Send feedback</button>
     </div>
   </div>
-  <div class="pnav"><button class="pnc" onclick="nav('spend-alerts')"><div class="pnc-dir">← Previous</div><div class="pnc-title">Spend alerts</div></button><button class="pnc r" onclick="nav('insights')"><div class="pnc-dir">Next →</div><div class="pnc-title">Weekly insights</div></button></div>
+  <div class="pnav"><button class="pnc" onclick="nav('spend-alerts')"><div class="pnc-dir">← Previous</div><div class="pnc-title">Spend alerts</div></button><button class="pnc r" onclick="nav('insights')"><div class="pnc-dir">Next →</div><div class="pnc-title">Weekly email</div></button></div>
   <div class="pfoot"><div class="pfoot-c">© 2026 Off Hours · a product of OJOS, LLC</div><div class="pfoot-l"><a href="https://dashboard.off-hours.app/privacy" target="_blank">Privacy</a><a href="https://dashboard.off-hours.app/terms" target="_blank">Terms</a></div></div>
 </div>
 
@@ -2271,40 +2257,43 @@ a.rcard:visited,a.related-card:visited,a.pnc:visited{color:var(--ink);}
   <header class="phero s-feat">
     <div class="ptag">Features</div>
     <h1 class="ptitle">Slack Notifications</h1>
-    <p class="pdesc">Connect your Slack workspace to receive Off Hours alerts directly in a channel. Choose which events trigger a Slack message, which stay email-only, or both.</p>
+    <p class="pdesc">Connect your Slack workspace to receive Off Hours alerts directly in a channel. See every notification Off Hours sends, and choose which ones you get.</p>
   </header>
 
   <h2 class="h2 f" id="connect">How to connect</h2>
-  <p class="p">Go to <strong>Settings → Notifications</strong> and scroll to the Slack notifications section. Click <strong>Connect Slack workspace</strong>, authorize Off Hours to access your Slack workspace, then enter the channel name where you want to receive alerts (for example, <code>#offhours-alerts</code>) and click <strong>Save</strong>.</p>
-  <p class="p">Before saving your channel, invite the Off Hours app to that channel in Slack. Open the channel in Slack and type <code>/invite @Off Hours</code>. If you skip this step, notifications will fail silently.</p>
-  <div class="ca warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><div><div class="ca-t">Invite the Off Hours app to your channel before saving</div><div class="ca-x">Open the channel in Slack and type <code>/invite @Off Hours</code>. Notifications will not arrive in a channel the app has not been invited to.</div></div></div>
+  <div class="steps">
+    <div class="step"><div class="snum">1</div><div><div class="stitle">Connect your workspace</div><div class="sdesc">Go to <strong>Settings → Notifications</strong>, find <strong>Slack</strong>, and click <strong>Connect Slack workspace</strong>. Slack asks you to approve Off Hours.</div></div></div>
+    <div class="step"><div class="snum">2</div><div><div class="stitle">Invite the app to your channel</div><div class="sdesc">In Slack, open the channel you want alerts in and type <code>/invite @Off Hours</code>.</div></div></div>
+    <div class="step"><div class="snum">3</div><div><div class="stitle">Save the channel</div><div class="sdesc">Back in Off Hours, enter the channel name, for example <code>offhours-alerts</code>, and click <strong>Save and send a test</strong>. A test message appears in the channel. If it cannot get through, the channel is not saved and you see why.</div></div></div>
+  </div>
+  <div class="ca info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><div><div class="ca-t">One channel for all your accounts</div><div class="ca-x">Alerts for every account you connect go to the same Slack channel.</div></div></div>
 
-  <h2 class="h2" id="preferences">Notification preferences</h2>
-  <p class="p">Once connected, you can control how each notification is delivered. Email, Slack, both, or neither. Changes take effect immediately.</p>
-  <table class="tbl"><thead><tr><th>Notification</th><th>Default</th></tr></thead><tbody>
-    <tr><td>Rule failures</td><td>Email on, Slack on</td></tr>
-    <tr><td>Amazon disconnects</td><td>Email on, Slack on</td></tr>
-    <tr><td>Spend anomaly alerts</td><td>Email on, Slack on</td></tr>
-    <tr><td>Trial expiring</td><td>Email on, Slack on</td></tr>
-    <tr><td>Rule executions</td><td>Both off (can be frequent)</td></tr>
-    <tr><td>Weekly digest</td><td>Email on, Slack off</td></tr>
-    <tr><td>Automation activity</td><td>Email on, Slack off</td></tr>
-    <tr><td>Onboarding emails</td><td>Email only</td></tr>
-    <tr><td>Marketing emails</td><td>Email only</td></tr>
+  <h2 class="h2" id="preferences">Choosing your notifications</h2>
+  <p class="p"><strong>Settings → Notifications</strong> has one list with a switch for each notification. Where there is more to set, such as Slack or one account at a time, click <strong>Adjust</strong>.</p>
+  <table class="tbl"><thead><tr><th>Notification</th><th>When you get it</th><th>Where</th></tr></thead><tbody>
+    <tr><td>A rule failed</td><td>A rule could not make its change. The email always sends.</td><td>Email, Slack</td></tr>
+    <tr><td>Amazon disconnected</td><td>An account needs to be connected again before rules can run. The email always sends.</td><td>Email, Slack</td></tr>
+    <tr><td>Spend alerts</td><td>A day's spend is well above or below normal. Set the limit for each account under <strong>Adjust</strong>.</td><td>The app, email, Slack</td></tr>
+    <tr><td>Rule activity</td><td>An event rule starts or ends, or a performance rule acts.</td><td>Email</td></tr>
+    <tr><td>How your changes are doing</td><td>What the data shows after you change a budget or turn a campaign on or off.</td><td>Home</td></tr>
+    <tr><td>A rule undid your change</td><td>A rule turned a campaign back on after you paused it.</td><td>Home</td></tr>
+    <tr><td>Callouts</td><td>There is a clear pattern in an account's results. It shows the numbers and changes nothing.</td><td>Home</td></tr>
+    <tr><td>Weekly email</td><td><button class="dl" onclick="nav('insights')">Paused for now</button>.</td><td>Email</td></tr>
+    <tr><td>Tips and updates</td><td>Help getting set up, and news about Off Hours. Trial reminders can go to Slack too.</td><td>Email</td></tr>
   </tbody></table>
-  <p class="p">Spend anomaly alerts fire when a seller's daily spend runs meaningfully above or below its own recent normal, whether or not any rule caused it. See <button class="link-btn" onclick="nav('spend-alerts')" style="background:none;border:none;padding:0;color:var(--moss);text-decoration:underline;cursor:pointer;font:inherit;">Spend alerts</button> for how thresholds work and how to adjust them.</p>
-  <p class="p">Security and billing emails always send regardless of your notification preferences and cannot be turned off.</p>
+  <p class="p">The Slack switches appear once Slack is connected, and they start on. The two Home switches about your changes are saved in the browser you use, so set them again on another computer.</p>
+  <p class="p">Security, billing and trial ending notices always send. See <button class="dl" onclick="nav('spend-alerts')">Spend alerts</button> for how the limits work.</p>
 
   <h2 class="h2" id="disconnect">Disconnecting</h2>
   <p class="p">Go to <strong>Settings → Notifications</strong> and click <strong>Disconnect</strong> under the Slack section. Your email preferences are not affected when you disconnect Slack.</p>
 
   <h2 class="h2" id="troubleshooting">Troubleshooting</h2>
-  <p class="p">If notifications are not arriving in Slack, confirm the Off Hours app has been invited to your channel. Open the channel in Slack and type <code>/invite @Off Hours</code>. If the issue persists, disconnect and reconnect your workspace from <strong>Settings → Notifications</strong>.</p>
+  <p class="p">If notifications are not arriving in Slack, click <strong>Change channel</strong> in <strong>Settings → Notifications</strong>, then <strong>Save and send a test</strong>. The message on screen tells you what to fix: invite the app, check the channel name, or click <strong>Reconnect Slack</strong>.</p>
 
   <div class="related">
     <div class="related-label">Related pages</div>
     <div class="related-grid">
-      <button class="related-card" onclick="nav('insights')" style="background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;transition:border-color 0.2s,transform 0.2s;text-align:left;font-family:'Inter',sans-serif;"><div class="rc-tag">Features</div><div class="rc-name">Weekly insights →</div></button>
+      <button class="related-card" onclick="nav('insights')" style="background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;transition:border-color 0.2s,transform 0.2s;text-align:left;font-family:'Inter',sans-serif;"><div class="rc-tag">Features</div><div class="rc-name">Weekly email →</div></button>
       <button class="related-card" onclick="nav('team')" style="background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;transition:border-color 0.2s,transform 0.2s;text-align:left;font-family:'Inter',sans-serif;"><div class="rc-tag">Features</div><div class="rc-name">Team access →</div></button>
       <button class="related-card" onclick="nav('billing')" style="background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;transition:border-color 0.2s,transform 0.2s;text-align:left;font-family:'Inter',sans-serif;"><div class="rc-tag">Account</div><div class="rc-name">Billing and plans →</div></button>
     </div>
@@ -2321,7 +2310,7 @@ a.rcard:visited,a.related-card:visited,a.pnc:visited{color:var(--ink);}
       <button class="feedback-submit" onclick="fbSubmit('slack')">Send feedback</button>
     </div>
   </div>
-  <div class="pnav"><button class="pnc" onclick="nav('insights')"><div class="pnc-dir">← Previous</div><div class="pnc-title">Weekly insights</div></button><button class="pnc r" onclick="nav('change-log')"><div class="pnc-dir">Next →</div><div class="pnc-title">Change log</div></button></div>
+  <div class="pnav"><button class="pnc" onclick="nav('insights')"><div class="pnc-dir">← Previous</div><div class="pnc-title">Weekly email</div></button><button class="pnc r" onclick="nav('change-log')"><div class="pnc-dir">Next →</div><div class="pnc-title">Change log</div></button></div>
   <div class="pfoot"><div class="pfoot-c">© 2026 Off Hours · a product of OJOS, LLC</div><div class="pfoot-l"><a href="https://dashboard.off-hours.app/privacy" target="_blank">Privacy</a><a href="https://dashboard.off-hours.app/terms" target="_blank">Terms</a></div></div>
 </div>
 
@@ -2334,7 +2323,7 @@ a.rcard:visited,a.related-card:visited,a.pnc:visited{color:var(--ink);}
     <p class="pdesc">A permanent, timestamped record of every action Off Hours has taken across your sellers, plus every change you and your teammates make inside the app. Full audit trail, always.</p>
   </header>
   <h2 class="h2 f" id="what">What is logged</h2>
-  <p class="p">Each row in the log groups every action from a single rule execution into one entry. Click a row to expand the per-campaign breakdown and execution detail.</p>
+  <p class="p">Each row in the log groups every action from a single rule execution into one entry. Click any row to open it.</p>
   <table class="tbl"><thead><tr><th>Field</th><th>What it contains</th></tr></thead><tbody>
     <tr><td>Timestamp</td><td>The exact time the action was executed, displayed in your browser's local timezone. The Refreshed indicator in the toolbar shows the timezone name so there is never a question about whose clock you are reading.</td></tr>
     <tr><td>Actor type</td><td>Either <strong>Off Hours</strong> (an automated rule execution, shown with an OH avatar) or a teammate (shown with their initials).</td></tr>
@@ -2343,11 +2332,21 @@ a.rcard:visited,a.related-card:visited,a.pnc:visited{color:var(--ink);}
     <tr><td>Rule name and type</td><td>An inline pill with a colored dot for the rule type (dayparting, budget, event, performance), and the rule's name. Only present on automated entries.</td></tr>
     <tr><td>Severity</td><td>Info, warning, or error. Each row carries a circular status icon: a mint check for successful actions, a butter plus for increases, a neutral pause for pauses and reductions, an amber triangle for warnings, and a coral triangle for errors. Rows labeled <strong>Alert</strong> in amber are warnings, not errors.</td></tr>
     <tr><td>Delta</td><td>The change summary on the right: +24, +30%, -18, Alert, Restored.</td></tr>
-    <tr><td>Execution tick ID</td><td>A unique identifier for one rule run, visible in the expanded detail view. Useful for support: if you need help tracing a specific execution, include the tick ID and the team can locate it immediately.</td></tr>
+    <tr><td>Run ID</td><td>A unique identifier for one rule run, shown on the row. Useful for support: if you need help tracing a specific execution, include the run ID and the team can locate it immediately.</td></tr>
   </tbody></table>
 
+  <h2 class="h2" id="details">What you see when you open an entry</h2>
+  <p class="p">Every entry opens, including alerts and changes made through an AI app such as Claude. Inside you see:</p>
+  <ul class="ul">
+    <li><strong>What changed,</strong> with the value before and after.</li>
+    <li><strong>Who made it and when.</strong> A rule, a teammate, your agency, or an AI app.</li>
+    <li><strong>The campaigns</strong> it touched, and whether each one succeeded.</li>
+    <li><strong>For an alert,</strong> the number that set it off and the limit it crossed. Spend alerts also show a normal day and the biggest changes.</li>
+    <li><strong>For an error,</strong> what went wrong.</li>
+  </ul>
+
   <h2 class="h2" id="badges">Execution status badges</h2>
-  <p class="p">Each automated rule execution is summarized with one of three status badges, shown in the row's metadata line next to the execution tick ID:</p>
+  <p class="p">Each automated rule execution is summarized with one of three status badges, shown in the row's metadata line next to the run ID:</p>
   <ul class="ul">
     <li><strong>All ok</strong> in moss green. Every campaign targeted by the rule was actioned without errors.</li>
     <li><strong>Warning</strong> in butter amber. The execution completed with partial success, or a performance rule sent an alert. Warning rows carry an amber triangle icon and an amber <strong>Alert</strong> label. Some campaigns may have been skipped, often because the campaign was archived, access was restricted, or Amazon returned a transient error. No action required.</li>
@@ -2397,7 +2396,7 @@ a.rcard:visited,a.related-card:visited,a.pnc:visited{color:var(--ink);}
             <span style="display:inline-flex;align-items:center;padding:1px 8px;border-radius:999px;background:transparent;border:1px solid var(--line-mid);font-family:'Space Mono',monospace;font-size:9.5px;text-transform:uppercase;letter-spacing:0.04em;color:var(--ink-soft);">1-11pm dayparting schedule</span>
           </div>
           <div style="margin-top:5px;display:flex;align-items:center;gap:7px;font-family:'Space Mono',monospace;font-size:9.5px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:0.06em;">
-            <span>Tick <span style="color:var(--ink);">A7A063C9</span></span>
+            <span>Run <span style="color:var(--ink);">A7A063C9</span></span>
             <span>·</span>
             <span style="color:var(--moss);">All ok</span>
           </div>
@@ -2422,7 +2421,7 @@ a.rcard:visited,a.related-card:visited,a.pnc:visited{color:var(--ink);}
             <span style="display:inline-flex;align-items:center;padding:1px 8px;border-radius:999px;background:transparent;border:1px solid var(--line-mid);font-family:'Space Mono',monospace;font-size:9.5px;text-transform:uppercase;letter-spacing:0.04em;color:var(--ink-soft);">Weekend boost</span>
           </div>
           <div style="margin-top:5px;display:flex;align-items:center;gap:7px;font-family:'Space Mono',monospace;font-size:9.5px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:0.06em;">
-            <span>Tick <span style="color:var(--ink);">B2F184D1</span></span>
+            <span>Run <span style="color:var(--ink);">B2F184D1</span></span>
             <span>·</span>
             <span style="color:var(--moss);">All ok</span>
           </div>
@@ -2447,7 +2446,7 @@ a.rcard:visited,a.related-card:visited,a.pnc:visited{color:var(--ink);}
             <span style="display:inline-flex;align-items:center;padding:1px 8px;border-radius:999px;background:transparent;border:1px solid var(--line-mid);font-family:'Space Mono',monospace;font-size:9.5px;text-transform:uppercase;letter-spacing:0.04em;color:var(--ink-soft);">Overnight pause</span>
           </div>
           <div style="margin-top:5px;display:flex;align-items:center;gap:7px;font-family:'Space Mono',monospace;font-size:9.5px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:0.06em;">
-            <span>Tick <span style="color:var(--ink);">C5E72A0B</span></span>
+            <span>Run <span style="color:var(--ink);">C5E72A0B</span></span>
             <span>·</span>
             <span style="color:#7a5c00;">Warning</span>
           </div>
@@ -2472,7 +2471,7 @@ a.rcard:visited,a.related-card:visited,a.pnc:visited{color:var(--ink);}
             <span style="display:inline-flex;align-items:center;padding:1px 8px;border-radius:999px;background:transparent;border:1px solid var(--line-mid);font-family:'Space Mono',monospace;font-size:9.5px;text-transform:uppercase;letter-spacing:0.04em;color:var(--ink-soft);">Overnight pause</span>
           </div>
           <div style="margin-top:5px;display:flex;align-items:center;gap:7px;font-family:'Space Mono',monospace;font-size:9.5px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:0.06em;">
-            <span>Tick <span style="color:var(--ink);">D8B194E2</span></span>
+            <span>Run <span style="color:var(--ink);">D8B194E2</span></span>
             <span>·</span>
             <span style="color:var(--coral);">Error</span>
           </div>
@@ -2522,7 +2521,7 @@ a.rcard:visited,a.related-card:visited,a.pnc:visited{color:var(--ink);}
     <div class="related-grid">
       <button class="related-card" onclick="nav('dashboard')" style="background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;transition:border-color 0.2s,transform 0.2s;text-align:left;font-family:'Inter',sans-serif;"><div class="rc-tag">Features</div><div class="rc-name">Dashboard →</div></button>
       <button class="related-card" onclick="nav('event')" style="background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;transition:border-color 0.2s,transform 0.2s;text-align:left;font-family:'Inter',sans-serif;"><div class="rc-tag">Rule types</div><div class="rc-name">Event rules →</div></button>
-      <button class="related-card" onclick="nav('insights')" style="background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;transition:border-color 0.2s,transform 0.2s;text-align:left;font-family:'Inter',sans-serif;"><div class="rc-tag">Features</div><div class="rc-name">Weekly insights →</div></button>
+      <button class="related-card" onclick="nav('insights')" style="background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;transition:border-color 0.2s,transform 0.2s;text-align:left;font-family:'Inter',sans-serif;"><div class="rc-tag">Features</div><div class="rc-name">Weekly email →</div></button>
     </div>
   </div>
   <div class="feedback" id="fb-change-log">
@@ -2562,7 +2561,7 @@ a.rcard:visited,a.related-card:visited,a.pnc:visited{color:var(--ink);}
 
   <h2 class="h2" id="dayparting-issues">Dayparting issues</h2>
   <div class="faq-group">
-    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">My campaigns didn't pause at the scheduled time<span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a"><div class="faq-a-inner">Check three things. (1) The schedule's timezone: Off Hours uses the timezone set on the schedule, not your local time. (2) The campaign scope: if the schedule is set to a subset, verify the affected campaigns are included. (3) The Change Log: filter by the schedule name and check whether the tick fired and what it returned.</div></div></div>
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">My campaigns didn't pause at the scheduled time<span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a"><div class="faq-a-inner">Check three things. (1) The schedule's timezone: Off Hours uses the timezone set on the schedule, not your local time. (2) The campaign scope: if the schedule is set to a subset, verify the affected campaigns are included. (3) The Change Log: filter by the schedule name and check whether the rule ran and what it returned.</div></div></div>
     <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">My rule is active but nothing is happening<span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a"><div class="faq-a-inner">If your Amazon connection needs reauth, rules will not fire. Check <strong>Accounts</strong> for a reconnect banner. Also verify the schedule has at least one paused hour. A schedule where all hours are active will never trigger a pause action.</div></div></div>
     <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Campaigns are pausing at the wrong time<span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a"><div class="faq-a-inner">This is almost always a timezone mismatch. The schedule runs in the timezone configured when the rule was created. Edit the rule and verify the timezone matches your campaigns' target region.</div></div></div>
     <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">My schedule shows Active but campaigns are still running during paused hours<span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a"><div class="faq-a-inner">Off Hours checks every 15 minutes. If a campaign was enabled manually in Amazon Ads after the last check, it will run until the next check fires. Check the Change Log for the next expected tick.</div></div></div>
@@ -2573,7 +2572,7 @@ a.rcard:visited,a.related-card:visited,a.pnc:visited{color:var(--ink);}
 
   <h2 class="h2" id="budget-issues">Budget rule issues</h2>
   <div class="faq-group">
-    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">My budget didn't increase at the scheduled time<span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a"><div class="faq-a-inner">Check the Change Log for that rule's tick. If the tick shows an error, your Amazon connection may need reauth. If there's no tick at all, verify the rule is set to <strong>Active</strong> and the schedule window includes the current time.</div></div></div>
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">My budget didn't increase at the scheduled time<span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a"><div class="faq-a-inner">Check the Change Log for that rule's entry. If the run shows an error, your Amazon connection may need reauth. If there's no entry at all, verify the rule is set to <strong>Active</strong> and the schedule window includes the current time.</div></div></div>
     <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">My budget didn't restore after the window ended<span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a"><div class="faq-a-inner">Budget rules restore automatically when the rule window closes. Check the Change Log for a <strong>Restored baseline</strong> entry. If none exists, the rule may still be within its active window. Check the rule's end time.</div></div></div>
     <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">My budget went higher than I expected<span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a"><div class="faq-a-inner">If two budget rules apply percentage increases to the same campaigns, they compound. Each increase is calculated against the budget at the time it fires, not the original baseline. Review your active rules for overlapping campaign scopes.</div></div></div>
     <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">My budget did not change even though the rule ran<span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a"><div class="faq-a-inner">Check the Change Log for the rule execution. If the entry shows <strong>WARNING</strong> or partial success, some campaigns may have been skipped. Common reasons include the campaign being paused, archived, or the budget already being at the target amount. If the entry shows <strong>ERROR</strong>, check your Amazon account connection.</div></div></div>
@@ -2584,17 +2583,17 @@ a.rcard:visited,a.related-card:visited,a.pnc:visited{color:var(--ink);}
   <h2 class="h2" id="event-issues">Event rule issues</h2>
   <div class="faq-group">
     <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">My event rule didn't fire at the start of the event window<span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a"><div class="faq-a-inner">Event rules fire at the first check (within 15 minutes) at or after the start datetime in the rule's configured timezone. Verify the start time is set correctly and that the rule was <strong>Active</strong> before the window opened. Rules activated after the window starts will not backfill.</div></div></div>
-    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Campaigns didn't restore after the event ended<span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a"><div class="faq-a-inner">Check the Change Log for a restoration entry at the event end time. If none exists, verify the rule's end datetime was set correctly. If the end time has passed and no restoration occurred, contact hello@off-hours.app with the rule name and tick ID from the Change Log.</div></div></div>
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Campaigns didn't restore after the event ended<span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a"><div class="faq-a-inner">Check the Change Log for a restoration entry at the event end time. If none exists, verify the rule's end datetime was set correctly. If the end time has passed and no restoration occurred, contact hello@off-hours.app with the rule name and run ID from the Change Log.</div></div></div>
     <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">I set up a Prime Day rule but it's not appearing in the Change Log<span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a"><div class="faq-a-inner">The rule won't appear in the Change Log until it fires at the configured start time. Open the rule from <strong>Event Rules</strong> to confirm it is on and the dates are right.</div></div></div>
     <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">The event rule did not fire on the right day<span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a"><div class="faq-a-inner">Check the event date and timezone in the rule settings. Off Hours uses the timezone you selected when creating the rule. Also confirm the rule is set to <strong>Active</strong>. Draft rules do not execute.</div></div></div>
-    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">My event ended but the rule did not revert<span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a"><div class="faq-a-inner">Event rules automatically restore budgets and campaign states to their pre-event baseline at the end of the window. Check the Change Log for a restoration entry at the event end time. If the end time has passed and no restoration appears, verify the rule's end datetime was set correctly and contact hello@off-hours.app with the rule name and tick ID.</div></div></div>
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">My event ended but the rule did not revert<span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a"><div class="faq-a-inner">Event rules automatically restore budgets and campaign states to their pre-event baseline at the end of the window. Check the Change Log for a restoration entry at the event end time. If the end time has passed and no restoration appears, verify the rule's end datetime was set correctly and contact hello@off-hours.app with the rule name and run ID.</div></div></div>
   </div>
 
   <h2 class="h2" id="performance-issues">Performance rule issues</h2>
   <div class="faq-group">
     <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">My ACOS alert didn't trigger even though ACOS exceeded my threshold<span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a"><div class="faq-a-inner">Performance rules use prior-day data, not real time. If ACOS crossed your threshold today, the alert will fire tomorrow morning at around 6 AM in the account's timezone, not immediately.</div></div></div>
     <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">I'm getting too many alerts<span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a"><div class="faq-a-inner">Set your threshold higher. 1.5x to 2x your target ACOS is a good starting point. Alerts at exactly your target will fire frequently during normal volatility. You can also switch to alert-only mode so no campaigns are paused automatically.</div></div></div>
-    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">A performance rule paused campaigns I didn't expect<span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a"><div class="faq-a-inner">Check the rule's campaign scope. If set to all campaigns, it applies broadly. Review the Change Log for the specific tick and expand it to see which campaigns were affected. Edit the rule to narrow the scope if needed.</div></div></div>
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">A performance rule paused campaigns I didn't expect<span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a"><div class="faq-a-inner">Check the rule's campaign scope. If set to all campaigns, it applies broadly. Review the Change Log for the specific entry and expand it to see which campaigns were affected. Edit the rule to narrow the scope if needed.</div></div></div>
     <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">What does ACOS threshold mean exactly?<span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a"><div class="faq-a-inner">ACOS (Advertising Cost of Sale) is your ad spend divided by ad revenue, expressed as a percentage. An ACOS threshold rule watches for when a campaign's ACOS rises above or falls below a value you set, then takes an action (pausing the campaign, alerting you, or adjusting a budget).</div></div></div>
     <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">How often does Off Hours check performance metrics?<span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a"><div class="faq-a-inner">Performance rules run once daily, in the early morning (around 6am in the account's timezone), using prior-day data. This cadence is intentional. Amazon's reporting has a 3-12 hour lag, so checking more often would produce unreliable results. Dayparting, budget, and event rules still run every 15 minutes.</div></div></div>
     <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">The rule triggered but I did not expect it to<span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a"><div class="faq-a-inner">Open the Change Log and find the execution. The entry will show which campaigns were affected and the ACOS value that triggered the rule. If the threshold was met unexpectedly, check whether the campaign had an unusual spend or revenue day.</div></div></div>
@@ -2604,10 +2603,10 @@ a.rcard:visited,a.related-card:visited,a.pnc:visited{color:var(--ink);}
   <div class="faq-group">
     <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">My dashboard is in read-only mode<span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a"><div class="faq-a-inner">Read-only mode activates when your trial ends or a payment fails. Rules stop executing. Go to <strong>Settings → Billing</strong> to add a payment method or resubscribe. Rule execution resumes automatically on the next check, within 15 minutes, after Stripe processes the payment.</div></div></div>
     <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">I added a payment method but the dashboard is still read-only<span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a"><div class="faq-a-inner">Stripe may take a few minutes to process. Hard refresh the page after 2 to 3 minutes. If read-only persists after 10 minutes, contact hello@off-hours.app.</div></div></div>
-    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">I'm not receiving weekly insight emails<span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a"><div class="faq-a-inner">Insights are sent every Monday at 11 AM Eastern. Check your spam folder first. If you're consistently not receiving them, verify your notification settings under <strong>Settings → Notifications</strong>.</div></div></div>
-    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">A team member can't access the dashboard<span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a"><div class="faq-a-inner">Invites expire after 7 days. If the invite expired, go to <strong>Settings → Team</strong> and resend it. If the invite was accepted but access looks wrong, verify the role assigned matches what they need. Analysts cannot create or edit rules.</div></div></div>
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">I'm not receiving the Monday email<span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a"><div class="faq-a-inner">The weekly email is paused while we rebuild it, so nobody is getting it right now. Your results are on <strong>Home</strong>, and every change is in the <strong>Change Log</strong>.</div></div></div>
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">A team member can't access the dashboard<span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a"><div class="faq-a-inner">Invites expire after 7 days. If the invite expired, go to <strong>Team</strong> and resend it. If the invite was accepted but access looks wrong, verify the role assigned matches what they need. Analysts cannot create or edit rules.</div></div></div>
     <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">What happens to my rules if I cancel?<span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a"><div class="faq-a-inner">Rules stop executing immediately when your subscription ends. Your rule configurations and data are retained so you can resubscribe and pick up where you left off. Canceling is separate from deleting your account.</div></div></div>
-    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Can I add a team member without giving them billing access?<span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a"><div class="faq-a-inner">Yes. Team members with the <strong>Editor</strong> role can create and edit rules but cannot access billing settings. Only the account Owner can manage billing.</div></div></div>
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Can I add a team member without giving them billing access?<span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a"><div class="faq-a-inner">Yes. Team members with the <strong>Manager</strong> role can create and edit rules but cannot manage billing. Owners and Admins can.</div></div></div>
     <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">I am on the free trial. When does it end?<span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a"><div class="faq-a-inner">Your trial is 14 days from signup. The days remaining are shown in the dashboard. You will receive an email three days before the trial ends. No credit card is required during the trial.</div></div></div>
     <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">What is the difference between canceling and deleting my account?<span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a"><div class="faq-a-inner">Canceling your subscription stops automation but keeps your account, rules, and data intact. You can resubscribe at any time. Deleting your account permanently removes all data after a 30-day soft-delete window. To delete your account, email hello@off-hours.app.</div></div></div>
   </div>
@@ -2620,7 +2619,7 @@ a.rcard:visited,a.related-card:visited,a.pnc:visited{color:var(--ink);}
     <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">What time zone does Off Hours use?<span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a"><div class="faq-a-inner">Each rule uses the timezone you select when creating it. There is no single global timezone for the account. Dayparting schedules, event rules, and performance checks all run on the timezone set in the individual rule.</div></div></div>
   </div>
 
-  <div class="ca info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><div><div class="ca-t">Still stuck?</div><div class="ca-x">Email hello@off-hours.app. Include the rule name and tick ID from the Change Log if the issue involves a specific execution. We respond within one business day.</div></div></div>
+  <div class="ca info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><div><div class="ca-t">Still stuck?</div><div class="ca-x">Email hello@off-hours.app. Include the rule name and run ID from the Change Log if the issue involves a specific execution. We respond within one business day.</div></div></div>
 
   <div class="related">
     <div class="related-label">Related pages</div>
@@ -2697,7 +2696,7 @@ a.rcard:visited,a.related-card:visited,a.pnc:visited{color:var(--ink);}
             <span style="display:inline-flex;align-items:center;padding:1px 8px;border-radius:999px;background:transparent;border:1px solid var(--line-mid);font-family:'Space Mono',monospace;font-size:9.5px;text-transform:uppercase;letter-spacing:0.04em;color:var(--ink-soft);">1-11pm dayparting schedule</span>
           </div>
           <div style="margin-top:5px;display:flex;align-items:center;gap:7px;font-family:'Space Mono',monospace;font-size:9.5px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:0.06em;">
-            <span>Tick <span style="color:var(--ink);">A7A063C9</span></span>
+            <span>Run <span style="color:var(--ink);">A7A063C9</span></span>
             <span>·</span>
             <span style="color:var(--moss);">All ok</span>
           </div>
@@ -2722,7 +2721,7 @@ a.rcard:visited,a.related-card:visited,a.pnc:visited{color:var(--ink);}
             <span style="display:inline-flex;align-items:center;padding:1px 8px;border-radius:999px;background:transparent;border:1px solid var(--line-mid);font-family:'Space Mono',monospace;font-size:9.5px;text-transform:uppercase;letter-spacing:0.04em;color:var(--ink-soft);">Weekend boost</span>
           </div>
           <div style="margin-top:5px;display:flex;align-items:center;gap:7px;font-family:'Space Mono',monospace;font-size:9.5px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:0.06em;">
-            <span>Tick <span style="color:var(--ink);">B2F184D1</span></span>
+            <span>Run <span style="color:var(--ink);">B2F184D1</span></span>
             <span>·</span>
             <span style="color:var(--moss);">All ok</span>
           </div>
@@ -2747,7 +2746,7 @@ a.rcard:visited,a.related-card:visited,a.pnc:visited{color:var(--ink);}
             <span style="display:inline-flex;align-items:center;padding:1px 8px;border-radius:999px;background:transparent;border:1px solid var(--line-mid);font-family:'Space Mono',monospace;font-size:9.5px;text-transform:uppercase;letter-spacing:0.04em;color:var(--ink-soft);">Overnight pause</span>
           </div>
           <div style="margin-top:5px;display:flex;align-items:center;gap:7px;font-family:'Space Mono',monospace;font-size:9.5px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:0.06em;">
-            <span>Tick <span style="color:var(--ink);">C5E72A0B</span></span>
+            <span>Run <span style="color:var(--ink);">C5E72A0B</span></span>
             <span>·</span>
             <span style="color:#7a5c00;">Warning</span>
           </div>
@@ -2772,7 +2771,7 @@ a.rcard:visited,a.related-card:visited,a.pnc:visited{color:var(--ink);}
             <span style="display:inline-flex;align-items:center;padding:1px 8px;border-radius:999px;background:transparent;border:1px solid var(--line-mid);font-family:'Space Mono',monospace;font-size:9.5px;text-transform:uppercase;letter-spacing:0.04em;color:var(--ink-soft);">Overnight pause</span>
           </div>
           <div style="margin-top:5px;display:flex;align-items:center;gap:7px;font-family:'Space Mono',monospace;font-size:9.5px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:0.06em;">
-            <span>Tick <span style="color:var(--ink);">D8B194E2</span></span>
+            <span>Run <span style="color:var(--ink);">D8B194E2</span></span>
             <span>·</span>
             <span style="color:var(--coral);">Error</span>
           </div>
@@ -2819,7 +2818,7 @@ a.rcard:visited,a.related-card:visited,a.pnc:visited{color:var(--ink);}
     <li><strong>Action.</strong> What happened: "Enabled 10 campaigns · Northlane Goods, Inc." with the rule name that triggered it.</li>
     <li><strong>Status badge.</strong> <strong>ALL OK</strong> (every campaign updated successfully), <strong>WARNING</strong> (partial success, some campaigns skipped), <strong>ERROR</strong> (execution failed, Off Hours will retry).</li>
     <li><strong>Delta.</strong> The net change: +10 campaigns enabled, -10 paused, +30% budget increase, Alert, Restored.</li>
-    <li><strong>Tick ID.</strong> A unique ID for each execution, visible when you expand a row. Include this when contacting support.</li>
+    <li><strong>Run ID.</strong> A unique ID for each execution, visible when you expand a row. Include this when contacting support.</li>
   </ul>
 
   <h2 class="h2" id="diagnose">How to diagnose a problem</h2>
@@ -2829,11 +2828,11 @@ a.rcard:visited,a.related-card:visited,a.pnc:visited{color:var(--ink);}
     <div class="step"><div class="snum">3</div><div><div class="stitle">Find the time window when the action should have occurred</div><div class="sdesc">Scroll or filter to the date range in question.</div></div></div>
     <div class="step"><div class="snum">4</div><div><div class="stitle">If there's no entry</div><div class="sdesc">The rule either wasn't active, the schedule window hadn't started, or the Amazon connection was interrupted. Check <strong>Accounts</strong> for a reconnect banner.</div></div></div>
     <div class="step"><div class="snum">5</div><div><div class="stitle">If there's an entry with a WARNING or ERROR badge</div><div class="sdesc">Expand the row to see which campaigns were skipped and why.</div></div></div>
-    <div class="step"><div class="snum">6</div><div><div class="stitle">If the entry shows ALL OK but campaigns don't reflect the change</div><div class="sdesc">The change may have been overridden manually in Amazon Ads after the tick fired. Check Amazon Ads directly to see the current campaign state.</div></div></div>
+    <div class="step"><div class="snum">6</div><div><div class="stitle">If the entry shows ALL OK but campaigns don't reflect the change</div><div class="sdesc">The change may have been overridden manually in Amazon Ads after the rule ran. Check Amazon Ads directly to see the current campaign state.</div></div></div>
   </div>
 
-  <h2 class="h2" id="tick">Using tick IDs for support</h2>
-  <p class="p">Every execution has a unique tick ID visible in the expanded row detail. If you contact support about a specific execution, include the tick ID. It lets the team locate the exact execution instantly without asking follow-up questions.</p>
+  <h2 class="h2" id="tick">Using run IDs for support</h2>
+  <p class="p">Every execution has a unique run ID visible in the expanded row detail. If you contact support about a specific execution, include the run ID. It lets the team locate the exact execution instantly without asking follow-up questions.</p>
 
   <div class="ca tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><div><div class="ca-t">Verify event restoration the morning after</div><div class="ca-x">After a major event like Prime Day, check the Change Log the morning after to confirm your event rule fired the restoration action at midnight. Look for "Restored baseline budgets" entries with your event rule name.</div></div></div>
 
@@ -2872,9 +2871,9 @@ a.rcard:visited,a.related-card:visited,a.pnc:visited{color:var(--ink);}
   <h2 class="h2 f" id="roles">Roles</h2>
   <table class="tbl"><thead><tr><th>Role</th><th>What they can do</th></tr></thead><tbody>
     <tr><td>Owner</td><td>Full access. Manage billing, connect and disconnect Amazon sellers, invite and remove team members, create and delete all rules.</td></tr>
-    <tr><td>Admin</td><td>Create, edit, and delete rules across all sellers. Invite and remove team members. Cannot manage billing or remove the owner.</td></tr>
-    <tr><td>Editor</td><td>Can create and edit all rules. Cannot connect Amazon accounts, manage billing, or manage the team.</td></tr>
-    <tr><td>Analyst</td><td>Read-only access to the dashboard, Change log, and rules. Cannot create or modify rules.</td></tr>
+    <tr><td>Admin</td><td>Full access: rules, Amazon accounts, billing and the team. Cannot remove the owner.</td></tr>
+    <tr><td>Manager</td><td>Creates and edits rules, also through AI apps. Cannot connect Amazon accounts, or manage billing or the team.</td></tr>
+    <tr><td>Analyst</td><td>Sees rules and reporting, and can ask AI apps questions. Cannot change anything.</td></tr>
   </tbody></table>
   <div class="ca info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><div><div class="ca-t">Read-only mode pauses team changes</div><div class="ca-x">When the workspace is in read-only mode (trial ended without a card on file, or a failed payment), invites and role changes are paused. Existing members keep their access. Restore billing in <strong>Settings → Billing</strong> to resume team management.</div></div></div>
 
@@ -2901,7 +2900,7 @@ a.rcard:visited,a.related-card:visited,a.pnc:visited{color:var(--ink);}
         <div style="display:grid;grid-template-columns:32px 1fr auto auto;gap:10px;align-items:center;padding:12px 0;border-bottom:1px dashed var(--line);">
           <div style="width:30px;height:30px;border-radius:50%;background:var(--mint-deep);color:var(--ink);display:grid;place-items:center;font-family:'Scoutie Sans',system-ui,sans-serif;font-weight:500;font-size:12px;">J</div>
           <div><div style="font-size:13px;font-weight:500;color:var(--ink);">Jordan</div><div style="font-family:'Space Mono',monospace;font-size:9px;color:var(--ink-faint);">jordan@harborkitchen.com</div></div>
-          <div style="font-family:'Space Mono',monospace;font-size:9px;padding:2px 7px;border-radius:4px;background:transparent;border:1px solid var(--mint-deep);color:var(--mint-deep);font-weight:400;text-transform:uppercase;letter-spacing:0.06em;">Editor</div>
+          <div style="font-family:'Space Mono',monospace;font-size:9px;padding:2px 7px;border-radius:4px;background:transparent;border:1px solid var(--mint-deep);color:var(--mint-deep);font-weight:400;text-transform:uppercase;letter-spacing:0.06em;">Manager</div>
           <div style="color:var(--ink-faint);font-size:16px;cursor:pointer;">⋯</div>
         </div>
         <div style="display:grid;grid-template-columns:32px 1fr auto auto;gap:10px;align-items:center;padding:12px 0;">
@@ -2915,11 +2914,20 @@ a.rcard:visited,a.related-card:visited,a.pnc:visited{color:var(--ink);}
   </div>
   <h2 class="h2" id="invite">Inviting a team member</h2>
   <div class="steps">
-    <div class="step"><div class="snum">1</div><div><div class="stitle">Go to Workspace then Team</div><div class="sdesc">Click <strong>Invite member</strong>. Enter their email address and pick a role: Admin, Editor, or Analyst.</div></div></div>
-    <div class="step"><div class="snum">2</div><div><div class="stitle">They receive an email invitation</div><div class="sdesc">The invitation comes from Off Hours and includes a link to create their account. The link expires after 7 days. You can resend or revoke the invite from the Workspace then Team page at any time.</div></div></div>
+    <div class="step"><div class="snum">1</div><div><div class="stitle">Open Team in the sidebar</div><div class="sdesc">Under <strong>Invite someone</strong>, enter their email address and pick a role: Admin, Manager, or Analyst. Managers and Analysts can be limited to the accounts they work on.</div></div></div>
+    <div class="step"><div class="snum">2</div><div><div class="stitle">They receive an email invitation</div><div class="sdesc">The invitation comes from Off Hours and includes a link to create their account. The link expires after 7 days. You can resend or revoke the invite from the Team page at any time.</div></div></div>
     <div class="step"><div class="snum">3</div><div><div class="stitle">They accept and log in</div><div class="sdesc">Once they accept, they appear in your active members list and can access the workspace immediately with the permissions you assigned.</div></div></div>
   </div>
   <div class="ca info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><div><div class="ca-t">No seat caps</div><div class="ca-x">Off Hours does not charge per team member. Pricing is per Amazon seller. Invite as many teammates as you need and assign them to the right role for the work they do.</div></div></div>
+
+  <h2 class="h2" id="agency-access">Giving your agency access</h2>
+  <p class="p">If an agency runs your Amazon ads, they can manage your rules from their own sign-in. You do not need to invite them as a teammate or share a password.</p>
+  <div class="steps">
+    <div class="step"><div class="snum">1</div><div><div class="stitle">Your agency asks for access</div><div class="sdesc">They send the request from their partner hub.</div></div></div>
+    <div class="step"><div class="snum">2</div><div><div class="stitle">You approve it</div><div class="sdesc">Go to <strong>Settings → Agency access</strong> and click <strong>Approve</strong>. Only an owner or admin can do this.</div></div></div>
+    <div class="step"><div class="snum">3</div><div><div class="stitle">Remove them any time</div><div class="sdesc">Click <strong>Remove access</strong> on the same page. They stop seeing your account right away. The rules they set up keep running until you change them.</div></div></div>
+  </div>
+  <p class="p">An agency can see your campaigns and results, and create, change and pause your rules. The Change Log shows every change they make, by name. Billing, your team, settings, and connecting or removing Amazon accounts stay with you.</p>
 
   <div class="related">
     <div class="related-label">Related pages</div>
@@ -3057,7 +3065,7 @@ a.rcard:visited,a.related-card:visited,a.pnc:visited{color:var(--ink);}
     <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">How often does Off Hours check and execute rules?<span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a"><div class="faq-a-inner">Off Hours checks every 15 minutes and executes any rules due in that window. Maximum execution lag is 15 minutes from the scheduled time. If a rule is set to fire at midnight, it will execute between midnight and 12:15 AM.</div></div></div>
     <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">What happens if I pause a campaign manually while a rule is active?<span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a"><div class="faq-a-inner">Depends on the rule type. For <strong>dayparting</strong>, Off Hours will re-enable the campaign at the next scheduled enable time, since dayparting continuously enforces the schedule you defined. If you want to keep a campaign paused outside the schedule, either pause the specific rule, remove that campaign from the rule, or use the global pause.<br><br>For an <strong>event rule running 24 hours</strong>, it is different: if you manually pause a campaign that the event force-enabled, Off Hours notices within about an hour and stops re-enabling it for the rest of the event, treating your pause as a deliberate decision. You will get a one-time notification confirming this. See <button class="link-btn" onclick="nav('event')" style="background:none;border:none;padding:0;color:var(--moss);text-decoration:underline;cursor:pointer;font:inherit;">Event rules</button> for details.</div></div></div>
     <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Can I layer multiple rules on the same campaigns?<span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a"><div class="faq-a-inner">Yes. Rules layer cleanly. A dayparting rule, a budget rule, and an event rule can all apply to the same campaigns simultaneously. Event rules take precedence during their active window and restore other rules' behavior automatically when they end. See the layering diagram on the Introduction page for a visual example.</div></div></div>
-    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Does Off Hours touch keyword bids?<span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a"><div class="faq-a-inner">Only through bid rules, and only when you turn them on. Off Hours enables and pauses campaigns, adjusts daily budgets, and adjusts placement multipliers. Keyword and target bids will move only through bid rules (coming soon), within the caps you set, and every change is logged with the previous bid. Match types and targeting settings are never modified. If you explicitly configure an Event or Performance rule to, it can also adjust a placement's bid percentage (Top of Search, Product Pages, Rest of Search) and restore it automatically when the rule's window ends or its trigger clears.</div></div></div>
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Does Off Hours touch keyword bids?<span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a"><div class="faq-a-inner">Not through rules today. Off Hours enables and pauses campaigns, adjusts daily budgets, and adjusts placement multipliers. Bid adjustments are coming soon. If you connect an AI app, you can ask it to change a bid, and that change is logged. Match types and targeting settings are never modified. If you explicitly configure an Event or Performance rule to, it can also adjust a placement's bid percentage (Top of Search, Product Pages, Rest of Search) and restore it automatically when the rule's window ends or its trigger clears.</div></div></div>
     <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">What happens when an event rule ends?<span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a"><div class="faq-a-inner">Off Hours automatically restores your pre-event state at the end of the event window. Budgets return to their original values, dayparting schedules resume, and no manual intervention is needed. The Change log records the restoration actions with timestamps so you can verify everything was restored correctly.</div></div></div>
     <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">What happens if my Amazon connection expires while a rule is running?<span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a"><div class="faq-a-inner">Rules will not fire while the connection is interrupted. No campaigns will be paused or enabled by Off Hours during this period. Reconnect your seller on the Accounts page. Rules resume automatically on the next check, within 15 minutes, after reconnection.</div></div></div>
     <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Will Off Hours conflict with my Amazon campaign manager or other tools?<span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a"><div class="faq-a-inner">Off Hours makes the same API calls a human would in Amazon Ads. It enables or pauses campaigns and adjusts daily budgets. If another tool or team member makes changes to the same campaigns, the most recent change wins. Use the Change Log to trace which system last touched a campaign.</div></div></div>
@@ -3071,7 +3079,7 @@ a.rcard:visited,a.related-card:visited,a.pnc:visited{color:var(--ink);}
     <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Can I use Off Hours if I manage campaigns for multiple clients?<span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a"><div class="faq-a-inner">Yes. Connect each client's Amazon Ads account as a separate seller. Each seller has its own rules, Change Log, and billing. You can switch between sellers from the account selector in the top bar.</div></div></div>
     <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">What happens to my campaigns if I cancel?<span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a"><div class="faq-a-inner">All rules stop executing immediately. Campaigns remain in whatever state they were last set to by Off Hours. Nothing is automatically restored on cancellation. Your Change Log and rule configurations are retained for 30 days. To resubscribe within that window, go to Settings and Billing.</div></div></div>
     <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Can I get a refund?<span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a"><div class="faq-a-inner">Email hello@off-hours.app within 7 days of your first charge if you are not satisfied. We will work something out. We would rather give you your money back than have an unhappy customer.</div></div></div>
-    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Do you offer volume pricing for agencies?<span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a"><div class="faq-a-inner">Pricing is flat at $149 per month per seller, no volume tiers. Instead of discounts, Off Hours offers two earning programs. The Agency Partner Program pays 20% recurring MRR on every client account you refer, paid monthly via Stripe. The Referral Program pays $50 cash per converted referral, paid quarterly. Full details at off-hours.app/partners and off-hours.app/referral.</div></div></div>
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Do you offer volume pricing for agencies?<span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a"><div class="faq-a-inner">Pricing is flat at $149 per month per seller, no volume tiers. Instead of discounts, Off Hours offers two earning programs. The <button class="dl" onclick="nav('agency-partner')">Agency Partner Program</button> pays 20% of what each client you bring pays, every month. The <button class="dl" onclick="nav('referral-program')">Referral Program</button> pays $50 for each new paying customer.</div></div></div>
   </div>
 
   <h2 class="h2" id="contact">Still have a question?</h2>
@@ -3099,40 +3107,50 @@ a.rcard:visited,a.related-card:visited,a.pnc:visited{color:var(--ink);}
   <header class="phero s-prog">
     <div class="ptag">Programs</div>
     <h1 class="ptitle">Agency Partner Program</h1>
-    <p class="pdesc">Earn 20% recurring commission for every Amazon Ads client you refer to Off Hours. Paid monthly to your Stripe account, for as long as they stay a customer.</p>
+    <p class="pdesc">Earn 20% of what each client pays for Off Hours, every month, for as long as they stay. Manage their accounts from your own sign-in.</p>
   </header>
 
   <h2 class="h2 f" id="what">What it is</h2>
-  <p class="p">The Agency Partner Program is for Amazon Ads agencies that want to earn recurring commission by referring their clients to Off Hours. You earn 20% of monthly recurring revenue for every client account you refer, paid monthly to your Stripe account, for as long as they stay a customer.</p>
-  <p class="p">This is not a one-time bounty. It is a recurring revenue share.</p>
+  <p class="p">The program is for agencies that manage Amazon ads for clients. Each client keeps their own Off Hours account and pays their own bill. You earn 20% of each payment, and with their approval you manage their rules from your own sign-in.</p>
 
   <h2 class="h2" id="commission">How commission works</h2>
-  <p class="p">Each referred client account pays $149/month. Your commission is 20% of that: $29.80 per account per month. There are no tiers and no cap. Refer 5 clients and earn $149/month passively. Refer 20 and earn $596/month.</p>
-  <p class="p">Commission is paid monthly, within the first week of each calendar month for the prior month's commissions. The minimum payout threshold is $50. Anything below that rolls forward to the next month with no loss of earnings. There are no clawbacks on commission already paid.</p>
+  <p class="p">A client with one seller on the monthly plan pays $149, so you earn $29.80 a month. Five of those clients earn you $149 a month. There are no tiers and no cap. You earn when a payment goes through, not during a free trial.</p>
+  <p class="p">We pay once a month, in the first week, for the month before. Payouts start at $50, and a smaller balance rolls over to the next month. We pay through Stripe, or through Wise where Stripe cannot send payouts. Each payout comes with a statement.</p>
 
   <h2 class="h2" id="benefits">What you get as a partner</h2>
   <ul class="ul">
-    <li><strong>20% recurring commission.</strong> $29.80 per account per month, every month referred clients stay active.</li>
-    <li><strong>Unique referral link</strong> with automatic attribution tracking.</li>
+    <li><strong>20% of every payment</strong> your clients make, for as long as they stay.</li>
+    <li><strong>A partner hub</strong> with your link, your clients, your earnings and your payouts.</li>
     <li><strong>Priority support</strong> for your accounts and referred clients.</li>
     <li><strong>Early access</strong> to new rule types and product features before general release.</li>
-    <li><strong>Monthly Stripe payouts</strong>, no invoicing required.</li>
+    <li><strong>Monthly payouts</strong>, no invoices needed.</li>
     <li><strong>Co-marketing opportunities</strong> as the program grows.</li>
   </ul>
 
-  <h2 class="h2" id="tracking">How referral tracking works</h2>
-  <p class="p">You receive a unique referral link. When someone signs up through your link, they are attributed to your partner account permanently. Attribution is cookie-based with a 90-day window. Off Hours also tracks by email for cases where the cookie is cleared.</p>
-  <p class="p">Commission only applies to new accounts. Existing Off Hours customers cannot be retroactively attributed to your partner account.</p>
+  <h2 class="h2" id="tracking">When a client counts as yours</h2>
+  <ul class="ul">
+    <li><strong>They use your link.</strong> They create a new Off Hours account within 30 days of clicking it.</li>
+    <li><strong>You add them by name.</strong> In your partner hub, go to Clients and click <strong>Add a client</strong>. We hold the brand for you for 90 days, and they count when they sign up with that email.</li>
+  </ul>
+  <p class="p">Adding a client by name counts ahead of a link. If two partners add the same brand, the first one holds it. Brands that already have an Off Hours account do not count, and neither does your own account.</p>
+
+  <h2 class="h2" id="client-access">Managing a client's account</h2>
+  <div class="steps">
+    <div class="step"><div class="snum">1</div><div><div class="stitle">Ask for access</div><div class="sdesc">In your partner hub, open Clients and click <strong>Ask for access</strong> next to the client.</div></div></div>
+    <div class="step"><div class="snum">2</div><div><div class="stitle">They approve it</div><div class="sdesc">The client approves you in <strong>Settings → Agency access</strong>.</div></div></div>
+    <div class="step"><div class="snum">3</div><div><div class="stitle">Open their account</div><div class="sdesc">Click <strong>Open account</strong>. You can see their campaigns and results, and create, change and pause their rules.</div></div></div>
+  </div>
+  <p class="p">Billing, their team, settings, and connecting or removing Amazon accounts stay with the client. Every change you make shows in their Change Log by name, and they can remove your access at any time.</p>
 
   <h2 class="h2" id="cancel">What happens if a client cancels</h2>
-  <p class="p">Commission stops when the account goes inactive. There are no clawbacks on commission already paid. If a client cancels and later resubscribes through your link, you earn again from that point forward.</p>
+  <p class="p">You stop earning from that client when they stop paying. A payment refunded before we pay you lowers that payout. We do not take back money we have already paid you, except in a case of fraud.</p>
 
   <h2 class="h2" id="apply">How to apply</h2>
-  <p class="p">Apply at <a href="https://off-hours.app/agency" target="_blank">off-hours.app/agency</a>. The application asks about your agency and how many Amazon Ads accounts you manage. Off Hours reviews applications within one business day and sends a confirmation email immediately on submission.</p>
+  <p class="p">Apply at <a href="https://dashboard.off-hours.app/partners/apply" target="_blank">dashboard.off-hours.app/partners/apply</a>. We reply by email within one business day. Once you are approved, your link works right away, and setting up how you get paid takes about five minutes. The full rules are in the <a href="https://dashboard.off-hours.app/partners/terms" target="_blank">partner terms</a>.</p>
 
-  <div class="ca info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><div><div class="ca-t">Already managing client accounts in Off Hours?</div><div class="ca-x">The Agency Partner Program is separate from your own subscription. Your commission tracks referred clients, not your own accounts.</div></div></div>
+  <div class="ca info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><div><div class="ca-t">You can be in one program</div><div class="ca-x">You join either the agency program or the referral program, not both.</div></div></div>
 
-  <p class="p">Not an agency? The <button class="dl" onclick="nav('referral-program')">Referral Program</button> pays $50 cash per converted referral, quarterly.</p>
+  <p class="p">Not an agency? The <button class="dl" onclick="nav('referral-program')">Referral Program</button> pays $50 for each new paying customer.</p>
 
   <div class="related">
     <div class="related-label">Related pages</div>
@@ -3163,32 +3181,31 @@ a.rcard:visited,a.related-card:visited,a.pnc:visited{color:var(--ink);}
   <header class="phero s-prog">
     <div class="ptag">Programs</div>
     <h1 class="ptitle">Referral Program</h1>
-    <p class="pdesc">Earn $50 cash for every Amazon brand or seller you refer who converts to a paid Off Hours plan. Paid quarterly to your Stripe account. No limit on referrals, earnings stack.</p>
+    <p class="pdesc">Share your link with an Amazon seller. When they make their first payment, you earn $50. There is no limit on referrals.</p>
   </header>
 
   <h2 class="h2 f" id="what">What it is</h2>
-  <p class="p">The Referral Program is for Off Hours customers who want to earn cash by referring Amazon brands or sellers. When someone signs up through your unique referral link and converts to a paid account, you earn $50 cash paid to your Stripe account at the end of the quarter. No limit on referrals, earnings stack.</p>
+  <p class="p">Anyone can join. You get a link right away, and you earn $50, once, for each new customer who signs up through it and makes their first payment.</p>
 
   <h2 class="h2" id="payouts">How payouts work</h2>
-  <p class="p">Referral earnings accumulate throughout each calendar quarter. Within 7 days of quarter end, Off Hours pays all earned commissions via Stripe. Quarter end dates are March 31, June 30, September 30, and December 31.</p>
-  <p class="p">The minimum payout threshold is $50. If you are under the threshold at quarter end, earnings roll forward to the next quarter and never expire.</p>
+  <p class="p">We pay once a quarter, in the first week of January, April, July and October, for the three months before. Payouts start at $50. We pay through Stripe, or through Wise where Stripe cannot send payouts.</p>
 
   <h2 class="h2" id="example">Example</h2>
-  <p class="p">Refer 3 brands in Q1. All three convert to paid. Your Q1 payout is $150, paid to your Stripe account within 7 days of March 31.</p>
+  <p class="p">Three brands you referred make their first payment between January and March. You are paid $150 in the first week of April.</p>
 
-  <h2 class="h2" id="eligibility">Who can apply</h2>
-  <p class="p">You need to be on a paid Off Hours plan to earn referral cash, since payouts go to your Stripe account. If you are currently in a free trial you can apply and your link will be ready when you convert.</p>
+  <h2 class="h2" id="eligibility">Who can join</h2>
+  <p class="p">You need a free Off Hours sign-in, so we know whose link it is and where to pay you. You do not need a paid plan or an Amazon account. In a team workspace, the workspace owner joins.</p>
 
-  <h2 class="h2" id="conversion">What counts as a converted referral</h2>
-  <p class="p">A referral converts when someone signs up through your unique link and upgrades to a paid Off Hours plan. Free trial signups do not count. Only paid conversions earn the $50 cash payout.</p>
+  <h2 class="h2" id="conversion">When a referral counts</h2>
+  <p class="p">They create a new Off Hours account within 30 days of clicking your link, and their first payment goes through. A free trial or a saved card does not count yet. A payment refunded before we pay you does not earn the $50.</p>
 
   <h2 class="h2" id="existing">Existing customers cannot be referred</h2>
-  <p class="p">Referral cash only applies to new accounts signing up for the first time through your link. Existing Off Hours customers cannot be retroactively attributed.</p>
+  <p class="p">Only new accounts count. Brands that already have an Off Hours account do not, and neither does your own.</p>
 
-  <h2 class="h2" id="apply">How to apply</h2>
-  <p class="p">Apply at <a href="https://off-hours.app/referral" target="_blank">off-hours.app/referral</a>. Off Hours responds within one business day with your unique referral link and instructions.</p>
+  <h2 class="h2" id="apply">How to join</h2>
+  <p class="p">Go to <a href="https://dashboard.off-hours.app/partners/refer" target="_blank">dashboard.off-hours.app/partners/refer</a>, sign in and click <strong>Get my link</strong>. There is no review, and you can add your bank details later. The full rules are in the <a href="https://dashboard.off-hours.app/partners/terms" target="_blank">partner terms</a>.</p>
 
-  <p class="p">Running an agency managing multiple Amazon Ads accounts? The <button class="dl" onclick="nav('agency-partner')">Agency Partner Program</button> pays 20% recurring MRR commission, paid monthly.</p>
+  <p class="p">Running an agency managing multiple Amazon Ads accounts? The <button class="dl" onclick="nav('agency-partner')">Agency Partner Program</button> pays 20% of what each client pays, every month.</p>
 
   <div class="related">
     <div class="related-label">Related pages</div>
@@ -3363,27 +3380,27 @@ const searchIndex = [
   {page:'playbook-spend-alerts',title:'Know when spend jumps or drops',cat:'Playbooks',text:'playbook Get told when an account\'s spend jumps, drops or creeps up, with the campaigns behind it. Already on and free. How to tune it and what to do when one arrives. Every day Off Hours compares each account\'s spend with its own recent normal. When it jumps, drops or slowly creeps up, you get an alert that names the campaigns behind it. Nothing to create. Alerts start once an account has 14 days of spend history.'},
   {page:'playbook-time-off',title:'Take time off without watching your ads',cat:'Playbooks',text:'playbook Set up your account before a holiday or a busy week so nothing needs you, and know what to check when you\'re back. Rules keep running whether or not anyone signs in. A little setup before you go means planned changes happen on time and surprises reach you without you watching. Before you go: a safety net for runaway spend, alerts to the place you\'ll actually look, and every planned change set as a rule with an end date.'},
   {page:'playbook-agencies',title:'Run rules across clients and markets',cat:'Playbooks',text:'playbook Set up Off Hours for many clients, or one brand in many marketplaces: one bill per client, rules per market, and the right people on each. Each client is one Amazon advertiser with all of its markets under it. Rules run per market, in that market\'s time zone, and each client is billed once a month however many markets it has. One client at a time. Connect it, choose which markets rules can run in, then build rules for the market you\'re in.'},
-  {page:'intro',title:'Introduction',cat:'Getting started',text:'Off Hours automates Amazon Ads campaigns hour by hour across sellers marketplaces. Pause overnight boost weekends react ACOS spikes restore budgets after events. Who uses Off Hours solo sellers growing brands agencies. Rule types 15 minute check layering change log weekly insights global pause until manual resume bids move only through bid rules within caps you set optional placement bid adjustment. 14 day trial no card required.'},
-  {page:'quickstart',title:'Quick start',cat:'Getting started',text:'Most people have first rule running about five minutes after connecting. Create account connect Amazon seller build first rule activate. Pause campaigns midnight 6am weekdays good first rule. After your first rule Change Log first entry hour. Next steps budget rule event rule Prime Day BFCM invite teammate Workspace Team weekly insights Monday.'},
+  {page:'intro',title:'Introduction',cat:'Getting started',text:'Off Hours automates Amazon Ads campaigns hour by hour across sellers marketplaces. Pause overnight boost weekends react ACOS spikes restore budgets after events. Who uses Off Hours solo sellers growing brands agencies. Rule types 15 minute check layering change log global pause until manual resume bids not changed by rules today optional placement bid adjustment. 14 day trial no card required.'},
+  {page:'quickstart',title:'Quick start',cat:'Getting started',text:'Most people have first rule running about five minutes after connecting. Create account connect Amazon seller build first rule activate. Pause campaigns midnight 6am weekdays good first rule. After your first rule Change Log first entry hour. Next steps budget rule event rule Prime Day BFCM invite teammate Team results on Home.'},
   {page:'connect',title:'Connect Amazon account',cat:'Getting started',text:'Amazon OAuth authorization no API keys no manual setup. Sellers marketplaces US MX CA. One seller billable. Attribution Profiles excluded. advertising campaign_management scope. Reconnect expired seller token banner. Choose which accounts to add. Not added accounts not billed. Decide later. Rules run here switch per marketplace.'},
   {page:'dayparting',title:'Dayparting',cat:'Rule types',text:'Schedule campaigns run pause hourly schedule. 7 by 24 grid 168 cells. Active hours paused hours. Weekday overnight pause weekend. Recommended schedule 6am midnight. Interacts event rules override restoration. Common issues rule not firing reauth timezone campaign scope multiple schedules.'},
-  {page:'budget',title:'Budget rules',cat:'Rule types',text:'Increase decrease campaign daily budgets recurring schedule. Weekend boost Friday 5pm Sunday reset. Weekday pullback seasonal scaling budget pacing. Percentage adjustments compound layered. Common issues budget did not change check Change Log tick higher than expected overlapping rules restoration baseline. Budget always restores even if you deactivate or delete the rule, restore happens immediately, delete blocked until restore succeeds.'},
-  {page:'event',title:'Event rules',cat:'Rule types',text:'Prime Day Black Friday product launch date range event. Activate automatically restore baseline. Suspend dayparting increase budgets. Event window start end datetime. Verify restoration morning after. Common issues did not fire at event start no backfill restoration tick ID dayparting override. Safety and restoration campaign state also restores manual override respected pause during event honored all campaigns targeting live resolved Coming up preview wrap-up confirmation email verified spend sales normal pace.'},
+  {page:'budget',title:'Budget rules',cat:'Rule types',text:'Increase decrease campaign daily budgets recurring schedule. Weekend boost Friday 5pm Sunday reset. Weekday pullback seasonal scaling budget pacing. Percentage adjustments compound layered. Common issues budget did not change check Change Log entry higher than expected overlapping rules restoration baseline. Budget always restores even if you deactivate or delete the rule, restore happens immediately, delete blocked until restore succeeds.'},
+  {page:'event',title:'Event rules',cat:'Rule types',text:'Prime Day Black Friday product launch date range event. Activate automatically restore baseline. Suspend dayparting increase budgets. Event window start end datetime. Verify restoration morning after. Common issues did not fire at event start no backfill restoration run ID dayparting override. Safety and restoration campaign state also restores manual override respected pause during event honored all campaigns targeting live resolved Coming up preview wrap-up confirmation email verified spend sales normal pace.'},
   {page:'performance',title:'Performance rules',cat:'Rule types',text:'Alert act ACOS budget thresholds crossed. Prior day data not real time. Alert only, adjust budget, adjust placement bid, or pause. 50% ACOS threshold. Configure recommended 1.5x to 2x target. Common issues alert did not fire prior day data too many alerts threshold rule paused campaigns unexpected scope.'},
   {page:'aibuilder',title:'Draft rules with Amelia',cat:'Features',text:'Describe rule plain English sentence Amelia assistant drafts rule Ask Amelia sidebar Home ask bar Describe it to Amelia New rule. Draft it in the editor pre-fills rule editor review create. Never turns on by herself. Client market switcher. Try rewording Start blank Request this AI rule builder. Pause campaigns midnight weekdays boost budgets 30% weekend Prime Day 24 hours ACOS alert 60%.'},
   {page:'dashboard',title:'Home',cat:'Features',text:'Home dashboard results budget protected fees avoided changes made rules on status Your rules on off + New rule Ask Amelia ask bar results activity feed attention. How your changes are doing follow up. Needs your attention expired OAuth Prime Day approaching. Recent activity rules changes alerts planned. Heatmap 168 hours. Read only mode trial ended past due recovery banner add payment resubscribe Stripe Customer Portal. Global pause Pause all automation account menu suspends until manual resume.'},
   {page:'spend-alerts',title:'Spend alerts',cat:'Features',text:'Spend alerts spike drop drift anomaly. Compares daily spend to 14 day median normal. 20% default threshold per seller adjustable Settings Notifications 5 to 500%. Spike above normal drop below normal drift trailing 7 day average vs prior 3 weeks weekly. Baseline hygiene event days excluded flagged days excluded. Top movers real dollars campaign delta. Sales context kept pace did not keep pace. Zero spend campaigns drop diagnosis. Suppressed during active event rule window. Combined email digest multiple sellers same day. On by default no rule to configure.'},
-  {page:'recommendations',title:'Recommendations',cat:'Features',text:'Recommendations live prioritized cards specific observations account state. Not the same as Weekly insights not AI generated not weekly always current. Sources event upcoming no rule performance no dayparting ACOS spike spend alert rule health not firing 14 days zero campaigns stuck restore manual override honored. 3 card cap priority ranking stuck restore highest. Dismiss 14 days resurface new condition. Action button links directly to fix.'},
-  {page:'insights',title:'Weekly insights',cat:'Features',text:'Monday morning performance review. Budget exhaustion ACOS anomalies upcoming events automation impact deferred spend AI generated estimate directional signal. Delivery Monday 11am Eastern team members email notifications. Different from Recommendations page live always current not weekly not AI generated.'},
-  {page:'slack',title:'Slack notifications',cat:'Features',text:'Slack, notifications, alerts, connect Slack, channel, workspace, rule failures, Amazon disconnects, spend anomaly alerts, weekly digest, automation activity, disconnect Slack, invite Off Hours. Connect Slack workspace receive Off Hours alerts in channel. Settings Notifications Connect Slack workspace authorize channel name #offhours-alerts Save. Invite Off Hours app /invite @Off Hours before saving notifications fail silently. Notification preferences email Slack both neither immediate. Rule failures Amazon disconnects Spend anomaly alerts Trial expiring email on Slack on. Rule executions both off frequent. Weekly digest email on Slack off. Automation activity email on Slack off. Onboarding marketing emails email only. Security billing emails always send cannot turn off. Disconnect Settings Notifications email preferences unaffected. Troubleshooting confirm app invited channel disconnect reconnect workspace.'},
-  {page:'change-log',title:'Change log',cat:'Features',text:'Permanent timestamped record every action Off Hours and teammates audit trail. Timestamp actor type system automated Off Hours user initials manual edit action target campaign count rule name pill rule type severity info warning error ALL OK WARNING ERROR badge moss butter amber coral alert warnings not errors circular status icon execution tick ID expand row expanded detail delta seller date group. Search filter seller rule type action type actor severity date range. Missed executions OAuth expired retry.'},
-  {page:'troubleshooting',title:'Troubleshooting',cat:'Features',text:'Organized by symptom accordion FAQ. Amazon connection expired reconnect banner OAuth reconnect needed seller status OAuth expiring normal cadence 30 90 days reauthorization. Campaigns not showing marketplace active toggle import 30 minutes. Multiple marketplaces US MX CA. Dayparting campaigns did not pause timezone scope Change Log tick. Rule active nothing happening reauth schedule paused hour. Wrong time timezone mismatch. Manual enable 15 minute check. Different schedules different campaigns same seller scope filter. Budget did not increase tick error reauth. Budget did not restore window end. Budget higher than expected compound. Budget did not change warning partial paused archived target amount. ALL OK no budget change Amazon console 15 minutes refresh. Minimum budget floor never too low. Event rule did not fire start backfill. Campaigns did not restore tick ID. Prime Day not in Change Log Upcoming events. Event rule wrong day timezone Active draft. Event rule did not revert revert action explicitly configured. ACOS alert did not trigger prior day data 6am. Too many alerts threshold 1.5x 2x. Performance rule paused unexpected scope. ACOS threshold definition Advertising Cost of Sale ad spend divided ad revenue percentage. Performance metrics check frequency daily. Unexpected trigger Change Log execution ACOS value campaign unusual spend revenue day. Read only mode trial ended payment failed Settings Billing add resubscribe Stripe. Added payment still read only refresh. Not receiving weekly insight emails 11am Eastern spam Settings Notifications. Team member cannot access invite expired 7 days resend Settings Team role Analyst. Cancel rules immediately configurations retained resubscribe. Add team member without billing access Editor role Owner only billing. Free trial 14 days end three days email reminder no credit card. Cancel vs delete account 30 day soft delete window hello@off-hours.app. General why rule not run Draft Active marketplace Rules run here OAuth expired Change Log. How do I know rule working Change Log filter rule name status ALL OK WARNING ERROR dashboard activity feed last 24 hours. Test rule before live Draft mode no sandbox execution mode. Time zone per rule no global timezone dayparting event performance.'},
-  {page:'readlog',title:'Reading the Change Log',cat:'Features',text:'Primary diagnostic tool. Anatomy log entry time local browser timezone status icon mint check butter plus amber triangle warning coral triangle error action rule name status badge ALL OK WARNING ERROR delta tick ID expand row include support actor automated manual edit. Diagnose problem filter rule name seller find time window no entry rule not active reauth WARNING ERROR badge expand skipped why ALL OK manual override Amazon Ads. Tick IDs for support unique expanded detail locate execution instantly. Restoration baseline budgets event rule Prime Day morning after.'},
-  {page:'team',title:'Team access',cat:'Features',text:'Role based access Owner Admin Editor Analyst no seat caps. Workspace Team. Invite member email invitation 7 days expire resend revoke. Per seller pricing not per team member.'},
+  {page:'recommendations',title:'Recommendations',cat:'Features',text:'Recommendations live cards from your own rules and spend. Changes not restored, spend alert above below normal, rule health not fired 14 days, zero campaigns selected, your own pauses during an event. Up to three at once. Dismiss stays dismissed. Action button links to fix.'},
+  {page:'insights',title:'Weekly email',cat:'Features',text:'Weekly email weekly insights Monday email paused while rebuilt not receiving. See results on Home, Change Log, Spend alerts, Recommendations. Weekly email switch Settings Notifications.'},
+  {page:'slack',title:'Slack notifications',cat:'Features',text:'Slack notifications alerts connect Slack workspace channel Settings Notifications invite Off Hours app /invite @Off Hours Save and send a test message. Change channel reconnect Slack disconnect. Notification settings list switch Adjust email Slack. A rule failed, Amazon disconnected, spend alerts, rule activity, how your changes are doing, a rule undid your change, callouts, weekly email, tips and updates. Security billing trial ending always send.'},
+  {page:'change-log',title:'Change log',cat:'Features',text:'Permanent timestamped record every action Off Hours and teammates audit trail. Timestamp actor type system automated Off Hours user initials manual edit action target campaign count rule name pill rule type severity info warning error ALL OK WARNING ERROR badge moss butter amber coral alert warnings not errors circular status icon run ID expand row expanded detail delta seller date group. Search filter seller rule type action type actor severity date range. Missed executions OAuth expired retry. Open any entry before and after values made by campaigns alert limit AI app Claude.'},
+  {page:'troubleshooting',title:'Troubleshooting',cat:'Features',text:'Organized by symptom accordion FAQ. Amazon connection expired reconnect banner OAuth reconnect needed seller status OAuth expiring normal cadence 30 90 days reauthorization. Campaigns not showing marketplace active toggle import 30 minutes. Multiple marketplaces US MX CA. Dayparting campaigns did not pause timezone scope Change Log entry. Rule active nothing happening reauth schedule paused hour. Wrong time timezone mismatch. Manual enable 15 minute check. Different schedules different campaigns same seller scope filter. Budget did not increase error reauth. Budget did not restore window end. Budget higher than expected compound. Budget did not change warning partial paused archived target amount. ALL OK no budget change Amazon console 15 minutes refresh. Minimum budget floor never too low. Event rule did not fire start backfill. Campaigns did not restore run ID. Prime Day not in Change Log Upcoming events. Event rule wrong day timezone Active draft. Event rule did not revert revert action explicitly configured. ACOS alert did not trigger prior day data 6am. Too many alerts threshold 1.5x 2x. Performance rule paused unexpected scope. ACOS threshold definition Advertising Cost of Sale ad spend divided ad revenue percentage. Performance metrics check frequency daily. Unexpected trigger Change Log execution ACOS value campaign unusual spend revenue day. Read only mode trial ended payment failed Settings Billing add resubscribe Stripe. Added payment still read only refresh. Not receiving Monday weekly email paused. Team member cannot access invite expired 7 days resend Settings Team role Analyst. Cancel rules immediately configurations retained resubscribe. Add team member without billing access Manager role Owner Admin billing. Free trial 14 days end three days email reminder no credit card. Cancel vs delete account 30 day soft delete window hello@off-hours.app. General why rule not run Draft Active marketplace Rules run here OAuth expired Change Log. How do I know rule working Change Log filter rule name status ALL OK WARNING ERROR dashboard activity feed last 24 hours. Test rule before live Draft mode no sandbox execution mode. Time zone per rule no global timezone dayparting event performance.'},
+  {page:'readlog',title:'Reading the Change Log',cat:'Features',text:'Primary diagnostic tool. Anatomy log entry time local browser timezone status icon mint check butter plus amber triangle warning coral triangle error action rule name status badge ALL OK WARNING ERROR delta run ID expand row include support actor automated manual edit. Diagnose problem filter rule name seller find time window no entry rule not active reauth WARNING ERROR badge expand skipped why ALL OK manual override Amazon Ads. Run IDs for support unique expanded detail locate execution instantly. Restoration baseline budgets event rule Prime Day morning after.'},
+  {page:'team',title:'Team access',cat:'Features',text:'Role based access Owner Admin Manager Analyst no seat caps. Team in the sidebar. Invite someone email invitation 7 days expire resend revoke limit to accounts. Agency access approve remove agency manage rules Settings Agency access. Per seller pricing not per team member.'},
   {page:'billing',title:'Billing and plans',cat:'Account',text:'Per seller flat 149 monthly 1520 annual marketplaces included free attribution profiles excluded billing. Free trial 14 days no credit card. Stripe Customer Portal manage subscription cancel update payment method invoices. Trial countdown read-only past due canceled recovery resubscribe update payment method. Annual billing saves 15%.'},
   {page:'faq',title:'FAQ',cat:'Account',text:'Sponsored Products Sponsored Brands Display roadmap. Setup five minutes no technical knowledge. Free trial 14 days no card required pricing 149 per seller add card Settings Billing read only mode. Rules take effect next check within 15 minutes event rules exact start. 15 minute check execution lag. Manual pause dayparting re-enable next scheduled time, event rule manual pause honored after about an hour. Layer multiple rules event rule precedence. Connection expires no firing reconnect resume. Conflict with other tools most recent change wins Change Log trace. How do I know it is working Change Log entries. Keyword bids match types targeting never modified, placement bids optional via Event or Performance rules. Data stored campaign list rules action history. Multiple sellers marketplaces US MX CA included free Attribution Profiles excluded. Manage multiple clients separate sellers account selector top bar. Cancel rules stop immediately campaigns last state 30 days. Refund 7 days first charge. Per seller pricing scales for agencies enterprise contact.'},
-  {page:'agency-partner',title:'Agency partner program',cat:'Programs',text:'agency partner program, commission, 20%, MRR, recurring, referral link, Stripe payout, monthly commission, partner. Amazon Ads agencies earn recurring revenue share referring clients to Off Hours. 20% of 149 monthly equals $29.80 per account per month no cap no tiers. Monthly Stripe payouts first week of calendar month $50 minimum threshold rolls forward no clawbacks. Unique referral link 90 day cookie attribution email backup new accounts only no retroactive existing customers. Priority support early access co-marketing. Cancel commission stops no clawbacks resubscribe earns again. Apply off-hours.app/agency one business day review.'},
-  {page:'referral-program',title:'Referral program',cat:'Programs',text:'referral program, $50, cash, quarterly payout, Stripe, refer a friend, referral link, converted referral. Off Hours customers earn cash referring Amazon brands or sellers. $50 per converted referral paid quarterly to Stripe. Quarter end March 31 June 30 September 30 December 31 within 7 days. $50 minimum payout threshold rolls forward never expires. Free trial signups do not count only paid conversions. Existing customers cannot be retroactively attributed. Need paid plan to earn trial users can apply link ready on conversion. Apply off-hours.app/referral one business day response.'},
+  {page:'agency-partner',title:'Agency partner program',cat:'Programs',text:'Agency partner program commission 20% of each client payment every month. $29.80 on $149. Paid monthly first week $50 minimum Stripe Wise. Partner hub link clients Add a client held 90 days link 30 days. Ask for access Open account manage client rules Agency access. Refund cancel. Apply partners apply one business day partner terms.'},
+  {page:'referral-program',title:'Referral program',cat:'Programs',text:'Referral program $50 for each new paying customer once. Anyone can join free sign-in no Amazon account no paid plan. Get my link right away. 30 days link. Paid quarterly January April July October $50 minimum Stripe Wise. Free trial does not count. Partner terms.'},
   {page:'mcp',title:'MCP',cat:'Developers',text:'Model Context Protocol MCP server connect Claude ChatGPT Cursor custom connector plugin mcp.json connect an AI agent to Off Hours. Endpoint mcp.off-hours.app/api/mcp streamable HTTP JSON-RPC. OAuth 2.1 PKCE dynamic client registration consent token scoped to paid accounts. 20 read tools welcome search docs rule guide accounts campaigns targets placement bids budget performance rules drift recommendations notifications alerts bid alerts settings change log. 10 write tools confirm change create rule update rule set bid placement multiplier campaign state daily budget pause resume rule alert state. Small changes apply right away bigger changes and live rules need your yes in the chat ready to go live card. Every call audited never sees Amazon credentials tool list version 1.10.0.'},];
 
 // ════════════════════════════════════════════
